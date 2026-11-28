@@ -603,7 +603,7 @@ small { font-size: var(--fs-xs); line-height: 1.55; }
   flex: none;
   border-radius: var(--r-sm);
 }
-.brand__logo { display: block; width: auto; height: 23px; flex: none; }
+.brand__logo { display: block; width: auto; height: 40px; flex: none; }
 
 .site-nav { display: none; }
 .site-nav__list { display: flex; align-items: center; gap: clamp(20px, 2.4vw, 36px); }
@@ -681,7 +681,7 @@ html:not(.js) .menu-fallback {
 /* Telas muito estreitas (< 360): símbolo e nome menores, "Menu" só para leitores de tela */
 @media (max-width: 359px) {
   .brand { gap: 8px; }
-  .brand__logo { height: 20px; }
+  .brand__logo { height: 36px; }
   .menu-toggle__label {
     position: absolute;
     width: 1px;
@@ -696,7 +696,7 @@ html:not(.js) .menu-fallback {
   .site-header__actions { gap: var(--s-3); }
 }
 @media (min-width: 900px) {
-  .brand__logo { height: 24px; }
+  .brand__logo { height: 44px; }
   .site-nav { display: block; }
   .site-header__inner { gap: clamp(24px, 3vw, 48px); }
   .menu-toggle,
