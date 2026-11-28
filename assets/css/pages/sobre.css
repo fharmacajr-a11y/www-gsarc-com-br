@@ -123,6 +123,7 @@
 .org__inner .org__role { color: var(--c-eyebrow); }
 .org__brand { display: flex; align-items: center; gap: 16px; }
 .org__brand > div { min-width: 0; }
+.org__logo { display: block; width: auto; height: 30px; flex: none; }
 /* quadro estreito: o símbolo fica acima do nome, que usa a largura toda */
 @media (max-width: 459px) {
   .org__brand { flex-direction: column; align-items: flex-start; gap: var(--s-4); }
