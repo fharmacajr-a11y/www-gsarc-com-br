@@ -1,0 +1,558 @@
+/* ==========================================================================
+   Início (/) - tema "Sites & Apps", no estilo da logo da GSA.
+   Carregada depois de site.css, só na home. Ativada por <body class="theme-gsa">.
+
+   Dois temas, com o mesmo estilo:
+   - claro (padrão): fundo branco, azul elétrico da logo;
+   - escuro: fundo quase preto, ciano da logo.
+   O botão [data-theme-toggle] do cabeçalho troca entre eles; a escolha fica
+   em localStorage ("gsa-tema") e vira <html data-theme="dark|light"> (o
+   script no <head> aplica antes de desenhar, sem piscar).
+   No tema claro, "Quem somos", a faixa de chamada e o rodapé continuam
+   escuros (contraste e a logo clara do rodapé).
+
+   Estilo comum: títulos geométricos (Sora), rótulos em monoespaçada
+   (JetBrains Mono) com letras espaçadas como o "SITES & APPS" da logo, e os
+   sinais < > como assinatura (sobretítulos, números e fundo do herói).
+
+   Índice
+    1. Tokens: comuns, tema claro, tema escuro (e faixas escuras)
+    2. Tipografia
+    3. Botões e links
+    4. Cabeçalho, botão de tema e painel do menu
+    5. Herói
+    6. Molduras (navegador e celular)
+    7. Seções: linhas, demonstrações, passos, índice, quem somos, perguntas
+    8. Faixa de chamada e rodapé
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Tokens
+   ========================================================================== */
+/* comuns aos dois temas */
+.theme-gsa {
+  --gsa-electric: #0097ff;          /* azul elétrico da logo */
+  --gsa-cyan: #3fb0ff;              /* ciano dos sinais < > da logo */
+  --gsa-ice: #6cc1ff;               /* fim claro do degradê da logo */
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: "Sora", "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---- tema claro (padrão) ----
+   .hero--home entra aqui porque site.css o põe no contexto escuro */
+.theme-gsa,
+.theme-gsa .hero--home {
+  --t-bg: #ffffff;
+  --t-bg-2: #f3f7fc;                /* seções alternadas, com um toque de azul */
+  --t-panel: #f6f9fd;               /* barras das molduras */
+  --t-header: rgba(255, 255, 255, 0.96);
+  --t-header-blur: rgba(255, 255, 255, 0.82);
+  --t-nav: #3a4a64;
+  --t-accent: #0a72e0;              /* sinais, números, rótulos (4.8:1 no branco) */
+  --t-accent-soft: #0097ff;         /* só decoração (sinais < >, linhas) */
+  --t-grid: rgba(0, 120, 230, 0.07);
+  --t-glow: rgba(0, 151, 255, 0.18);
+  --t-line-accent: rgba(0, 151, 255, 0.45);
+  --t-frame: 0 0 0 1px rgba(10, 40, 80, 0.1), 0 30px 60px -32px rgba(10, 40, 80, 0.45);
+  --t-frame-hover: 0 0 0 1px rgba(0, 151, 255, 0.55), 0 0 36px -10px rgba(0, 151, 255, 0.4), 0 28px 48px -26px rgba(10, 40, 80, 0.4);
+  --t-grad: linear-gradient(90deg, #0097ff 0%, #0669b2 55%, #003e6c 100%);
+  --t-btn-bg: #0a72e0;
+  --t-btn-bg-hover: #0059b8;
+  --t-btn-fg: #ffffff;
+  --t-btn-ring: rgba(0, 151, 255, 0.35);
+  --t-chev-opacity: 0.5;
+  --t-dot-url: rgba(10, 40, 80, 0.16);
+
+  --ink: #07111f;
+  --ink-text: #3a4a64;
+  --ink-muted: #56667f;
+  --blue: var(--t-btn-bg);
+  --blue-hover: var(--t-btn-bg-hover);
+  --link: #0a6ad6;                  /* 5.3:1 no branco */
+  --sky: #4fbcff;
+  --ice: #eaf4ff;
+  --ice-2: #d9ecff;
+  --ice-line: #cfe4ff;
+  --paper: var(--t-bg);
+  --paper-alt: var(--t-bg-2);
+  --hairline: #e2e8f0;
+  --hairline-strong: #d3dce8;
+  --hairline-hover: #b4c1d3;
+  --navy: #04060a;
+  --navy-2: #0c121c;
+  --bezel: #05080d;
+
+  --c-heading: var(--ink);
+  --c-text: var(--ink-text);
+  --c-muted: var(--ink-muted);
+  --c-eyebrow: var(--t-accent);
+  --c-link: var(--link);
+  --c-rule: var(--hairline);
+  --c-rule-strong: var(--hairline-strong);
+  --c-num: var(--t-accent);
+  --focus: var(--gsa-electric);
+  --btn2-bg: #ffffff;
+  --btn2-fg: var(--ink);
+  --btn2-line: rgba(10, 114, 224, 0.4);
+  --btn2-bg-hover: #f2f8ff;
+  --btn2-line-hover: var(--t-accent);
+  --dot-fill: #ffffff;
+  --dot-ring: var(--t-accent);
+
+  color-scheme: light;
+  background: var(--t-bg);
+  color: var(--c-text);
+}
+
+/* ---- tema escuro: a página toda, ou só as faixas escuras no tema claro ---- */
+html[data-theme="dark"] .theme-gsa,
+html[data-theme="dark"] .theme-gsa .hero--home,
+.theme-gsa .section--dark,
+.theme-gsa .site-footer {
+  --t-bg: #04060a;
+  --t-bg-2: #080c13;
+  --t-panel: #0e1520;
+  --t-header: rgba(4, 6, 10, 0.96);
+  --t-header-blur: rgba(4, 6, 10, 0.78);
+  --t-nav: #b6c2d3;
+  --t-accent: #3fb0ff;
+  --t-accent-soft: #3fb0ff;
+  --t-grid: rgba(63, 176, 255, 0.07);
+  --t-glow: rgba(0, 151, 255, 0.35);
+  --t-line-accent: rgba(63, 176, 255, 0.45);
+  --t-frame: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 50px -30px #000;
+  --t-frame-hover: 0 0 0 1px rgba(63, 176, 255, 0.6), 0 0 40px -8px rgba(0, 151, 255, 0.45), 0 28px 48px -26px #000;
+  --t-grad: linear-gradient(90deg, #0097ff 0%, #6cc1ff 55%, #ffffff 100%);
+  --t-btn-bg: #2bb0ff;
+  --t-btn-bg-hover: #6cc1ff;
+  --t-btn-fg: #021120;
+  --t-btn-ring: rgba(108, 193, 255, 0.4);
+  --t-chev-opacity: 1;
+  --t-dot-url: rgba(255, 255, 255, 0.2);
+
+  --ink: #ffffff;
+  --ink-text: #aeb9ca;              /* 10:1 no preto */
+  --ink-muted: #8492a7;             /* 6.4:1 no preto */
+  --blue: var(--t-btn-bg);
+  --blue-hover: var(--t-btn-bg-hover);
+  --link: #4fbcff;                  /* 9:1 no preto */
+  --ice: rgba(0, 151, 255, 0.12);
+  --ice-2: rgba(0, 151, 255, 0.2);
+  --ice-line: rgba(79, 188, 255, 0.3);
+  --paper: var(--t-bg);
+  --paper-alt: var(--t-bg-2);
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.15);
+  --hairline-hover: rgba(255, 255, 255, 0.3);
+  --hairline-navy: rgba(255, 255, 255, 0.09);
+  --hairline-navy-strong: rgba(255, 255, 255, 0.15);
+  --on-navy-text: #aeb9ca;
+  --on-navy-muted: #8492a7;
+  --bezel: #000000;
+
+  --c-heading: #ffffff;
+  --c-text: var(--ink-text);
+  --c-muted: var(--ink-muted);
+  --c-eyebrow: var(--t-accent);
+  --c-link: var(--link);
+  --c-rule: var(--hairline);
+  --c-rule-strong: var(--hairline-strong);
+  --c-num: var(--t-accent);
+  --focus: var(--gsa-ice);
+  --btn2-bg: transparent;
+  --btn2-fg: #ffffff;
+  --btn2-line: rgba(79, 188, 255, 0.45);
+  --btn2-bg-hover: rgba(0, 151, 255, 0.1);
+  --btn2-line-hover: var(--gsa-ice);
+  --dot-fill: #04060a;
+  --dot-ring: var(--t-accent);
+
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] { background: #04060a; }
+html[data-theme="dark"] .theme-gsa { background: var(--t-bg); }
+
+.theme-gsa ::selection { background: rgba(0, 151, 255, 0.3); }
+
+/* fundos das faixas */
+.theme-gsa .section,
+.theme-gsa .hero--home { background-color: var(--t-bg); color: var(--c-text); }
+.theme-gsa .section--alt { background-color: var(--t-bg-2); }
+.theme-gsa .section--dark,
+.theme-gsa .site-footer { background-color: #04060a; color: var(--c-text); }
+html[data-theme="dark"] .theme-gsa .section--dark { background-color: #080c13; }
+
+/* troca suave de tema (só ao clicar no botão; ver o script) */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-anim .theme-gsa,
+  html.theme-anim .theme-gsa .section,
+  html.theme-anim .theme-gsa .hero--home,
+  html.theme-anim .theme-gsa .site-header {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+
+/* ==========================================================================
+   2. Tipografia
+   ========================================================================== */
+.theme-gsa h1, .theme-gsa h2, .theme-gsa h3, .theme-gsa h4,
+.theme-gsa .display, .theme-gsa .h1, .theme-gsa .h2, .theme-gsa .h3, .theme-gsa .h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.theme-gsa .display { letter-spacing: -0.04em; line-height: 1.06; }
+.theme-gsa h2, .theme-gsa .h2 { letter-spacing: -0.03em; line-height: 1.12; }
+.theme-gsa h3, .theme-gsa .h3 { letter-spacing: -0.015em; }
+
+/* Texto com o degradê da logo */
+.theme-gsa .grad {
+  background: var(--t-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .theme-gsa .grad { color: var(--t-accent); background: none; }
+}
+
+/* Sobretítulo: "< TEXTO >" em monoespaçada, como o "SITES & APPS" da logo.
+   Bloco comum: se o texto quebrar, o ">" fica colado na última palavra. */
+.theme-gsa .eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--t-accent);
+}
+.theme-gsa .eyebrow::before,
+.theme-gsa .eyebrow::after {
+  content: "<";
+  width: auto;
+  height: auto;
+  margin-right: 0.7em;
+  background: none;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--t-accent-soft);
+}
+.theme-gsa .eyebrow::after { content: ">"; margin: 0 0 0 0.7em; }
+
+.theme-gsa .label-caps {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+
+/* ==========================================================================
+   3. Botões e links
+   ========================================================================== */
+.theme-gsa .btn { border-radius: 6px; }
+.theme-gsa .btn--primary {
+  background: var(--t-btn-bg);
+  color: var(--t-btn-fg);
+  box-shadow: 0 0 0 1px var(--t-btn-ring), 0 10px 30px -12px var(--t-glow);
+  transition: background-color 0.15s ease, box-shadow 0.2s ease;
+}
+.theme-gsa .btn--primary:hover {
+  background: var(--t-btn-bg-hover);
+  box-shadow: 0 0 0 1px var(--t-btn-ring), 0 14px 40px -10px var(--t-glow);
+}
+.theme-gsa .btn--secondary:hover { color: var(--btn2-fg); }
+.theme-gsa .link-arrow { color: var(--c-link); }
+.theme-gsa .skip-link { background: var(--t-btn-bg); color: var(--t-btn-fg); }
+
+
+/* ==========================================================================
+   4. Cabeçalho, botão de tema e painel do menu
+   ========================================================================== */
+.theme-gsa .site-header {
+  background: var(--t-header);
+  border-bottom: 1px solid var(--hairline);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .theme-gsa .site-header { background: var(--t-header-blur); }
+}
+/* linha fina azul sob o cabeçalho, que some nas pontas */
+.theme-gsa .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--t-line-accent) 30%, var(--t-line-accent) 70%, transparent);
+  pointer-events: none;
+}
+html[data-theme="dark"] .theme-gsa .site-header.is-scrolled { box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.9); }
+.theme-gsa .site-nav__link { color: var(--t-nav); }
+.theme-gsa .site-nav__link:hover,
+.theme-gsa .site-nav__link[aria-current="page"] { color: var(--ink); }
+.theme-gsa .site-nav__link[aria-current="page"]::after {
+  background: var(--t-accent-soft);
+  box-shadow: 0 0 12px 1px var(--t-glow);
+}
+.theme-gsa .menu-toggle { color: var(--ink); }
+.theme-gsa .menu-toggle:hover { background: var(--ice); }
+
+/* logo: escura no tema claro, clara no escuro */
+.theme-gsa .brand__logo--dark { display: none; }
+html[data-theme="dark"] .theme-gsa .brand__logo--light { display: none; }
+html[data-theme="dark"] .theme-gsa .brand__logo--dark { display: block; }
+
+/* botão de tema: lua no claro, sol no escuro */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.theme-toggle:hover { border-color: var(--t-accent); color: var(--t-accent); background: var(--ice); }
+.theme-toggle .icon { width: 20px; height: 20px; }
+.theme-toggle__sun { display: none; }
+html[data-theme="dark"] .theme-toggle__sun { display: block; }
+html[data-theme="dark"] .theme-toggle__moon { display: none; }
+@media (min-width: 900px) {
+  .theme-toggle { width: 40px; height: 40px; }
+}
+/* sem JavaScript o botão não faz nada: some */
+html:not(.js) .theme-toggle { display: none; }
+
+.theme-gsa .menu-panel { background: var(--t-bg); }
+.theme-gsa .menu-panel__list a { color: var(--ink); border-bottom-color: var(--hairline); }
+.theme-gsa .menu-panel__list a .icon { color: var(--ink-muted); }
+.theme-gsa .menu-panel__list a[aria-current="page"],
+.theme-gsa .menu-panel__list a[aria-current="page"] .icon { color: var(--t-accent); }
+.theme-gsa .menu-panel__contact a { color: var(--ink); }
+.theme-gsa .menu-panel__contact .icon { color: var(--t-accent); }
+
+
+/* ==========================================================================
+   5. Herói
+   Grade azul, brilho atrás do palco e os sinais < > da logo em traço fino,
+   enormes, emoldurando o conteúdo.
+   ========================================================================== */
+.theme-gsa .hero--home { border-bottom: 1px solid var(--hairline); }
+.theme-gsa .hero--home::before {
+  background:
+    radial-gradient(44rem 30rem at 78% 34%, var(--t-glow), transparent 70%),
+    radial-gradient(34rem 26rem at 8% 0%, rgba(63, 176, 255, 0.08), transparent 70%);
+}
+.theme-gsa .hero--home::after {
+  background-image:
+    linear-gradient(to right, var(--t-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--t-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 60% 30%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 75% at 60% 30%, #000 0%, transparent 78%);
+}
+
+/* os sinais < > gigantes */
+.hero__chevrons {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: var(--t-chev-opacity);
+}
+.hero__chevrons svg {
+  position: absolute;
+  top: 50%;
+  height: min(86%, 640px);
+  width: auto;
+  transform: translateY(-50%);
+  overflow: visible;
+}
+.hero__chevrons path {
+  fill: none;
+  stroke: url(#hero-chev-grad);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.hero__chevron--l { left: max(-60px, calc(50% - 760px)); }
+.hero__chevron--r { right: max(-60px, calc(50% - 760px)); }
+@media (max-width: 899px) {
+  .hero__chevrons svg { top: 26%; height: 46%; opacity: 0.35; }
+  .hero__chevron--l { left: -40px; }
+  .hero__chevron--r { right: -40px; }
+}
+
+.theme-gsa .hero__grid { padding-top: clamp(48px, 2rem + 4vw, 104px); }
+.theme-gsa .hero__title { max-width: 15ch; }
+@media (min-width: 900px) {
+  .theme-gsa .hero__title { max-width: none; }
+}
+@media (min-width: 1100px) {
+  /* Sora é mais larga que Inter Tight: o título segue em até 4 linhas */
+  .theme-gsa .hero__title { font-size: min(3.6rem, 8.6cqi); }
+}
+.theme-gsa .hero__note .icon { color: var(--t-accent); }
+
+/* palco: brilho azul atrás das molduras */
+.theme-gsa .stage__devices { position: relative; }
+.theme-gsa .stage__devices::before {
+  content: "";
+  position: absolute;
+  inset: 8% 6% 4% 4%;
+  z-index: -1;
+  border-radius: 40px;
+  background: radial-gradient(closest-side, var(--t-glow), transparent);
+  filter: blur(30px);
+  pointer-events: none;
+}
+.theme-gsa .stage__caption { color: var(--ink-muted); }
+.theme-gsa .stage__cta { color: var(--c-link); }
+
+/* faixa de fatos */
+.theme-gsa .fact .icon { color: var(--t-accent); }
+html[data-theme="dark"] .theme-gsa .fact .icon { filter: drop-shadow(0 0 6px rgba(0, 151, 255, 0.5)); }
+.theme-gsa .fact__title { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+
+/* ==========================================================================
+   6. Molduras (navegador e celular)
+   ========================================================================== */
+.theme-gsa .browser,
+.theme-gsa .browser--dark {
+  background: var(--t-panel);
+  box-shadow: var(--t-frame);
+}
+.theme-gsa .browser__bar,
+.theme-gsa .browser--dark .browser__bar {
+  background: var(--t-panel);
+  border-bottom-color: var(--hairline);
+}
+.theme-gsa .browser__dots i,
+.theme-gsa .browser--dark .browser__dots i { background: var(--t-dot-url); }
+.theme-gsa .browser__dots i:first-child { background: var(--t-accent-soft); }
+.theme-gsa .browser__url,
+.theme-gsa .browser--dark .browser__url {
+  background: var(--t-bg);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+}
+.theme-gsa .hero--home .browser--dark { box-shadow: 0 0 0 1px var(--t-line-accent), 0 0 60px -10px var(--t-glow), 0 40px 80px -36px rgba(0, 0, 0, 0.6); }
+.theme-gsa .phone { box-shadow: 0 0 0 1px var(--t-line-accent), 0 30px 60px -24px rgba(0, 0, 0, 0.6); }
+
+
+/* ==========================================================================
+   7. Seções
+   ========================================================================== */
+/* cada seção começa com uma linha azul que some nas pontas */
+.theme-gsa main > .section { position: relative; }
+.theme-gsa main > .section::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(1200px, calc(100% - 2 * var(--gutter)));
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--t-line-accent), transparent);
+  pointer-events: none;
+}
+
+/* Índice de segmentos */
+.theme-gsa .seg-index__count { font-family: var(--font-mono); color: var(--t-accent); }
+.theme-gsa .seg-index__link:hover { color: var(--t-accent); }
+.theme-gsa .seg-index__link:hover .icon { color: var(--t-accent); }
+
+/* Demonstrações */
+.theme-gsa .model-item__meta { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.14em; }
+.theme-gsa .model-item__tag { color: var(--t-accent); }
+.theme-gsa .model-item__demo { background: var(--ice); color: var(--c-link); }
+.theme-gsa .model-item:hover .model-item__demo { background: var(--ice-2); }
+.theme-gsa .model-item .browser { background: var(--bezel); box-shadow: 0 0 0 1px var(--t-line-accent), 0 14px 24px -16px rgba(0, 0, 0, 0.6); }
+@media (min-width: 600px) {
+  .theme-gsa .model-item .browser { background: var(--t-panel); box-shadow: var(--t-frame); }
+  .theme-gsa .model-item:hover .browser { box-shadow: var(--t-frame-hover); }
+  .theme-gsa .model-item__demo { background: none; }
+  .theme-gsa .model-item:hover .model-item__demo { background: none; }
+}
+
+/* Passos: números em monoespaçada com < >, linha azul no topo */
+.theme-gsa .step:first-child,
+.theme-gsa .step { border-top-color: var(--hairline-strong); }
+.theme-gsa .step { position: relative; }
+.theme-gsa .step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 64px;
+  height: 2px;
+  background: var(--t-accent-soft);
+  box-shadow: 0 0 12px 1px var(--t-glow);
+}
+.theme-gsa .step__num {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--c-heading);
+}
+.theme-gsa .step__num::before,
+.theme-gsa .step__num::after { color: var(--t-accent-soft); font-weight: 400; }
+.theme-gsa .step__num::before { content: "<"; margin-right: 0.08em; }
+.theme-gsa .step__num::after { content: ">"; margin-left: 0.08em; }
+
+/* Índice numerado */
+.theme-gsa .index-list__num { font-family: var(--font-mono); font-weight: 500; color: var(--t-accent); }
+.theme-gsa .index-list__item { transition: background-color 0.2s ease; }
+.theme-gsa .index-list__item:hover { background: linear-gradient(90deg, var(--ice), transparent 70%); }
+.theme-gsa .index-list__item:hover .index-list__title { color: var(--c-heading); }
+.theme-gsa .index-list__item:hover .index-list__arrow { color: var(--t-accent); }
+
+/* Quem somos: faixa escura com brilho */
+.theme-gsa #quem-somos { overflow: clip; isolation: isolate; }
+.theme-gsa #quem-somos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(36rem 26rem at 15% 50%, rgba(0, 151, 255, 0.16), transparent 70%);
+}
+.theme-gsa .timeline { border-left-color: var(--t-line-accent); }
+.theme-gsa .timeline__item::before { box-shadow: 0 0 0 2px var(--t-accent), 0 0 10px 2px var(--t-glow); }
+.theme-gsa .timeline__label { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.18em; }
+
+/* Perguntas */
+.theme-gsa .accordion__item > summary:hover { color: var(--t-accent); }
+.theme-gsa .accordion__item[open] .accordion__icon { background: var(--t-btn-bg); border-color: var(--t-btn-bg); box-shadow: 0 0 14px -2px var(--t-glow); }
+.theme-gsa .accordion__item[open] .accordion__icon::before,
+.theme-gsa .accordion__item[open] .accordion__icon::after { background: var(--t-btn-fg); }
+
+
+/* ==========================================================================
+   8. Faixa de chamada e rodapé (escuros nos dois temas)
+   ========================================================================== */
+.theme-gsa .site-footer { border-top: 1px solid var(--hairline); }
+.theme-gsa .cta-band { border-bottom-color: var(--hairline); }
+.theme-gsa .cta-band::before {
+  background:
+    radial-gradient(40rem 22rem at 85% 55%, rgba(0, 151, 255, 0.26), transparent 70%),
+    linear-gradient(to right, rgba(63, 176, 255, 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, rgba(63, 176, 255, 0.06) 1px, transparent 1px) 0 0 / 48px 48px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+}
+.theme-gsa .site-footer__title { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.2em; color: var(--t-accent); }
+.theme-gsa .site-footer__list .icon { color: var(--t-accent); }
