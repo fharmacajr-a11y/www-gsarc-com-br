@@ -1,0 +1,435 @@
+/* ==========================================================================
+   Início (/) - tema "Sites & Apps", no estilo da logo da GSA.
+   Carregada depois de site.css, só na home. Ativada por <body class="theme-gsa">.
+
+   Direção: fundo quase preto, azul elétrico/ciano da logo (#0097ff -> #6cc1ff),
+   títulos geométricos (Sora), rótulos em monoespaçada (JetBrains Mono) com
+   letras espaçadas como o "SITES & APPS" da logo, e os sinais < > como
+   assinatura visual (sobretítulos, números e fundo do herói).
+
+   Índice
+    1. Tokens do tema e contexto escuro em toda a página
+    2. Tipografia
+    3. Botões e links
+    4. Cabeçalho e painel do menu
+    5. Herói
+    6. Molduras (navegador e celular)
+    7. Seções: linhas, demonstrações, passos, índice, quem somos, perguntas
+    8. Faixa de chamada e rodapé
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Tokens
+   ========================================================================== */
+.theme-gsa {
+  /* paleta da logo */
+  --gsa-black: #04060a;             /* fundo principal */
+  --gsa-black-2: #080c13;           /* seções alternadas */
+  --gsa-panel: #0c121c;             /* superfícies (barras, cartões) */
+  --gsa-electric: #0097ff;          /* azul elétrico da logo */
+  --gsa-cyan: #3fb0ff;              /* ciano dos sinais < > da logo */
+  --gsa-ice: #6cc1ff;               /* fim claro do degradê da logo */
+  --gsa-glow: rgba(0, 151, 255, 0.35);
+  --gsa-grad: linear-gradient(90deg, #0097ff 0%, #6cc1ff 55%, #ffffff 100%);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: "Sora", "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* os tokens do site passam a valer no escuro */
+  --ink: #ffffff;
+  --ink-text: #aeb9ca;              /* 10:1 no preto */
+  --ink-muted: #8492a7;             /* 6.4:1 no preto */
+  --blue: #2bb0ff;                  /* preenchimento do botão principal (texto escuro) */
+  --blue-hover: #6cc1ff;
+  --link: #4fbcff;                  /* 9:1 no preto */
+  --sky: #4fbcff;
+  --ice: rgba(0, 151, 255, 0.12);
+  --ice-2: rgba(0, 151, 255, 0.2);
+  --ice-line: rgba(79, 188, 255, 0.3);
+  --paper: var(--gsa-black);
+  --paper-alt: var(--gsa-black-2);
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.15);
+  --hairline-hover: rgba(255, 255, 255, 0.3);
+  --navy: var(--gsa-black);
+  --navy-2: var(--gsa-panel);
+  --bezel: #000000;
+  --on-navy-text: #aeb9ca;
+  --on-navy-muted: #8492a7;
+  --hairline-navy: rgba(255, 255, 255, 0.09);
+  --hairline-navy-strong: rgba(255, 255, 255, 0.15);
+
+  /* contexto escuro em toda a página */
+  --c-heading: #ffffff;
+  --c-text: var(--ink-text);
+  --c-muted: var(--ink-muted);
+  --c-eyebrow: var(--gsa-cyan);
+  --c-link: var(--link);
+  --c-rule: var(--hairline);
+  --c-rule-strong: var(--hairline-strong);
+  --c-num: var(--gsa-cyan);
+  --focus: var(--gsa-ice);
+  --btn2-bg: transparent;
+  --btn2-fg: #ffffff;
+  --btn2-line: rgba(79, 188, 255, 0.45);
+  --btn2-bg-hover: rgba(0, 151, 255, 0.1);
+  --btn2-line-hover: var(--gsa-ice);
+  --dot-fill: var(--gsa-black);
+  --dot-ring: var(--gsa-cyan);
+
+  color-scheme: dark;
+  background: var(--gsa-black);
+  color: var(--c-text);
+}
+html:has(body.theme-gsa) { background: #04060a; }
+
+.theme-gsa ::selection { background: rgba(0, 151, 255, 0.45); color: #ffffff; }
+
+/* as faixas que eram azul-marinho agora seguem o preto do tema */
+.theme-gsa .section,
+.theme-gsa .section--dark,
+.theme-gsa .hero--home,
+.theme-gsa .site-footer { background-color: var(--gsa-black); }
+.theme-gsa .section--alt { background-color: var(--gsa-black-2); }
+
+
+/* ==========================================================================
+   2. Tipografia
+   ========================================================================== */
+.theme-gsa h1, .theme-gsa h2, .theme-gsa h3, .theme-gsa h4,
+.theme-gsa .display, .theme-gsa .h1, .theme-gsa .h2, .theme-gsa .h3, .theme-gsa .h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+.theme-gsa .display { letter-spacing: -0.04em; line-height: 1.06; }
+.theme-gsa h2, .theme-gsa .h2 { letter-spacing: -0.03em; line-height: 1.12; }
+.theme-gsa h3, .theme-gsa .h3 { letter-spacing: -0.015em; }
+
+/* Texto com o degradê da logo */
+.theme-gsa .grad {
+  background: var(--gsa-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* sem suporte a background-clip: text, fica ciano */
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .theme-gsa .grad { color: var(--gsa-ice); background: none; }
+}
+
+/* Sobretítulo: "< TEXTO >" em monoespaçada, como o "SITES & APPS" da logo */
+.theme-gsa .eyebrow {
+  gap: 0.7em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--gsa-cyan);
+}
+.theme-gsa .eyebrow::before,
+.theme-gsa .eyebrow::after {
+  content: "<";
+  width: auto;
+  height: auto;
+  background: none;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--gsa-electric);
+}
+.theme-gsa .eyebrow::after { content: ">"; }
+/* bloco comum: se o texto quebrar, o ">" fica colado na última palavra */
+.theme-gsa .eyebrow { display: block; }
+.theme-gsa .eyebrow::before { margin-right: 0.7em; }
+.theme-gsa .eyebrow::after { margin-left: 0.7em; }
+
+.theme-gsa .label-caps {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+
+/* ==========================================================================
+   3. Botões e links
+   ========================================================================== */
+.theme-gsa .btn { border-radius: 6px; }
+.theme-gsa .btn--primary {
+  background: var(--blue);
+  color: #021120;
+  box-shadow: 0 0 0 1px rgba(108, 193, 255, 0.4), 0 10px 30px -10px var(--gsa-glow);
+  transition: background-color 0.15s ease, box-shadow 0.2s ease, transform 0.2s var(--ease);
+}
+.theme-gsa .btn--primary:hover {
+  background: var(--blue-hover);
+  box-shadow: 0 0 0 1px rgba(108, 193, 255, 0.7), 0 14px 40px -10px rgba(0, 151, 255, 0.6);
+}
+.theme-gsa .btn--primary:focus-visible { outline-color: #ffffff; }
+.theme-gsa .btn--secondary:hover { color: #ffffff; }
+.theme-gsa .link-arrow { color: var(--link); }
+
+.theme-gsa .skip-link { background: var(--blue); color: #021120; }
+
+
+/* ==========================================================================
+   4. Cabeçalho e painel do menu
+   ========================================================================== */
+.theme-gsa .site-header {
+  background: rgba(4, 6, 10, 0.96);
+  border-bottom: 1px solid var(--hairline);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .theme-gsa .site-header { background: rgba(4, 6, 10, 0.78); }
+}
+/* linha fina ciano sob o cabeçalho, que some nas pontas */
+.theme-gsa .site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(63, 176, 255, 0.55) 30%, rgba(63, 176, 255, 0.55) 70%, transparent);
+  pointer-events: none;
+}
+.theme-gsa .site-header.is-scrolled { box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.9); }
+.theme-gsa .site-nav__link { color: #b6c2d3; }
+.theme-gsa .site-nav__link:hover,
+.theme-gsa .site-nav__link[aria-current="page"] { color: #ffffff; }
+.theme-gsa .site-nav__link[aria-current="page"]::after {
+  background: var(--gsa-cyan);
+  box-shadow: 0 0 12px 1px var(--gsa-glow);
+}
+.theme-gsa .menu-toggle { color: #ffffff; }
+.theme-gsa .menu-toggle:hover { background: rgba(255, 255, 255, 0.06); }
+
+.theme-gsa .menu-panel { background: var(--gsa-black); }
+.theme-gsa .menu-panel__list a { color: #ffffff; border-bottom-color: var(--hairline); }
+.theme-gsa .menu-panel__list a .icon { color: var(--ink-muted); }
+.theme-gsa .menu-panel__list a[aria-current="page"],
+.theme-gsa .menu-panel__list a[aria-current="page"] .icon { color: var(--gsa-cyan); }
+.theme-gsa .menu-panel__contact a { color: #ffffff; }
+.theme-gsa .menu-panel__contact .icon { color: var(--gsa-cyan); }
+
+
+/* ==========================================================================
+   5. Herói
+   Fundo preto com grade ciano, brilho azul atrás do palco e os sinais < >
+   da logo em traço fino, enormes, emoldurando o conteúdo.
+   ========================================================================== */
+.theme-gsa .hero--home { border-bottom: 1px solid var(--hairline); }
+.theme-gsa .hero--home::before {
+  background:
+    radial-gradient(44rem 30rem at 78% 34%, rgba(0, 151, 255, 0.24), transparent 70%),
+    radial-gradient(34rem 26rem at 8% 0%, rgba(63, 176, 255, 0.09), transparent 70%),
+    radial-gradient(60rem 18rem at 50% 100%, rgba(0, 151, 255, 0.08), transparent 70%);
+}
+.theme-gsa .hero--home::after {
+  background-image:
+    linear-gradient(to right, rgba(63, 176, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(63, 176, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 60% 30%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 75% at 60% 30%, #000 0%, transparent 78%);
+}
+
+/* os sinais < > gigantes */
+.hero__chevrons {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.hero__chevrons svg {
+  position: absolute;
+  top: 50%;
+  height: min(86%, 640px);
+  width: auto;
+  transform: translateY(-50%);
+  overflow: visible;
+}
+.hero__chevrons path {
+  fill: none;
+  stroke: url(#hero-chev-grad);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.hero__chevron--l { left: max(-60px, calc(50% - 760px)); }
+.hero__chevron--r { right: max(-60px, calc(50% - 760px)); }
+@media (max-width: 899px) {
+  .hero__chevrons svg { top: 26%; height: 46%; opacity: 0.35; }
+  .hero__chevron--l { left: -40px; }
+  .hero__chevron--r { right: -40px; }
+}
+
+.theme-gsa .hero__grid { padding-top: clamp(48px, 2rem + 4vw, 104px); }
+.theme-gsa .hero__title { max-width: 15ch; }
+@media (min-width: 900px) {
+  .theme-gsa .hero__title { max-width: none; }
+}
+@media (min-width: 1100px) {
+  /* Sora é mais larga que Inter Tight: o título segue em até 4 linhas */
+  .theme-gsa .hero__title { font-size: min(3.6rem, 8.6cqi); }
+}
+.theme-gsa .hero__lead { color: #b8c4d4; }
+.theme-gsa .hero__note .icon { color: var(--gsa-cyan); }
+
+/* palco: brilho ciano atrás das molduras */
+.theme-gsa .stage__devices { position: relative; }
+.theme-gsa .stage__devices::before {
+  content: "";
+  position: absolute;
+  inset: 8% 6% 4% 4%;
+  z-index: -1;
+  border-radius: 40px;
+  background: radial-gradient(closest-side, rgba(0, 151, 255, 0.45), transparent);
+  filter: blur(30px);
+  pointer-events: none;
+}
+.theme-gsa .stage__caption { color: var(--ink-muted); }
+.theme-gsa .stage__cta { color: var(--gsa-cyan); }
+
+/* faixa de fatos: quatro blocos com canto ciano */
+.theme-gsa .facts { border-top-color: var(--hairline); }
+.theme-gsa .fact { position: relative; }
+.theme-gsa .fact .icon { color: var(--gsa-cyan); filter: drop-shadow(0 0 6px rgba(0, 151, 255, 0.5)); }
+.theme-gsa .fact__title { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+
+/* ==========================================================================
+   6. Molduras (navegador e celular)
+   ========================================================================== */
+.theme-gsa .browser,
+.theme-gsa .browser--dark {
+  background: var(--gsa-panel);
+  box-shadow: 0 0 0 1px rgba(63, 176, 255, 0.22), 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+}
+.theme-gsa .browser__bar,
+.theme-gsa .browser--dark .browser__bar {
+  background: #0e1520;
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+.theme-gsa .browser__dots i,
+.theme-gsa .browser--dark .browser__dots i { background: rgba(255, 255, 255, 0.2); }
+.theme-gsa .browser__dots i:first-child { background: var(--gsa-cyan); }
+.theme-gsa .browser__url,
+.theme-gsa .browser--dark .browser__url {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+  font-family: var(--font-mono);
+  color: #9fb0c6;
+}
+.theme-gsa .hero--home .browser--dark { box-shadow: 0 0 0 1px rgba(63, 176, 255, 0.35), 0 0 60px -10px rgba(0, 151, 255, 0.35), 0 40px 80px -30px #000; }
+.theme-gsa .phone { box-shadow: 0 0 0 1px rgba(63, 176, 255, 0.4), 0 30px 60px -24px #000; }
+
+
+/* ==========================================================================
+   7. Seções
+   ========================================================================== */
+/* cada seção começa com uma linha ciano que some nas pontas */
+.theme-gsa main > .section { position: relative; }
+.theme-gsa main > .section::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(1200px, calc(100% - 2 * var(--gutter)));
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(63, 176, 255, 0.4), transparent);
+  pointer-events: none;
+}
+
+/* Índice de segmentos */
+.theme-gsa .seg-index__count { font-family: var(--font-mono); color: var(--gsa-cyan); }
+.theme-gsa .seg-index__link:hover { color: #ffffff; }
+.theme-gsa .seg-index__link:hover .icon { color: var(--gsa-cyan); }
+
+/* Demonstrações */
+.theme-gsa .model-item__meta { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.14em; }
+.theme-gsa .model-item__tag { color: var(--gsa-cyan); }
+.theme-gsa .model-item__demo { background: var(--ice); color: var(--link); }
+.theme-gsa .model-item:hover .model-item__demo { background: var(--ice-2); }
+.theme-gsa .model-item .browser { box-shadow: 0 0 0 1px rgba(63, 176, 255, 0.25), 0 14px 24px -16px #000; }
+@media (min-width: 600px) {
+  .theme-gsa .model-item .browser {
+    background: var(--gsa-panel);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 50px -30px #000;
+  }
+  .theme-gsa .model-item:hover .browser {
+    box-shadow: 0 0 0 1px rgba(63, 176, 255, 0.6), 0 0 40px -8px rgba(0, 151, 255, 0.45), 0 28px 48px -26px #000;
+  }
+  .theme-gsa .model-item__demo { background: none; }
+  .theme-gsa .model-item:hover .model-item__demo { background: none; color: var(--gsa-ice); }
+}
+
+/* Passos: números em monoespaçada com < >, linha ciano no topo */
+.theme-gsa .step:first-child,
+.theme-gsa .step { border-top-color: var(--hairline-strong); }
+.theme-gsa .step { position: relative; }
+.theme-gsa .step::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 64px;
+  height: 2px;
+  background: var(--gsa-cyan);
+  box-shadow: 0 0 12px 1px var(--gsa-glow);
+}
+.theme-gsa .step__num {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+.theme-gsa .step__num::before,
+.theme-gsa .step__num::after { color: var(--gsa-electric); font-weight: 400; }
+.theme-gsa .step__num::before { content: "<"; margin-right: 0.08em; }
+.theme-gsa .step__num::after { content: ">"; margin-left: 0.08em; }
+
+/* Índice numerado */
+.theme-gsa .index-list__num { font-family: var(--font-mono); font-weight: 500; color: var(--gsa-cyan); }
+.theme-gsa .index-list__item { transition: background-color 0.2s ease; }
+.theme-gsa .index-list__item:hover { background: linear-gradient(90deg, rgba(0, 151, 255, 0.07), transparent 70%); }
+.theme-gsa .index-list__item:hover .index-list__title { color: #ffffff; }
+.theme-gsa .index-list__item:hover .index-list__arrow { color: var(--gsa-cyan); }
+
+/* Quem somos: painel com brilho e < > ao fundo */
+.theme-gsa #quem-somos { overflow: clip; isolation: isolate; background-color: var(--gsa-black-2); }
+.theme-gsa #quem-somos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(36rem 26rem at 15% 50%, rgba(0, 151, 255, 0.14), transparent 70%);
+}
+.theme-gsa .timeline { border-left-color: rgba(63, 176, 255, 0.35); }
+.theme-gsa .timeline__item::before { box-shadow: 0 0 0 2px var(--gsa-cyan), 0 0 10px 2px var(--gsa-glow); }
+.theme-gsa .timeline__label { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.18em; }
+
+/* Perguntas */
+.theme-gsa .accordion__item > summary:hover { color: var(--gsa-ice); }
+.theme-gsa .accordion__item[open] .accordion__icon { background: var(--gsa-cyan); border-color: var(--gsa-cyan); box-shadow: 0 0 14px -2px var(--gsa-glow); }
+.theme-gsa .accordion__item[open] .accordion__icon::before,
+.theme-gsa .accordion__item[open] .accordion__icon::after { background: #021120; }
+
+
+/* ==========================================================================
+   8. Faixa de chamada e rodapé
+   ========================================================================== */
+.theme-gsa .site-footer { border-top: 1px solid var(--hairline); }
+.theme-gsa .cta-band { border-bottom-color: var(--hairline); }
+.theme-gsa .cta-band::before {
+  background:
+    radial-gradient(40rem 22rem at 85% 55%, rgba(0, 151, 255, 0.26), transparent 70%),
+    linear-gradient(to right, rgba(63, 176, 255, 0.06) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, rgba(63, 176, 255, 0.06) 1px, transparent 1px) 0 0 / 48px 48px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+}
+.theme-gsa .site-footer__title { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.2em; color: var(--gsa-cyan); }
+.theme-gsa .site-footer__list .icon { color: var(--gsa-cyan); }
