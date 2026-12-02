@@ -33,9 +33,9 @@ As cenas foram criadas do zero no ImageGen para a demonstração da farmácia de
 |---|---|
 | `bem-estar-drogaria-atendimento` | Farmacêutica atende uma cliente ao balcão branco, perto das seções de higiene e beleza. |
 | `bem-estar-drogaria-fachada` | Fachada térrea em Campinas, com entrada envidraçada e o letreiro fictício Bem Estar em branco e verde. |
-| `bem-estar-pressao` | Braçadeira e aparelho de pressão durante atendimento, com enquadramento nas mãos e nos braços. |
-| `bem-estar-glicemia` | Glicosímetro e tira de teste lacrada sobre uma bandeja clara. |
-| `bem-estar-vacinacao` | Frasco de vacina e materiais lacrados em uma sala de atendimento. |
+| `bem-estar-drogaria-pressao` | Aferição de pressão no balcão branco, com braçadeira em destaque e gôndolas claras ao fundo. |
+| `bem-estar-drogaria-glicemia` | Glicosímetro verde-claro e tira de teste lacrada no balcão da drogaria. |
+| `bem-estar-drogaria-vacinacao` | Frasco lacrado, materiais embalados e caderneta de vacinação em uma sala clara com detalhes em verde. |
 | `bem-estar-drogaria-dermo` | Protetor solar e hidratantes de marcas fictícias, com rótulos em português, em uma gôndola clara. |
 
 ## Acervo anterior de Pexels e Unsplash
