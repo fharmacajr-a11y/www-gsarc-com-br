@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Início (/) - tema "Sites & Apps", no estilo da logo da GSA.
-   Carregada depois de site.css, só na home. Ativada por <body class="theme-gsa">.
+   Tema "Sites & Apps", no estilo da logo da GSA.
+   Carregada depois de site.css na home e em /modelos/ (que soma
+   modelos-tema.css). Ativada por <body class="theme-gsa">.
 
    Dois temas, com o mesmo estilo:
    - claro (padrão): fundo branco, azul elétrico da logo;
@@ -40,9 +41,10 @@
 }
 
 /* ---- tema claro (padrão) ----
-   .hero--home entra aqui porque site.css o põe no contexto escuro */
+   .hero--home e .page-hero entram aqui porque site.css os põe no contexto escuro */
 .theme-gsa,
-.theme-gsa .hero--home {
+.theme-gsa .hero--home,
+.theme-gsa .page-hero {
   --t-bg: #ffffff;
   --t-bg-2: #f3f7fc;                /* seções alternadas, com um toque de azul */
   --t-panel: #f6f9fd;               /* barras das molduras */
@@ -108,6 +110,7 @@
 /* ---- tema escuro: a página toda, ou só as faixas escuras no tema claro ---- */
 html[data-theme="dark"] .theme-gsa,
 html[data-theme="dark"] .theme-gsa .hero--home,
+html[data-theme="dark"] .theme-gsa .page-hero,
 .theme-gsa .section--dark,
 .theme-gsa .site-footer {
   --t-bg: #04060a;
