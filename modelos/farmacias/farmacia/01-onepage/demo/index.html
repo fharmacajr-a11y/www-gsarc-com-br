@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#064e3b" />
     <link rel="icon" type="image/svg+xml" href="assets/img/logo-bem-estar.svg" />
     <link rel="preload" href="assets/fonts/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/demo.css" />
+    <link rel="stylesheet" href="assets/css/demo.css?v=bem-estar-20261202" />
   </head>
   <body data-hours='{"1": [7, 22], "2": [7, 22], "3": [7, 22], "4": [7, 22], "5": [7, 22], "6": [7, 20], "0": [8, 14]}'>
     <script src="/assets/js/demo-bar.js"></script>
@@ -54,49 +54,46 @@
       <section class="hero-split" id="inicio" aria-labelledby="inicio-titulo">
         <div class="container hero-split__inner">
           <div class="hero-split__copy">
-            <p class="tag tag--soft open-status" data-open-status>Seg a sex, 7h às 22h</p>
-            <h1 id="inicio-titulo">Cuidado de perto, todos os dias, no seu bairro.</h1>
-            <p class="hero__lead">Atendimento farmacêutico sem pressa, serviços de saúde sem agendamento e entrega rápida no Jardim Primavera e região.</p>
+            <p class="eyebrow">Jardim Primavera · Campinas</p>
+            <h1 id="inicio-titulo">Sua farmácia, <em>sempre por perto.</em></h1>
+            <p class="hero__lead">Atendimento farmacêutico, serviços de saúde sem agendamento e entrega pelo WhatsApp.</p>
             <div class="hero__actions">
               <a class="btn btn--whats btn--lg" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Farm%C3%A1cia%20Bem%20Estar."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-2z"/></svg>Pedir pelo WhatsApp</a>
               <a class="btn btn--ghost btn--lg" href="#servicos">Ver serviços</a>
             </div>
-            <ul class="hero__facts">
-              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Farmacêutico o dia todo</li>
-              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h5l3-6h-4M12 8h3l3.5 9"/><path d="M5.5 17 9 11h4"/></svg>Entrega no bairro</li>
-              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Aceitamos convênios</li>
-            </ul>
           </div>
-          <div class="hero-split__media">
-            <img src="assets/img/fotos/gsa-original-bem-estar-1000x1250.webp" srcset="assets/img/fotos/gsa-original-bem-estar-560x700.webp 560w, assets/img/fotos/gsa-original-bem-estar-1000x1250.webp 1000w" sizes="(min-width: 960px) 470px, 92vw" alt="Farmacêutica de jaleco apoiada no balcão de madeira da farmácia" width="1000" height="1250" fetchpriority="high" decoding="async" />
-            <p class="float-card float-card--a"><span class="float-card__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h5l3-6h-4M12 8h3l3.5 9"/><path d="M5.5 17 9 11h4"/></svg></span><span><strong>Entrega em até 40 min</strong>Grátis acima de R$&nbsp;60</span></p>
-            <p class="float-card float-card--b"><span class="float-card__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><span><strong>4,9 no Google</strong>Mais de 300 avaliações</span></p>
-          </div>
+          <img class="hero-split__photo" src="assets/img/fotos/bem-estar-capa-1200x900.webp" srcset="assets/img/fotos/bem-estar-capa-640x480.webp 640w, assets/img/fotos/bem-estar-capa-1200x900.webp 1200w" sizes="(min-width: 1280px) 560px, (min-width: 960px) 47vw, 92vw" alt="Farmacêutica sorrindo atrás do balcão da Farmácia Bem Estar" width="1200" height="900" fetchpriority="high" decoding="async" />
+        </div>
+        <div class="hero-split__details">
+          <ul class="container hero__facts" aria-label="Destaques da farmácia">
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Farmacêutico o dia todo</li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h5l3-6h-4M12 8h3l3.5 9"/><path d="M5.5 17 9 11h4"/></svg>Entrega em até 40 min</li>
+            <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Aceitamos convênios</li>
+          </ul>
         </div>
       </section>
 
       <section class="section" id="servicos" aria-labelledby="servicos-titulo">
         <div class="container">
-          <div class="section-head section-head--center">
-          <p class="eyebrow">Serviços farmacêuticos</p>
-          <h2 id="servicos-titulo">Mais que remédio: cuidado com a sua saúde</h2>
-          <p class="lead">Serviços feitos por farmacêutico, em sala reservada e sem precisar marcar hora.</p>
-        </div>
+          <div class="section-head">
+            <h2 id="servicos-titulo">Serviços farmacêuticos</h2>
+            <p class="lead">Aferição de pressão, teste de glicemia e outros cuidados com atendimento em sala reservada.</p>
+          </div>
           <div class="grid grid--4">
             <article class="card">
-            <div class="card__media"><img src="assets/img/fotos/f-pressao-1200x800.webp" srcset="assets/img/fotos/f-pressao-640x427.webp 640w, assets/img/fotos/f-pressao-1200x800.webp 1200w" sizes="(min-width: 1000px) 270px, (min-width: 640px) 45vw, 92vw" alt="Farmacêutico medindo a pressão arterial de uma cliente" width="1200" height="800" loading="lazy" decoding="async" /></div>
+            <div class="card__media"><img src="assets/img/fotos/bem-estar-pressao-840x630.webp" srcset="assets/img/fotos/bem-estar-pressao-480x360.webp 480w, assets/img/fotos/bem-estar-pressao-840x630.webp 840w" sizes="(min-width: 1000px) 270px, (min-width: 640px) 45vw, 92vw" alt="Aparelho de pressão com braçadeira no braço de um cliente" width="840" height="630" loading="lazy" decoding="async" /></div>
             <div class="card__body"><span class="card__tag">Sem agendamento</span><h3>Aferição de pressão</h3><p>Medição com aparelho calibrado e anotação na sua carteirinha de controle.</p></div>
           </article>
             <article class="card">
-            <div class="card__media"><img src="assets/img/fotos/g-teste-1200x800.webp" srcset="assets/img/fotos/g-teste-640x427.webp 640w, assets/img/fotos/g-teste-1200x800.webp 1200w" sizes="(min-width: 1000px) 270px, (min-width: 640px) 45vw, 92vw" alt="Teste de glicemia com furo no dedo e glicosímetro" width="1200" height="800" loading="lazy" decoding="async" /></div>
+            <div class="card__media"><img src="assets/img/fotos/bem-estar-glicemia-840x630.webp" srcset="assets/img/fotos/bem-estar-glicemia-480x360.webp 480w, assets/img/fotos/bem-estar-glicemia-840x630.webp 840w" sizes="(min-width: 1000px) 270px, (min-width: 640px) 45vw, 92vw" alt="Glicosímetro e tira de teste sobre uma bandeja" width="840" height="630" loading="lazy" decoding="async" /></div>
             <div class="card__body"><span class="card__tag">Resultado na hora</span><h3>Teste de glicemia</h3><p>Resultado em poucos minutos, com orientação sobre os valores e os próximos passos.</p></div>
           </article>
             <article class="card">
-            <div class="card__media"><img src="assets/img/fotos/g-vacina-1200x800.webp" srcset="assets/img/fotos/g-vacina-640x427.webp 640w, assets/img/fotos/g-vacina-1200x800.webp 1200w" sizes="(min-width: 1000px) 270px, (min-width: 640px) 45vw, 92vw" alt="Profissional de luvas aplicando vacina no braço de uma pessoa" width="1200" height="800" loading="lazy" decoding="async" /></div>
+            <div class="card__media"><img src="assets/img/fotos/bem-estar-vacinacao-840x630.webp" srcset="assets/img/fotos/bem-estar-vacinacao-480x360.webp 480w, assets/img/fotos/bem-estar-vacinacao-840x630.webp 840w" sizes="(min-width: 1000px) 270px, (min-width: 640px) 45vw, 92vw" alt="Frasco de vacina e material lacrado em uma bandeja" width="840" height="630" loading="lazy" decoding="async" /></div>
             <div class="card__body"><span class="card__tag">Consulte as vacinas</span><h3>Vacinação</h3><p>Vacinas aplicadas por farmacêutico habilitado, com registro na sua carteira de vacinação.</p></div>
           </article>
             <article class="card">
-            <div class="card__media"><img src="assets/img/fotos/f-skincare-1200x800.webp" srcset="assets/img/fotos/f-skincare-640x427.webp 640w, assets/img/fotos/f-skincare-1200x800.webp 1200w" sizes="(min-width: 1000px) 270px, (min-width: 640px) 45vw, 92vw" alt="Mulher com toalha no cabelo cuidando da pele do rosto" width="1200" height="800" loading="lazy" decoding="async" /></div>
+            <div class="card__media"><img src="assets/img/fotos/bem-estar-dermo-840x630.webp" srcset="assets/img/fotos/bem-estar-dermo-480x360.webp 480w, assets/img/fotos/bem-estar-dermo-840x630.webp 840w" sizes="(min-width: 1000px) 270px, (min-width: 640px) 45vw, 92vw" alt="Embalagens de cuidados com a pele sobre uma base de pedra" width="840" height="630" loading="lazy" decoding="async" /></div>
             <div class="card__body"><span class="card__tag">Orientação grátis</span><h3>Dermocosméticos</h3><p>Ajuda para escolher protetor solar, hidratante e o cuidado certo para o seu tipo de pele.</p></div>
           </article>
           </div>
@@ -112,8 +109,8 @@
       <section class="section section--soft" id="sobre" aria-labelledby="sobre-titulo">
         <div class="container split">
           <figure class="split__media">
-            <img src="assets/img/fotos/g-atendimento-1200x900.webp" srcset="assets/img/fotos/g-atendimento-640x480.webp 640w, assets/img/fotos/g-atendimento-1200x900.webp 1200w" sizes="(min-width: 960px) 540px, 92vw" alt="Farmacêutico atendendo uma cliente no balcão e mostrando um produto" width="1200" height="900" loading="lazy" decoding="async" />
-            <p class="split__badge"><strong>Desde 2008</strong>no Jardim Primavera</p>
+            <img src="assets/img/fotos/bem-estar-atendimento-1200x900.webp" srcset="assets/img/fotos/bem-estar-atendimento-640x480.webp 640w, assets/img/fotos/bem-estar-atendimento-1200x900.webp 1200w" sizes="(min-width: 960px) 540px, 92vw" alt="Farmacêutica conversa com uma cliente no balcão" width="1200" height="900" loading="lazy" decoding="async" />
+            <figcaption class="split__caption">No Jardim Primavera desde 2008</figcaption>
           </figure>
           <div class="split__copy">
             <p class="eyebrow">A farmácia</p>
@@ -148,7 +145,7 @@
       <section class="section" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
         <div class="container">
           <div class="section-head section-head--center">
-          <p class="eyebrow">Quem compra aqui</p>
+          <p class="eyebrow">Depoimentos ilustrativos</p>
           <h2 id="avaliacoes-titulo">O que os clientes dizem</h2>
         </div>
           <div class="reviews"><figure class="review">
@@ -193,7 +190,7 @@
                 <a class="btn btn--ghost" href="tel:+550030000000"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></svg>Ligar</a>
               </div>
             </div>
-            <div class="visit__photo"><img src="assets/img/fotos/f-fachada-1000x1250.webp" srcset="assets/img/fotos/f-fachada-560x700.webp 560w, assets/img/fotos/f-fachada-1000x1250.webp 1000w" sizes="(min-width: 1100px) 400px, (min-width: 760px) 45vw, 92vw" alt="Fachada de farmácia com a cruz verde iluminada" width="1000" height="1250" loading="lazy" decoding="async" /></div>
+            <div class="visit__photo"><img src="assets/img/fotos/bem-estar-fachada-1000x1250.webp" srcset="assets/img/fotos/bem-estar-fachada-560x700.webp 560w, assets/img/fotos/bem-estar-fachada-1000x1250.webp 1000w" sizes="(min-width: 1100px) 400px, (min-width: 760px) 45vw, 92vw" alt="Fachada da farmácia com entrada envidraçada e cruz verde" width="1000" height="1250" loading="lazy" decoding="async" /></div>
           </div>
         </div>
       </section>

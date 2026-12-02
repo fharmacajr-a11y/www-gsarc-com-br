@@ -10,7 +10,7 @@
   };
 
   var MODELS = {
-    "farmacia-onepage": ["Farmácia OnePage", "farmacias/farmacia/01-onepage/"],
+    "farmacia-onepage": ["Farmácia OnePage", "farmacias/farmacia/01-onepage/", "preview.webp?v=bem-estar-20261202"],
     "farmacia-institucional": ["Farmácia Institucional", "farmacias/farmacia/02-institucional/"],
     "farmacia-ofertas": ["Farmácia com Ofertas", "farmacias/farmacia/03-ofertas/"],
     "farmacia-catalogo": ["Farmácia com Catálogo", "farmacias/farmacia/04-catalogo/"],
@@ -150,7 +150,7 @@
         $("[data-match-name]").textContent = model[0];
         $("[data-match-link]").setAttribute("href", "/modelos/" + model[1] + "demo/");
         var img = $("[data-match-img]");
-        img.setAttribute("src", "/modelos/" + model[1] + "preview.webp");
+        img.setAttribute("src", "/modelos/" + model[1] + (model[2] || "preview.webp"));
         img.setAttribute("alt", "Tela da demonstração do modelo " + model[0]);
         shownKey = key;
       }

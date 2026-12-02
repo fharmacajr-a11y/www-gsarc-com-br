@@ -8,7 +8,7 @@ As 16 imagens de abertura foram geradas do zero para o GSA com a ferramenta nati
 
 | Demonstração | Prefixo dos arquivos | Cena solicitada ao ImageGen |
 |---|---|---|
-| Farmácia Bem Estar | `gsa-original-bem-estar` | Retrato de uma farmacêutica sorrindo ao balcão de madeira, com luz natural e ambiente acolhedor de farmácia de bairro. |
+| Farmácia Bem Estar | `bem-estar-capa` | Farmacêutica sorrindo ao balcão de carvalho de uma farmácia de bairro em Campinas, com luz de janela e tons de verde-sálvia. |
 | Farmácia Cedro | `gsa-original-cedro` | Farmacêutico atendendo uma cliente ao balcão de nogueira de uma farmácia familiar, em luz suave. |
 | Drogaria Preço Bom | `gsa-original-preco-bom` | Três embalagens de cuidados pessoais sem marca sobre um pedestal rosa, em uma composição de estúdio. |
 | Alecrim Farmácia & Beleza | `gsa-original-alecrim` | Creme e sérum com ramos de alecrim sobre calcário, em tons suaves de damasco. |
@@ -24,6 +24,19 @@ As 16 imagens de abertura foram geradas do zero para o GSA com a ferramenta nati
 | TransModelo Logística | `transmodelo-estrada` | Caminhão branco em uma curva da Serra do Mar, em luz azul do amanhecer. |
 | Expresso Modelo Transportes | `expresso-frota` | Frota estacionada em um centro de distribuição ao anoitecer, com docas iluminadas em âmbar. |
 | Glacial Climatização | `glacial-climatizacao` | Técnico inspecionando um aparelho de ar-condicionado split instalado na parede de uma casa em Goiânia. |
+
+## Outras imagens originais da Farmácia Bem Estar
+
+As cenas também foram criadas do zero no ImageGen, com iluminação natural e elementos em madeira clara, marfim e verde.
+
+| Prefixo dos arquivos | Cena solicitada ao ImageGen |
+|---|---|
+| `bem-estar-atendimento` | Farmacêutica conversando com uma cliente no balcão da farmácia. |
+| `bem-estar-fachada` | Entrada envidraçada de uma farmácia de bairro em Campinas, com cruz verde e luz de fim de tarde. |
+| `bem-estar-pressao` | Braçadeira e aparelho de pressão durante atendimento, com enquadramento nas mãos e nos braços. |
+| `bem-estar-glicemia` | Glicosímetro e tira de teste lacrada sobre uma bandeja clara. |
+| `bem-estar-vacinacao` | Frasco de vacina e materiais lacrados em uma sala de atendimento. |
+| `bem-estar-dermo` | Embalagens de cuidados com a pele em creme, verde-sálvia e vidro âmbar sobre pedra clara. |
 
 ## Acervo anterior de Pexels e Unsplash
 
