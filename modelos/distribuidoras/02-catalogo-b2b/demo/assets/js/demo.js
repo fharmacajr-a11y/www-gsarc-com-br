@@ -16,8 +16,9 @@
     return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   }
 
+  var DEMO_PREFIX = "[TESTE] Mensagem enviada de uma demonstração da GSA (gsarc.com.br). Não é um pedido real.\n\n";
   function wa(number, text) {
-    return "https://wa.me/" + number + "?text=" + encodeURIComponent(text);
+    return "https://wa.me/" + number + "?text=" + encodeURIComponent(DEMO_PREFIX + text);
   }
 
   var toastEl = null;
