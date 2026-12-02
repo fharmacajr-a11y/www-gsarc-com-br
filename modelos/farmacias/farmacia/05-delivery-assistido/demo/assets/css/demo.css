@@ -3094,6 +3094,28 @@ figure {
 .hero-split__media > img {
   aspect-ratio: 4 / 3.4;
 }
+@media (max-width: 639px) {
+  .hero-split__inner {
+    gap: 20px;
+    padding-block: 28px 48px;
+  }
+  .hero-split__copy {
+    display: contents;
+  }
+  .hero-split__media {
+    grid-row: 2;
+  }
+  .hero-split__media > img {
+    aspect-ratio: 4 / 3;
+  }
+  .hero-split__copy .fee-box {
+    margin-top: 12px;
+  }
+  .hero-split__copy .closed-note,
+  .hero-split__copy .hero__actions {
+    margin-top: 0;
+  }
+}
 .prod .price__now {
   color: var(--heading);
 }

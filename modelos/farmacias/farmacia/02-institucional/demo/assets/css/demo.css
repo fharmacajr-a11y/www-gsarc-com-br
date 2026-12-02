@@ -883,7 +883,36 @@ h3 {
 }
 
 .hero__copy {
-  max-width: 640px;
+  max-width: 560px;
+}
+
+@media (max-width: 719px) {
+  .hero::after {
+    display: none;
+  }
+
+  .hero__media {
+    position: relative;
+    height: clamp(210px, 46vw, 320px);
+    z-index: 0;
+  }
+
+  .hero__media img {
+    object-position: 88% 36%;
+    z-index: 0;
+  }
+
+  .hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 58%, var(--brand-deep));
+  }
+
+  .hero__inner {
+    min-height: auto;
+    padding-block: 8px 48px;
+  }
 }
 
 .hero h1 {

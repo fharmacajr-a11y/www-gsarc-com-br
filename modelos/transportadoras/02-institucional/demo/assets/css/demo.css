@@ -575,6 +575,10 @@ a.topbar__item:hover {
   background: linear-gradient(100deg, rgba(5, 31, 49, 0.95) 0%, rgba(5, 31, 49, 0.82) 40%, rgba(5, 31, 49, 0.3) 78%, rgba(5, 31, 49, 0.15) 100%);
 }
 
+.hero::before {
+  background: linear-gradient(90deg, rgba(5, 31, 49, 0.95) 0%, rgba(5, 31, 49, 0.7) 43%, rgba(5, 31, 49, 0.12) 76%, rgba(5, 31, 49, 0.05) 100%);
+}
+
 .hero__inner {
   display: flex;
   flex-direction: column;
@@ -615,7 +619,28 @@ a.topbar__item:hover {
 }
 
 @media (max-width: 767px) {
-  .hero::before,
+  .hero picture {
+    position: relative;
+    display: block;
+    height: clamp(132px, 42vw, 220px);
+  }
+  .hero__photo {
+    object-position: center;
+    z-index: auto;
+  }
+  .hero::before {
+    content: none;
+  }
+  .hero picture::after {
+    content: "";
+    position: absolute;
+    inset: 62% 0 0;
+    background: linear-gradient(transparent, var(--petrol-dark));
+  }
+  .hero__inner {
+    min-height: auto;
+    padding-top: 18px;
+  }
   .page-hero::before {
     background: linear-gradient(180deg, rgba(5, 31, 49, 0.78) 0%, rgba(5, 31, 49, 0.88) 100%);
   }

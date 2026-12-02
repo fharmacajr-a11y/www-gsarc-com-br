@@ -3215,68 +3215,33 @@ figure {
   border-color: var(--accent);
   color: var(--accent);
 }
-.stage {
-  position: relative;
-  aspect-ratio: 1.08;
+.hero-cat__photo {
+  display: block;
+  aspect-ratio: 1;
+  object-fit: cover;
   max-width: 560px;
   width: 100%;
+  height: auto;
   justify-self: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 26px 64px -32px rgba(4, 40, 46, 0.8);
 }
-.stage__disc {
-  position: absolute;
-  inset: 6% 4% 4%;
-  border-radius: 32px;
-  background: linear-gradient(160deg, #f6fbfb 0%, #dcefef 100%);
-}
-.stage__p {
-  position: absolute;
-  width: auto;
-  filter: drop-shadow(0 16px 16px rgba(4, 40, 46, 0.2));
-}
-.stage__p--1 { height: 70%; left: 50%; bottom: 8%; z-index: 3; transform: translateX(-50%); }
-.stage__p--2 { height: 42%; left: 8%; bottom: 7%; z-index: 2; }
-.stage__p--3 { height: 52%; right: 9%; bottom: 7%; z-index: 2; }
-.stage__p--4 { height: 50%; left: 22%; bottom: 27%; z-index: 1; }
-.stage__p--5 { height: 54%; right: 23%; bottom: 26%; z-index: 1; }
-.stage__card {
-  position: absolute;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: #fff;
-  color: var(--ink);
-  box-shadow: var(--shadow);
-  font-size: 0.82rem;
-  line-height: 1.25;
-}
-.stage__card strong {
-  display: block;
-  font-size: 0.95rem;
-  color: var(--heading);
-}
-.stage__card .ico {
-  flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  padding: 8px;
-  border-radius: 10px;
-  background: var(--soft);
-  color: var(--brand);
-}
-.stage__card--a { left: -3%; top: 34%; }
-.stage__card--b { right: -2%; top: 2%; }
 @media (min-width: 960px) {
   .hero-cat__inner { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 48px; }
 }
-@media (max-width: 520px) {
-  .stage__card { font-size: 0.74rem; padding: 8px 10px; }
-  .stage__card strong { font-size: 0.86rem; }
-  .stage__card .ico { width: 28px; height: 28px; padding: 6px; }
-  .stage__card--a { left: 0; top: auto; bottom: -2%; }
-  .stage__card--b { right: 0; top: 0; }
+@media (max-width: 640px) {
+  .hero-cat__inner { gap: 0; padding-top: 32px; }
+  .hero-cat__inner > div { display: contents; }
+  .hero-cat .tag { justify-self: start; margin-bottom: 12px; }
+  .hero-cat__photo {
+    order: 1;
+    aspect-ratio: 4 / 3;
+    object-position: center 58%;
+    margin-top: 24px;
+  }
+  .hero-cat .bigsearch,
+  .hero-cat .popular { order: 2; }
 }
 
 /* ---------- perks */

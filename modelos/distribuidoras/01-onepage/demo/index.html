@@ -52,7 +52,10 @@
     </header>
     <main id="conteudo">
       <section class="hero hero--vertice" id="inicio" aria-labelledby="inicio-titulo">
-        <div class="hero__media"><img src="assets/img/fotos/d-hero-1600x900.webp" srcset="assets/img/fotos/d-hero-960x540.webp 960w, assets/img/fotos/d-hero-1600x900.webp 1600w, assets/img/fotos/d-hero-2400x1350.webp 2400w" sizes="100vw" alt="Corredor do centro de distribuição com prateleiras altas cheias de caixas" width="1600" height="900" fetchpriority="high" decoding="async" /></div>
+        <picture class="hero__media">
+          <source media="(max-width: 760px)" srcset="assets/img/fotos/vertice-armazem-mobile-780.webp" width="780" height="340" />
+          <img src="assets/img/fotos/vertice-armazem-1600.webp" srcset="assets/img/fotos/vertice-armazem-960.webp 960w, assets/img/fotos/vertice-armazem-1600.webp 1600w" sizes="100vw" alt="Funcionário movimenta caixas no corredor do centro de distribuição" width="1600" height="900" fetchpriority="high" decoding="async" />
+        </picture>
         <div class="container hero__inner">
           <div class="hero__copy">
             <p class="tag tag--glass hero-tag"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3.5 3.5v2.5h-7.5"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Atacado para o comércio do Paraná desde 2004</p>

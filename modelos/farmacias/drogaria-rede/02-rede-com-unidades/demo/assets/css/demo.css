@@ -76,7 +76,7 @@
   --topbar-bg: #0a2a26;
   --footer-bg: #0a2a26;
   --cta-bg: #00796b;
-  --hero-overlay: linear-gradient(90deg, rgba(5, 26, 23, 0.94) 0%, rgba(5, 26, 23, 0.78) 45%, rgba(5, 26, 23, 0.2) 100%);
+  --hero-overlay: linear-gradient(90deg, rgba(5, 26, 23, 0.85), rgba(5, 26, 23, 0.63) 48%, rgba(5, 26, 23, 0.06));
   --link: #00796b;
   --focus: #00796b;
   --font-brand: "Barlow Condensed", system-ui, sans-serif;
@@ -3047,16 +3047,17 @@ figure {
 .hero__inner {
   min-height: clamp(560px, 80vh, 720px);
 }
+.hero__media img { object-position: 68% center; }
 @media (max-width: 759px) {
   .hero { background: #061c19; }
   .hero::after { display: none; }
   .hero__media {
     position: relative;
     inset: auto;
-    height: 230px;
+    height: clamp(210px, 60vw, 320px);
     z-index: 0;
   }
-  .hero__media img { object-position: 68% 45%; }
+  .hero__media img { object-position: right 38%; }
   .hero__media::after {
     content: "";
     position: absolute;

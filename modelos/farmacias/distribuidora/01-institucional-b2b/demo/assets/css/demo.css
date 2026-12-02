@@ -3042,7 +3042,10 @@ figure {
 
 /* ---------- próprio desta demonstração ---------- */
 .hero--ipe {
-  --hero-overlay: linear-gradient(90deg, rgba(8, 36, 25, 0.93) 0%, rgba(8, 36, 25, 0.78) 48%, rgba(8, 36, 25, 0.25) 100%);
+  --hero-overlay: linear-gradient(90deg, rgba(8, 36, 25, 0.86), rgba(8, 36, 25, 0.66) 52%, rgba(8, 36, 25, 0.05));
+}
+.hero--ipe .hero__media img {
+  object-position: 68% center;
 }
 .hero--ipe .hero__inner {
   min-height: clamp(540px, 76vh, 700px);
@@ -3055,8 +3058,34 @@ figure {
   font-style: normal;
   color: var(--accent);
 }
-@media (max-width: 760px) {
-  .hero--ipe { --hero-overlay: linear-gradient(180deg, rgba(8, 36, 25, 0.8), rgba(8, 36, 25, 0.92)); }
+@media (max-width: 759px) {
+  .hero--ipe {
+    background: #0a2d20;
+  }
+
+  .hero--ipe::after {
+    display: none;
+  }
+
+  .hero--ipe .hero__media {
+    position: relative;
+    height: clamp(210px, 58vw, 310px);
+    z-index: 0;
+  }
+
+  .hero--ipe .hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 46%, #0a2d20);
+  }
+
+  .hero--ipe .hero__inner {
+    position: relative;
+    min-height: 0;
+    margin-top: -24px;
+    padding-block: 0 48px;
+  }
 }
 .trust {
   border-bottom: 1px solid var(--line);

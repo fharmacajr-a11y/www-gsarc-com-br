@@ -528,7 +528,7 @@ a.topbar__item:hover {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, rgba(8, 22, 37, 0.94) 0%, rgba(8, 22, 37, 0.82) 38%, rgba(8, 22, 37, 0.35) 75%, rgba(8, 22, 37, 0.2) 100%),
+    linear-gradient(90deg, rgba(8, 22, 37, 0.94) 0%, rgba(8, 22, 37, 0.72) 38%, rgba(8, 22, 37, 0.16) 72%, rgba(8, 22, 37, 0.04) 100%),
     linear-gradient(0deg, rgba(8, 22, 37, 0.65) 0%, rgba(8, 22, 37, 0) 35%);
 }
 
@@ -634,9 +634,27 @@ textarea::placeholder {
 }
 
 @media (max-width: 767px) {
+  .hero picture {
+    position: relative;
+    display: block;
+    height: clamp(132px, 42vw, 220px);
+  }
+  .hero__photo {
+    object-position: center;
+    z-index: auto;
+  }
   .hero::before {
-    background:
-      linear-gradient(180deg, rgba(8, 22, 37, 0.7) 0%, rgba(8, 22, 37, 0.82) 55%, rgba(8, 22, 37, 0.9) 100%);
+    content: none;
+  }
+  .hero picture::after {
+    content: "";
+    position: absolute;
+    inset: 62% 0 0;
+    background: linear-gradient(transparent, var(--navy));
+  }
+  .hero__inner {
+    min-height: auto;
+    padding-top: 18px;
   }
   .about__badge {
     right: 12px;

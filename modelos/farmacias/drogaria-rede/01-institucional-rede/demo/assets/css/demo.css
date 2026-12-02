@@ -887,6 +887,14 @@ h3 {
   background: var(--hero-overlay, linear-gradient(90deg, rgba(8, 20, 30, 0.86) 0%, rgba(8, 20, 30, 0.62) 48%, rgba(8, 20, 30, 0.12) 100%));
 }
 
+.hero--horizonte {
+  --hero-overlay: linear-gradient(90deg, rgba(6, 24, 52, 0.87), rgba(6, 24, 52, 0.63) 52%, rgba(6, 24, 52, 0.05));
+}
+
+.hero--horizonte .hero__media img {
+  object-position: 65% center;
+}
+
 .hero__inner {
   display: grid;
   align-content: center;
@@ -896,6 +904,36 @@ h3 {
 
 .hero__copy {
   max-width: 640px;
+}
+
+@media (max-width: 759px) {
+  .hero--horizonte {
+    background: #091f3c;
+  }
+
+  .hero--horizonte::after {
+    display: none;
+  }
+
+  .hero--horizonte .hero__media {
+    position: relative;
+    height: clamp(210px, 62vw, 320px);
+    z-index: 0;
+  }
+
+  .hero--horizonte .hero__media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 48%, #091f3c);
+  }
+
+  .hero--horizonte .hero__inner {
+    position: relative;
+    min-height: 0;
+    margin-top: -24px;
+    padding-block: 0 48px;
+  }
 }
 
 .hero h1 {

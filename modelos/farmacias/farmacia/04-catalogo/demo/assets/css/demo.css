@@ -3204,6 +3204,31 @@ h1, h2, h3, .price__now, .cat-tile strong, .banner strong {
   background: #fff;
   color: var(--brand-deep);
 }
+@media (max-width: 639px) {
+  .shop-hero__copy {
+    display: contents;
+  }
+  .shop-hero .tag {
+    justify-self: start;
+    margin: 22px 20px 12px;
+  }
+  .shop-hero h1 {
+    margin: 0 20px 20px;
+    font-size: clamp(1.95rem, 7vw, 2.6rem);
+  }
+  .shop-hero__media {
+    grid-row: 3;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+  .shop-hero .hero__lead {
+    margin: 18px 20px 0;
+  }
+  .shop-hero .hero__actions {
+    gap: 8px;
+    margin: 18px 20px 24px;
+  }
+}
 @media (min-width: 900px) {
   .shop-hero__box {
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);

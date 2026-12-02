@@ -3045,6 +3045,7 @@ figure {
 .hero-gl__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 56px);
   padding-block: clamp(40px, 6vw, 72px) 36px;
 }
 .hero-gl h1 {
@@ -3070,16 +3071,21 @@ figure {
 .hero-gl__media {
   position: relative;
   margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.7);
 }
 .hero-gl__media img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: auto;
+  aspect-ratio: 5 / 4;
   object-fit: cover;
+  object-position: center 30%;
 }
 .rating-card {
   position: absolute;
   left: 16px;
-  top: 16px;
+  bottom: 16px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -3107,37 +3113,8 @@ figure {
 @media (min-width: 960px) {
   .hero-gl__inner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    min-height: clamp(560px, 76vh, 700px);
     align-items: center;
-    padding-block: 72px 112px;
-  }
-  .hero-gl__copy {
-    padding-right: 48px;
-  }
-  .hero-gl__media {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 50%;
-    margin: 0;
-  }
-  .hero-gl__media img {
-    height: 100%;
-    aspect-ratio: auto;
-  }
-  .hero-gl__media::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, var(--brand-deep) 0%, rgba(7, 42, 79, 0) 22%);
-    z-index: 1;
-    pointer-events: none;
-  }
-  .rating-card {
-    top: 40px;
-    left: auto;
-    right: clamp(24px, 4vw, 64px);
+    padding-block: 62px 100px;
   }
 }
 .hero-gl .hero__facts .ico {
@@ -3145,6 +3122,13 @@ figure {
 }
 
 @media (max-width: 520px) {
+  .hero-gl__inner { gap: 0; }
+  .hero-gl__copy { display: contents; }
+  .hero-gl .tag { justify-self: start; margin-bottom: 12px; }
+  .hero-gl__media { order: 1; margin-top: 24px; }
+  .hero-gl__media img { aspect-ratio: 16 / 10; }
+  .hero-gl .hero__actions,
+  .hero-gl .hero__facts { order: 2; }
   .hero-gl .hero__actions .btn { width: 100%; }
 }
 

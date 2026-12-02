@@ -1,8 +1,33 @@
 # Créditos das fotos das demonstrações
 
-As fotos das demonstrações são de bancos de imagem com licença gratuita para uso comercial (Pexels e Unsplash).
-Nenhuma das duas licenças exige crédito, mas fica registrado aqui. Placas de veículos, logotipos e nomes legíveis foram borrados.
 As empresas, pessoas e depoimentos das demonstrações são fictícios.
+
+## Imagens originais de abertura
+
+As 16 imagens de abertura foram geradas do zero para o GSA com a ferramenta nativa ImageGen, sem fotos de referência. Cada imagem tem versões em WebP para diferentes larguras.
+
+| Demonstração | Prefixo dos arquivos | Cena solicitada ao ImageGen |
+|---|---|---|
+| Farmácia Bem Estar | `gsa-original-bem-estar` | Retrato de uma farmacêutica sorrindo ao balcão de madeira, com luz natural e ambiente acolhedor de farmácia de bairro. |
+| Farmácia Cedro | `gsa-original-cedro` | Farmacêutico atendendo uma cliente ao balcão de nogueira de uma farmácia familiar, em luz suave. |
+| Drogaria Preço Bom | `gsa-original-preco-bom` | Três embalagens de cuidados pessoais sem marca sobre um pedestal rosa, em uma composição de estúdio. |
+| Alecrim Farmácia & Beleza | `gsa-original-alecrim` | Creme e sérum com ramos de alecrim sobre calcário, em tons suaves de damasco. |
+| Farmácia Expressa | `gsa-original-expressa` | Ciclista entregando um pacote de papel kraft a uma cliente à porta de casa. |
+| Fórmula Viva | `gsa-original-formula-viva` | Frasco âmbar, cápsulas verde-sálvia e marfim e almofariz em uma bancada escura. |
+| Drogarias Horizonte | `horizonte-atendimento-original` | Farmacêutica conversando com uma cliente ao balcão de madeira em uma drogaria mineira, com luz natural quente. |
+| Drogarias Aurora | `aurora-fachada-original` | Fachada envidraçada de uma drogaria em Fortaleza ao anoitecer, com cruz verde e interior iluminado. |
+| Drogarias Viva Mais | `viva-mais-corrida-original` | Corredor segurando uma garrafa de água em um parque arborizado, sob luz natural quente. |
+| Ipê Farma Distribuidora | `ipe-centro-original` | Corredor de um centro de distribuição farmacêutica em Minas Gerais, com racks de aço e caixas organizadas. |
+| Farol Distribuidora | `farol-conferencia-original` | Conferente usando um leitor portátil para registrar uma caixa ao lado de um tablet. |
+| Vértice Distribuidora | `vertice-armazem` | Funcionário com uma paleteira no corredor de um armazém paranaense, entre racks azul-petróleo. |
+| Prisma Distribuidora | `prisma-higiene-infantil` | Embalagens sem marca de higiene e cuidados infantis em uma caixa de papelão e sobre um pedestal lavanda, em estúdio roxo. |
+| TransModelo Logística | `transmodelo-estrada` | Caminhão branco em uma curva da Serra do Mar, em luz azul do amanhecer. |
+| Expresso Modelo Transportes | `expresso-frota` | Frota estacionada em um centro de distribuição ao anoitecer, com docas iluminadas em âmbar. |
+| Glacial Climatização | `glacial-climatizacao` | Técnico inspecionando um aparelho de ar-condicionado split instalado na parede de uma casa em Goiânia. |
+
+## Acervo anterior de Pexels e Unsplash
+
+As fotos deste acervo foram obtidas sob licenças gratuitas para uso comercial. Placas, logotipos e nomes legíveis foram borrados.
 
 | Foto | Fotógrafo | Banco | Licença | Página original |
 |---|---|---|---|---|
