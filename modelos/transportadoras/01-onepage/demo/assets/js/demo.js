@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var DEMO_PREFIX = "[TESTE] Mensagem enviada de uma demonstração da GSA (gsarc.com.br). Não é um pedido real.\n\n";
 
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -168,7 +169,7 @@
       if (value("observacoes")) lines.push("", value("observacoes"));
 
       var phone = quoteForm.getAttribute("data-whatsapp");
-      window.location.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(lines.join("\n"));
+      window.location.href = "https://wa.me/" + phone + "?text=" + encodeURIComponent(DEMO_PREFIX + lines.join("\n"));
     });
   }
 
@@ -192,7 +193,7 @@
       input.removeAttribute("aria-invalid");
       var text = "Olá! Quero saber onde está a minha carga. Nota fiscal: " + code;
       window.location.href =
-        "https://wa.me/" + trackForm.getAttribute("data-whatsapp") + "?text=" + encodeURIComponent(text);
+        "https://wa.me/" + trackForm.getAttribute("data-whatsapp") + "?text=" + encodeURIComponent(DEMO_PREFIX + text);
     });
   }
 

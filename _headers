@@ -1,0 +1,9 @@
+# Headers de segurança (Cloudflare Pages).
+# A CSP está em modo só de relatório: confira o console do navegador antes de trocar
+# "Content-Security-Policy-Report-Only" por "Content-Security-Policy".
+# O HSTS está sem includeSubDomains e sem preload até confirmar que todos os subdomínios têm HTTPS.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'

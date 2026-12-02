@@ -1,5 +1,6 @@
 (function () {
   "use strict";
+  var DEMO_PREFIX = "[TESTE] Mensagem enviada de uma demonstração da GSA (gsarc.com.br). Não é um pedido real.\n\n";
 
   /* ---------------------------------------------------------- menu */
   var menuBtn = document.querySelector("[data-menu-btn]");
@@ -116,7 +117,7 @@
       if (value("observacoes")) lines.push("", value("observacoes"));
 
       window.location.href =
-        "https://wa.me/" + form.getAttribute("data-whatsapp") + "?text=" + encodeURIComponent(lines.join("\n"));
+        "https://wa.me/" + form.getAttribute("data-whatsapp") + "?text=" + encodeURIComponent(DEMO_PREFIX + lines.join("\n"));
     });
   }
 
