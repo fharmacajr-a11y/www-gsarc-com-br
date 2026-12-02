@@ -10,7 +10,7 @@
   };
 
   var MODELS = {
-    "farmacia-onepage": ["Farmácia OnePage", "farmacias/farmacia/01-onepage/", "preview.webp?v=bem-estar-20261202"],
+    "farmacia-onepage": ["Farmácia OnePage", "farmacias/farmacia/01-onepage/", "preview.webp?v=bem-estar-drogaria-20261202"],
     "farmacia-institucional": ["Farmácia Institucional", "farmacias/farmacia/02-institucional/"],
     "farmacia-ofertas": ["Farmácia com Ofertas", "farmacias/farmacia/03-ofertas/"],
     "farmacia-catalogo": ["Farmácia com Catálogo", "farmacias/farmacia/04-catalogo/"],

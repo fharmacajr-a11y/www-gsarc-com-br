@@ -59,8 +59,8 @@
   --accent-ink: #1d2a1f;
   --accent-hover: #f6d79e;
   --accent-on-dark: #efcb89;
-  --soft: #eff4ee;
-  --soft-2: #e3ede4;
+  --soft: #eff7f3;
+  --soft-2: #e2efe9;
   --heading: #0f2d24;
   --ring: rgba(11, 122, 85, 0.18);
   --btn-radius: 999px;
@@ -71,7 +71,6 @@
   --link: var(--brand);
   --focus: var(--brand);
   --font-brand: "Nunito", system-ui, sans-serif;
-  --font-editorial: "Iowan Old Style", Georgia, serif;
 }
 
 /* ============================================================
@@ -975,7 +974,7 @@ h3 {
 /* ------------------------------------------------------------ hero (split) */
 
 .hero-split {
-  background: #f7f7ee;
+  background: var(--soft);
 }
 
 .hero-split__inner {
@@ -991,22 +990,17 @@ h3 {
   color: var(--muted);
 }
 
-.hero-split h1,
-main h2 {
-  font-family: var(--font-editorial);
-  font-weight: 400;
-  letter-spacing: -0.035em;
-}
-
 .hero-split h1 {
-  font-size: clamp(2.75rem, 4.75vw, 4.125rem);
-  line-height: 1.02;
+  font-size: clamp(2.375rem, 4.5vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   text-wrap: wrap;
 }
 
 .hero-split h1 em {
   display: block;
   color: var(--brand);
+  font-style: normal;
 }
 
 .hero-split__photo {
@@ -1019,7 +1013,7 @@ main h2 {
 
 .hero-split__details {
   border-block: 1px solid var(--line);
-  background: #fdfdf9;
+  background: #fff;
 }
 
 .hero-split .hero__facts {
