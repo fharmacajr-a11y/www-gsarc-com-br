@@ -256,14 +256,10 @@ html[data-theme="dark"] .theme-gsa .section--dark { background-color: #080c13; }
 /* ==========================================================================
    3. Botões e links
    ========================================================================== */
-/* Forma de seta dos dois lados, como os < > da logo. --hex recorta o botão;
-   --hex-moldura desenha só o contorno (fica num ::before). */
+/* Forma de seta dos dois lados, como os < > da logo: --hex recorta o botão. */
 .theme-gsa {
   --pt: 20px;
   --hex: polygon(0 50%, var(--pt) 0, calc(100% - var(--pt)) 0, 100% 50%, calc(100% - var(--pt)) 100%, var(--pt) 100%);
-  --hex-moldura: polygon(evenodd,
-    0 50%, var(--pt) 0, calc(100% - var(--pt)) 0, 100% 50%, calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 50%,
-    1.5px 50%, calc(var(--pt) + 0.6px) calc(100% - 1px), calc(100% - var(--pt) - 0.6px) calc(100% - 1px), calc(100% - 1.5px) 50%, calc(100% - var(--pt) - 0.6px) 1px, calc(var(--pt) + 0.6px) 1px, 1.5px 50%);
 }
 .theme-gsa .btn {
   position: relative;
@@ -279,18 +275,17 @@ html[data-theme="dark"] .theme-gsa .section--dark { background-color: #080c13; }
 @media (max-width: 899px) {
   .theme-gsa .btn--sm { min-height: 40px; }
 }
-.theme-gsa .btn--secondary { border-color: transparent; }
-.theme-gsa .btn--secondary::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--btn2-line);
-  -webkit-clip-path: var(--hex-moldura);
-  clip-path: var(--hex-moldura);
-  pointer-events: none;
-  transition: background-color 0.15s ease;
+/* secundário: preenchimento azul bem claro, sem contorno (o contorno em diagonal
+   ficava serrilhado em algumas telas) */
+.theme-gsa .btn--secondary {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--t-accent) 11%, transparent);
+  color: var(--btn2-fg);
 }
-.theme-gsa .btn--secondary:hover::before { background: var(--btn2-line-hover); }
+.theme-gsa .btn--secondary:hover {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--t-accent) 20%, transparent);
+}
 .theme-gsa .btn:focus-visible { outline-offset: 4px; }
 .theme-gsa .btn--primary {
   background: var(--t-btn-bg);
@@ -594,3 +589,93 @@ html[data-theme="dark"] .theme-gsa .fact .icon { filter: drop-shadow(0 0 6px rgb
 }
 .theme-gsa .site-footer__title { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.2em; color: var(--t-accent); }
 .theme-gsa .site-footer__list .icon { color: var(--t-accent); }
+
+
+/* ==========================================================================
+   Carrossel de modelos (home e Modelos): uma fileira que desliza de lado,
+   com setas quadradas e a posição em monoespaçada
+   ========================================================================== */
+.grupo--carrossel .grupo__grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;
+  gap: 0 var(--s-4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+.grupo--carrossel .grupo__grid::-webkit-scrollbar { display: none; }
+.grupo--carrossel .grupo__grid > .model-item {
+  scroll-snap-align: start;
+  padding-block: 0;
+  border-bottom: 0;
+}
+@media (min-width: 600px) {
+  .grupo--carrossel .grupo__grid {
+    grid-auto-columns: calc((100% - var(--s-6)) / 2);
+    gap: 0 var(--s-6);
+  }
+}
+@media (min-width: 900px) {
+  .grupo--carrossel .grupo__grid {
+    grid-auto-columns: calc((100% - 2 * var(--s-8)) / 3);
+    gap: 0 var(--s-8);
+  }
+}
+.carrossel-nav {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.carrossel-nav[hidden] { display: none; }
+.carrossel-nav__pos {
+  min-width: 7.5ch;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  color: var(--c-muted);
+}
+.carrossel-nav__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 0;
+  background: var(--t-bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.carrossel-nav__btn .icon { width: 18px; height: 18px; }
+.carrossel-nav__btn:hover:not(:disabled) { border-color: var(--t-accent); color: var(--t-accent); }
+.carrossel-nav__btn:disabled { color: var(--c-muted); opacity: 0.4; cursor: default; }
+.carrossel-nav__btn:focus-visible { outline: 2px solid var(--focus, var(--t-accent)); outline-offset: 2px; }
+@media (max-width: 599px) {
+  .carrossel-nav__btn { width: 38px; height: 38px; }
+  .carrossel-nav__pos { display: none; }
+}
+/* home: rótulo "Em destaque" e setas na mesma linha, acima da fileira */
+.destaques__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.theme-gsa .destaques__label { color: var(--c-muted); }
+.destaques__topo .carrossel-nav { grid-column: auto; grid-row: auto; margin: 0; }
+/* no escuro o azul claro some: preenchimento mais forte */
+html[data-theme="dark"] .theme-gsa .btn--secondary,
+.theme-gsa .section--dark .btn--secondary,
+.theme-gsa .cta-band .btn--secondary { background: color-mix(in srgb, var(--t-accent) 22%, transparent); }
+html[data-theme="dark"] .theme-gsa .btn--secondary:hover,
+.theme-gsa .section--dark .btn--secondary:hover,
+.theme-gsa .cta-band .btn--secondary:hover { background: color-mix(in srgb, var(--t-accent) 32%, transparent); }

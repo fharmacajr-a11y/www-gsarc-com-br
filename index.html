@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128">
     <!-- /gsa:head -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=JetBrains+Mono:wght@500;600&display=swap">
-    <link rel="stylesheet" href="/assets/css/pages/home.css?v=20261204c">
+    <link rel="stylesheet" href="/assets/css/pages/home.css?v=20261204d">
     <script>
       /* tema da home: claro por padrão; a escolha do botão fica guardada (antes de desenhar, sem piscar) */
       (function () {
@@ -180,7 +180,16 @@
               <li><a class="seg-index__link" href="/modelos/#outras-empresas"><span class="seg-index__name">Outras empresas</span><span class="seg-index__count">1<span class="visually-hidden"> modelo</span></span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
             </ul>
           </nav>
-          <ul class="model-grid" aria-label="Demonstrações em destaque">
+          <div class="grupo--carrossel destaques" data-carrossel>
+          <div class="destaques__topo">
+            <p class="destaques__label label-caps">Em destaque</p>
+            <div class="carrossel-nav" data-carrossel-nav hidden>
+              <button class="carrossel-nav__btn" type="button" data-carrossel-prev aria-label="Modelos anteriores"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <span class="carrossel-nav__pos" data-carrossel-pos aria-hidden="true"></span>
+              <button class="carrossel-nav__btn" type="button" data-carrossel-next aria-label="Próximos modelos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <ul class="model-grid grupo__grid" aria-label="Demonstrações em destaque">
             <li class="model-item">
               <div class="model-item__media">
                 <div class="browser">
@@ -296,6 +305,7 @@
               </div>
             </li>
           </ul>
+          </div>
         </div>
       </section>
 
@@ -451,6 +461,7 @@
     </footer>
     <!-- /gsa:footer -->
     <script src="/assets/js/main.js?v=20261128"></script>
+    <script src="/assets/js/carrossel.js?v=20261204"></script>
     <script>
       /* botão de tema (claro/escuro) da home */
       (function () {
