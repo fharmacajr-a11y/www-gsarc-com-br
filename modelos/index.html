@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=JetBrains+Mono:wght@500;600&display=swap">
     <link rel="stylesheet" href="/assets/css/pages/home.css?v=20261204b">
     <link rel="stylesheet" href="/assets/css/pages/modelos.css?v=20261204">
-    <link rel="stylesheet" href="/assets/css/pages/modelos-tema.css?v=20261204d">
+    <link rel="stylesheet" href="/assets/css/pages/modelos-tema.css?v=20261204e">
     <script>
       /* tema do site (home e modelos): claro por padrão; a escolha do botão fica guardada (antes de desenhar, sem piscar) */
       (function () {
@@ -246,6 +246,11 @@
           <p class="eyebrow">Modelos</p>
           <h1 class="h1 page-hero__title" id="pagina-titulo">Modelos de site com demonstração</h1>
           <p class="lead">Explore modelos para farmácias de bairro, de manipulação, redes de drogarias e&nbsp;transportadoras. Abra a&nbsp;demonstração e&nbsp;teste no celular.</p>
+          <div class="hero-term" aria-hidden="true">
+            <div class="hero-term__bar"><span></span><span></span><span></span><em>gsa ~ modelos</em></div>
+            <p><b>$</b> gsa modelos --listar</p>
+            <p class="hero-term__ok">&gt; 16 demonstrações prontas <i>✓</i> <span class="hero-term__cursor"></span></p>
+          </div>
           <ol class="hero-steps" aria-label="Como escolher">
             <li class="hero-steps__item"><span class="hero-steps__num" aria-hidden="true">1</span><span class="hero-steps__text">Filtre por empresa e formato</span></li>
             <li class="hero-steps__item"><span class="hero-steps__num" aria-hidden="true">2</span><span class="hero-steps__text">Abra a&nbsp;demonstração e&nbsp;teste</span></li>
@@ -256,17 +261,24 @@
 
       <div class="galeria" id="galeria" data-galeria>
         <div class="container filtro__topo">
-          <p class="filter-label label-caps filtro__label" id="filtro-titulo">Tipo de empresa</p>
+          <p class="filter-label label-caps filtro__label visually-hidden">Filtrar modelos</p>
         </div>
         <div class="filter-bar filtro__barra" data-filtro-barra>
           <div class="container filtro__linha">
-            <div class="chips filtro__chips" role="group" aria-labelledby="filtro-titulo" data-filtro-chips>
-              <button class="chip" type="button" aria-pressed="true" data-filter="todos" data-result="16 modelos">Todos <span class="chip__count">16<span class="visually-hidden"> modelos</span></span></button>
-              <button class="chip" type="button" aria-pressed="false" data-filter="farmacias" data-result="6 modelos para farmácias e drogarias">Farmácias <span class="chip__count">6<span class="visually-hidden"> modelos</span></span></button>
-              <button class="chip" type="button" aria-pressed="false" data-filter="redes" data-result="3 modelos para redes de drogarias">Redes de drogarias <span class="chip__count">3<span class="visually-hidden"> modelos</span></span></button>
-              <button class="chip" type="button" aria-pressed="false" data-filter="distribuidoras" data-result="4 modelos para distribuidoras">Distribuidoras <span class="chip__count">4<span class="visually-hidden"> modelos</span></span></button>
-              <button class="chip" type="button" aria-pressed="false" data-filter="transportadoras" data-result="2 modelos para transportadoras">Transportadoras <span class="chip__count">2<span class="visually-hidden"> modelos</span></span></button>
-              <button class="chip" type="button" aria-pressed="false" data-filter="outras-empresas" data-result="1 modelo para outras empresas">Outras empresas <span class="chip__count">1<span class="visually-hidden"> modelo</span></span></button>
+            <div class="filtro__formatos filtro__tipos">
+              <details class="formato-menu" data-formato-menu>
+                <summary class="formato-menu__toggle"><span class="formato-menu__rotulo" id="filtro-titulo">Empresa</span> <span class="formato-menu__atual" data-formato-atual>Todas</span><svg class="icon formato-menu__seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+                <div class="formato-menu__painel">
+                  <div class="formato-menu__lista" role="group" aria-labelledby="filtro-titulo" data-filtro-chips>
+                    <button class="formato-menu__item" type="button" aria-pressed="true" data-filter="todos" data-result="16 modelos" data-rotulo="Todas"><span>Todas as empresas</span> <span class="formato-menu__count">16<span class="visually-hidden"> modelos</span></span></button>
+                    <button class="formato-menu__item" type="button" aria-pressed="false" data-filter="farmacias" data-result="6 modelos para farmácias e drogarias" data-rotulo="Farmácias"><span>Farmácias</span> <span class="formato-menu__count">6<span class="visually-hidden"> modelos</span></span></button>
+                    <button class="formato-menu__item" type="button" aria-pressed="false" data-filter="redes" data-result="3 modelos para redes de drogarias" data-rotulo="Redes de drogarias"><span>Redes de drogarias</span> <span class="formato-menu__count">3<span class="visually-hidden"> modelos</span></span></button>
+                    <button class="formato-menu__item" type="button" aria-pressed="false" data-filter="distribuidoras" data-result="4 modelos para distribuidoras" data-rotulo="Distribuidoras"><span>Distribuidoras</span> <span class="formato-menu__count">4<span class="visually-hidden"> modelos</span></span></button>
+                    <button class="formato-menu__item" type="button" aria-pressed="false" data-filter="transportadoras" data-result="2 modelos para transportadoras" data-rotulo="Transportadoras"><span>Transportadoras</span> <span class="formato-menu__count">2<span class="visually-hidden"> modelos</span></span></button>
+                    <button class="formato-menu__item" type="button" aria-pressed="false" data-filter="outras-empresas" data-result="1 modelo para outras empresas" data-rotulo="Outras empresas"><span>Outras empresas</span> <span class="formato-menu__count">1<span class="visually-hidden"> modelo</span></span></button>
+                  </div>
+                </div>
+              </details>
             </div>
             <div class="filtro__formatos">
               <details class="formato-menu" data-formato-menu>
@@ -291,13 +303,18 @@
         <div class="container">
           <p class="result-line filtro__resultado" aria-live="polite" data-filtro-resultado>16 modelos</p>
           <div class="catalogo" data-catalogo>
-            <section class="grupo" id="farmacias" data-grupo="farmacias" aria-labelledby="grupo-farmacias-titulo">
+            <section class="grupo grupo--carrossel" id="farmacias" data-grupo="farmacias" data-carrossel aria-labelledby="grupo-farmacias-titulo">
               <div class="grupo__head">
                 <div class="grupo__name">
                   <h2 class="grupo__title" id="grupo-farmacias-titulo">Farmácias e&nbsp;drogarias</h2>
                   <p class="grupo__count">6 modelos</p>
                 </div>
                 <p class="grupo__text">Para a&nbsp;farmácia de bairro, com ou sem entrega, e&nbsp;para a&nbsp;manipulação.</p>
+                <div class="carrossel-nav" data-carrossel-nav hidden>
+                  <button class="carrossel-nav__btn" type="button" data-carrossel-prev aria-label="Modelos anteriores"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6"/></svg></button>
+                  <span class="carrossel-nav__pos" data-carrossel-pos aria-hidden="true"></span>
+                  <button class="carrossel-nav__btn" type="button" data-carrossel-next aria-label="Próximos modelos"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6"/></svg></button>
+                </div>
               </div>
               <ul class="model-grid grupo__grid" aria-label="Modelos: Farmácias e drogarias">
                 <li class="model-item" data-formatos="one-page">
@@ -783,31 +800,91 @@
       /* lista "Formato" do filtro: mostra a escolha atual e fecha ao escolher, ao clicar fora ou com Esc
          (quem filtra é o modelos.js, pelos botões [data-formato-filtro]) */
       (function () {
-        var menu = document.querySelector("[data-formato-menu]");
-        if (!menu) return;
-        var toggle = menu.querySelector("summary");
-        var current = menu.querySelector("[data-formato-atual]");
-        var items = Array.prototype.slice.call(menu.querySelectorAll("[data-formato-filtro]"));
-        function sync() {
-          var on = items.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0];
-          var all = !on || on.getAttribute("data-formato-filtro") === "todos";
-          current.textContent = all ? "Todos" : on.textContent;
-          menu.classList.toggle("is-filtrado", !all);
-        }
-        function close(focus) {
-          if (!menu.open) return;
-          menu.open = false;
-          if (focus) toggle.focus();
-        }
-        items.forEach(function (b) {
-          b.addEventListener("click", function () { window.setTimeout(function () { close(true); }, 0); });
+        var menus = Array.prototype.slice.call(document.querySelectorAll("[data-formato-menu]"));
+        menus.forEach(function (menu) {
+          var toggle = menu.querySelector("summary");
+          var current = menu.querySelector("[data-formato-atual]");
+          var items = Array.prototype.slice.call(menu.querySelectorAll("[data-formato-filtro], [data-filter]"));
+          function sync() {
+            var on = items.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0];
+            var key = on && (on.getAttribute("data-formato-filtro") || on.getAttribute("data-filter"));
+            var all = !on || key === "todos";
+            current.textContent = all ? (on && on.hasAttribute("data-filter") ? "Todas" : "Todos") : (on.getAttribute("data-rotulo") || on.textContent);
+            menu.classList.toggle("is-filtrado", !all);
+          }
+          function close(focus) {
+            if (!menu.open) return;
+            menu.open = false;
+            if (focus) toggle.focus();
+          }
+          items.forEach(function (b) {
+            b.addEventListener("click", function () { window.setTimeout(function () { close(true); }, 0); });
+          });
+          document.addEventListener("click", function (e) { if (!menu.contains(e.target)) close(false); });
+          menu.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(true); } });
+          /* abrir uma lista fecha a outra */
+          menu.addEventListener("toggle", function () {
+            if (menu.open) menus.forEach(function (m) { if (m !== menu) m.open = false; });
+          });
+          if (window.MutationObserver) {
+            new MutationObserver(sync).observe(menu, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+          }
+          sync();
         });
-        document.addEventListener("click", function (e) { if (!menu.contains(e.target)) close(false); });
-        menu.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(true); } });
-        if (window.MutationObserver) {
-          new MutationObserver(sync).observe(menu, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
-        }
-        sync();
+      })();
+    </script>
+    <script>
+      /* carrossel dos grupos com mais modelos do que cabem numa fileira:
+         setas que andam uma "página" e a posição em monoespaçada (01–03 / 06) */
+      (function () {
+        Array.prototype.slice.call(document.querySelectorAll("[data-carrossel]")).forEach(function (grupo) {
+          var trilho = grupo.querySelector(".grupo__grid");
+          var nav = grupo.querySelector("[data-carrossel-nav]");
+          var prev = grupo.querySelector("[data-carrossel-prev]");
+          var next = grupo.querySelector("[data-carrossel-next]");
+          var pos = grupo.querySelector("[data-carrossel-pos]");
+          if (!trilho || !nav) return;
+          function pad(n) { return (n < 10 ? "0" : "") + n; }
+          function visiveis() {
+            return Array.prototype.slice.call(trilho.children).filter(function (li) { return li.offsetParent !== null; });
+          }
+          function passo() {
+            var itens = visiveis();
+            if (itens.length < 2) return trilho.clientWidth;
+            return itens[1].offsetLeft - itens[0].offsetLeft;
+          }
+          function sync() {
+            var itens = visiveis();
+            var max = trilho.scrollWidth - trilho.clientWidth;
+            var sobra = max > 2;
+            nav.hidden = !sobra;
+            grupo.classList.toggle("tem-carrossel", sobra);
+            if (!sobra) return;
+            var p = passo() || 1;
+            var porVez = Math.max(1, Math.round(trilho.clientWidth / p));
+            var primeiro = Math.min(itens.length - porVez, Math.round(trilho.scrollLeft / p));
+            var ultimo = Math.min(itens.length, primeiro + porVez);
+            pos.textContent = pad(primeiro + 1) + (ultimo > primeiro + 1 ? "–" + pad(ultimo) : "") + " / " + pad(itens.length);
+            prev.disabled = trilho.scrollLeft <= 2;
+            next.disabled = trilho.scrollLeft >= max - 2;
+          }
+          function anda(dir) {
+            var p = passo() || trilho.clientWidth;
+            var porVez = Math.max(1, Math.round(trilho.clientWidth / p));
+            var reduz = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            trilho.scrollBy({ left: dir * p * porVez, behavior: reduz ? "auto" : "smooth" });
+          }
+          prev.addEventListener("click", function () { anda(-1); });
+          next.addEventListener("click", function () { anda(1); });
+          var t = 0;
+          trilho.addEventListener("scroll", function () { if (!t) t = window.requestAnimationFrame(function () { t = 0; sync(); }); }, { passive: true });
+          window.addEventListener("resize", sync);
+          if (window.MutationObserver) {
+            /* o filtro de formato esconde modelos: volta ao começo e recalcula */
+            new MutationObserver(function () { trilho.scrollLeft = 0; sync(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-formato", "data-filtro"] });
+          }
+          sync();
+        });
       })();
     </script>
     <script>
