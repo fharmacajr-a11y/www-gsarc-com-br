@@ -640,26 +640,28 @@ html[data-theme="dark"] .theme-gsa .fact .icon { filter: drop-shadow(0 0 6px rgb
   text-align: center;
   color: var(--c-muted);
 }
+/* setas em losango (< e > dentro de um losango, como os sinais da logo) */
 .carrossel-nav__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 0;
-  background: var(--t-bg);
-  color: var(--ink);
+  border: 0;
+  background: color-mix(in srgb, var(--t-accent) 12%, transparent);
+  color: var(--t-accent);
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  -webkit-clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-.carrossel-nav__btn .icon { width: 18px; height: 18px; }
-.carrossel-nav__btn:hover:not(:disabled) { border-color: var(--t-accent); color: var(--t-accent); }
-.carrossel-nav__btn:disabled { color: var(--c-muted); opacity: 0.4; cursor: default; }
-.carrossel-nav__btn:focus-visible { outline: 2px solid var(--focus, var(--t-accent)); outline-offset: 2px; }
+.carrossel-nav__btn .icon { width: 18px; height: 18px; stroke-width: 2.2; }
+.carrossel-nav__btn:hover:not(:disabled) { background: var(--t-btn-bg); color: var(--t-btn-fg); }
+.carrossel-nav__btn:disabled { color: var(--c-muted); background: color-mix(in srgb, var(--c-muted) 10%, transparent); opacity: 0.5; cursor: default; }
+.carrossel-nav__btn:focus-visible { outline: none; background: var(--t-btn-bg); color: var(--t-btn-fg); }
 @media (max-width: 599px) {
-  .carrossel-nav__btn { width: 38px; height: 38px; }
+  .carrossel-nav__btn { width: 44px; height: 44px; }
   .carrossel-nav__pos { display: none; }
 }
 /* home: rótulo "Em destaque" e setas na mesma linha, acima da fileira */
@@ -679,3 +681,51 @@ html[data-theme="dark"] .theme-gsa .btn--secondary,
 html[data-theme="dark"] .theme-gsa .btn--secondary:hover,
 .theme-gsa .section--dark .btn--secondary:hover,
 .theme-gsa .cta-band .btn--secondary:hover { background: color-mix(in srgb, var(--t-accent) 32%, transparent); }
+
+/* home: "Por tipo de empresa" (lista que abre) ao lado de "Ver os 16 modelos" */
+.destaques-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.tipo-menu { position: relative; }
+.tipo-menu__toggle { list-style: none; cursor: pointer; }
+.tipo-menu__toggle::-webkit-details-marker { display: none; }
+.tipo-menu__toggle::marker { content: ""; }
+.tipo-menu__seta { width: 16px; height: 16px; margin-left: 2px; transition: transform 0.2s var(--ease); }
+.tipo-menu[open] .tipo-menu__seta { transform: rotate(180deg); }
+.tipo-menu__painel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  min-width: 250px;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  border: 1px solid var(--hairline-strong);
+  background: var(--t-bg);
+  box-shadow: 0 18px 40px -18px rgba(10, 31, 68, 0.45);
+}
+html[data-theme="dark"] .theme-gsa .tipo-menu__painel { background: var(--t-panel); box-shadow: 0 18px 40px -16px #000, 0 0 30px -14px var(--t-glow); }
+.tipo-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 42px;
+  padding: 0 12px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.tipo-menu__item:hover { background: var(--ice); color: var(--t-accent); }
+html[data-theme="dark"] .theme-gsa .tipo-menu__item:hover { background: color-mix(in srgb, var(--t-accent) 14%, transparent); }
+.tipo-menu__count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--t-accent); }
+@media (max-width: 599px) {
+  .destaques-acoes { width: 100%; }
+  .destaques-acoes > * { flex: 1 1 100%; }
+  .destaques-acoes .btn { width: 100%; }
+  .tipo-menu__painel { left: 0; right: 0; min-width: 0; }
+}

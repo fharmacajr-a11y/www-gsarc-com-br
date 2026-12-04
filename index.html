@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128">
     <!-- /gsa:head -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=JetBrains+Mono:wght@500;600&display=swap">
-    <link rel="stylesheet" href="/assets/css/pages/home.css?v=20261204d">
+    <link rel="stylesheet" href="/assets/css/pages/home.css?v=20261204e">
     <script>
       /* tema da home: claro por padrão; a escolha do botão fica guardada (antes de desenhar, sem piscar) */
       (function () {
@@ -168,18 +168,20 @@
               <h2 class="h2" id="demos-titulo">Veja como o&nbsp;site da sua farmácia pode ficar</h2>
               <p class="lead">Teste um catálogo, simule um pedido de delivery ou encontre a&nbsp;unidade mais próxima nas demonstrações.</p>
             </div>
-            <a class="btn btn--secondary" href="/modelos/">Ver os 16 modelos<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <div class="destaques-acoes">
+              <details class="tipo-menu" data-tipo-menu>
+                <summary class="btn btn--secondary tipo-menu__toggle">Por tipo de empresa<svg class="icon tipo-menu__seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+                <ul class="tipo-menu__painel">
+                  <li><a class="tipo-menu__item" href="/modelos/#farmacias"><span>Farmácias</span><span class="tipo-menu__count">6</span></a></li>
+                  <li><a class="tipo-menu__item" href="/modelos/#redes"><span>Redes de drogarias</span><span class="tipo-menu__count">3</span></a></li>
+                  <li><a class="tipo-menu__item" href="/modelos/#distribuidoras"><span>Distribuidoras</span><span class="tipo-menu__count">4</span></a></li>
+                  <li><a class="tipo-menu__item" href="/modelos/#transportadoras"><span>Transportadoras</span><span class="tipo-menu__count">2</span></a></li>
+                  <li><a class="tipo-menu__item" href="/modelos/#outras-empresas"><span>Outras empresas</span><span class="tipo-menu__count">1</span></a></li>
+                </ul>
+              </details>
+  <a class="btn btn--secondary" href="/modelos/">Ver os 16 modelos<svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
           </div>
-          <nav class="seg-index" aria-labelledby="seg-index-titulo">
-            <p class="seg-index__label label-caps" id="seg-index-titulo">Modelos por tipo de empresa</p>
-            <ul class="seg-index__list">
-              <li><a class="seg-index__link" href="/modelos/#farmacias"><span class="seg-index__name">Farmácias</span><span class="seg-index__count">6<span class="visually-hidden"> modelos</span></span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-              <li><a class="seg-index__link" href="/modelos/#redes"><span class="seg-index__name">Redes de drogarias</span><span class="seg-index__count">3<span class="visually-hidden"> modelos</span></span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-              <li><a class="seg-index__link" href="/modelos/#distribuidoras"><span class="seg-index__name">Distribuidoras</span><span class="seg-index__count">4<span class="visually-hidden"> modelos</span></span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-              <li><a class="seg-index__link" href="/modelos/#transportadoras"><span class="seg-index__name">Transportadoras</span><span class="seg-index__count">2<span class="visually-hidden"> modelos</span></span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-              <li><a class="seg-index__link" href="/modelos/#outras-empresas"><span class="seg-index__name">Outras empresas</span><span class="seg-index__count">1<span class="visually-hidden"> modelo</span></span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-            </ul>
-          </nav>
           <div class="grupo--carrossel destaques" data-carrossel>
           <div class="destaques__topo">
             <p class="destaques__label label-caps">Em destaque</p>
@@ -462,6 +464,15 @@
     <!-- /gsa:footer -->
     <script src="/assets/js/main.js?v=20261128"></script>
     <script src="/assets/js/carrossel.js?v=20261204"></script>
+    <script>
+      /* lista "Por tipo de empresa": fecha ao clicar fora ou com Esc */
+      (function () {
+        var m = document.querySelector("[data-tipo-menu]");
+        if (!m) return;
+        document.addEventListener("click", function (e) { if (m.open && !m.contains(e.target)) m.open = false; });
+        m.addEventListener("keydown", function (e) { if (e.key === "Escape" && m.open) { m.open = false; m.querySelector("summary").focus(); } });
+      })();
+    </script>
     <script>
       /* botão de tema (claro/escuro) da home */
       (function () {
