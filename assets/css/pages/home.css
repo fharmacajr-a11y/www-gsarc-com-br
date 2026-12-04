@@ -1095,7 +1095,8 @@ html[data-theme="dark"] .quadro::before { --azul: rgba(63, 176, 255, 0.11); --po
 .variantes .carrossel-nav__btn { width: 32px; height: 32px; flex: none; }
 .variantes .carrossel-nav__btn .icon { width: 15px; height: 15px; }
 .variantes__rotulo { display: none; }
-.variantes__bolinhas { display: inline-flex; }
+.variantes__meio,
+.variantes__bolinhas { display: inline-flex; align-items: center; }
 .variantes__bolinha {
   display: inline-grid;
   place-items: center;
@@ -1122,8 +1123,24 @@ html[data-theme="dark"] .quadro::before { --azul: rgba(63, 176, 255, 0.11); --po
 
 @media (min-width: 600px) {
   .variantes__nome { display: none; }
-  .variantes { margin-top: auto; padding-top: var(--s-4); }
-  .tem-variantes .model-item__actions { margin-top: 0; }
+  /* faixa embaixo da imagem, como a barra do navegador em cima; a imagem
+     encolhe a mesma altura para o cartão ficar do tamanho dos outros */
+  .model-item .browser .variantes {
+    justify-content: space-between;
+    gap: 0;
+    height: 36px;
+    margin: 0;
+    padding: 0 4px;
+    border-top: 1px solid var(--hairline);
+    background: var(--t-panel, #f7f9fb);
+  }
+  /* a moldura fica acima do link do cartão, mas deixa o clique passar
+     (a imagem continua abrindo a demonstração); só a faixa recebe clique */
+  .tem-variantes .browser { z-index: 2; pointer-events: none; }
+  .tem-variantes .browser .variantes { pointer-events: auto; }
+  .tem-variantes .browser img { aspect-ratio: auto; height: calc(62.5cqw - 36px); }
+  .variantes .carrossel-nav__btn { width: 28px; height: 28px; }
+  .variantes .carrossel-nav__btn .icon { width: 14px; height: 14px; }
   .variantes__rotulo {
     display: block;
     min-width: 9ch;
