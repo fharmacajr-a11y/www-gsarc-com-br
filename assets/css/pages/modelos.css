@@ -263,14 +263,14 @@ html[data-filtro="outras-empresas"] .catalogo__par--dt { display: none; }
    As linhas dos pares usam subgrid para alinhar imagens, títulos e links.
    ========================================================================== */
 @media (min-width: 600px) and (max-width: 899px) {
-  html:not([data-formato]) .grupo:not(#outras-empresas) .grupo__grid > .model-item:last-child:nth-child(odd) {
+  html:not([data-formato]) .grupo:not(#outras-empresas, .grupo--carrossel) .grupo__grid > .model-item:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--s-6);
     align-items: stretch;
   }
-  html:not([data-formato]) .grupo:not(#outras-empresas) .grupo__grid > .model-item:last-child:nth-child(odd) .model-item__body {
+  html:not([data-formato]) .grupo:not(#outras-empresas, .grupo--carrossel) .grupo__grid > .model-item:last-child:nth-child(odd) .model-item__body {
     padding-top: 0;
   }
 }

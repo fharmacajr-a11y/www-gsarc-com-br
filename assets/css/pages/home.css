@@ -993,20 +993,58 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
 .theme-gsa .model-hero__kind::before { position: static; margin: 0 0.5em 0 0.2em; }
 
 /* ==========================================================================
-   Cartões em caixa: cada fileira de modelos fica dentro de um quadro reto,
-   no mesmo traço das divisórias. O quadro é um contorno afastado da trilha
-   (outline-offset): assim a trilha corta o próximo cartão na borda dela e
-   nenhuma divisória aparece encostada no quadro.
+   Cartões em caixa (.quadro em volta da trilha): quadro reto no traço das
+   divisórias, com a grade azul do herói ao fundo e quadradinhos nos cantos.
+   A trilha corta o próximo cartão na borda dela, então nenhuma divisória
+   aparece encostada no quadro.
    ========================================================================== */
-.grupo--carrossel .grupo__grid {
-  --quadro: 14px;
-  outline: 1px solid var(--t-line-accent, rgba(0, 151, 255, 0.45));
-  outline-offset: var(--quadro);
-  padding-top: 6px; /* folga para a moldura subir no hover */
-  margin: var(--quadro);
+.quadro {
+  position: relative;
+  isolation: isolate;
+  padding: 18px 14px;
+  border: 1px solid var(--t-line-accent, rgba(0, 151, 255, 0.45));
+  background: var(--t-bg, #fff);
 }
+.quadro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(36rem 20rem at 85% 0%, var(--t-glow, rgba(63, 176, 255, 0.12)), transparent 70%),
+    linear-gradient(to right, var(--t-grid, rgba(10, 114, 224, 0.07)) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, var(--t-grid, rgba(10, 114, 224, 0.07)) 1px, transparent 1px) 0 0 / 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 80% 0%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 80% at 80% 0%, #000 0%, transparent 75%);
+}
+/* quadradinhos nos quatro cantos, como alças de seleção */
+.quadro::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  --q: 7px;
+  --c: var(--t-accent, #0a72e0);
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--q) var(--q) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--q) var(--q) no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--q) var(--q) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--q) var(--q) no-repeat;
+}
+.quadro > .grupo__grid { padding-top: 6px; } /* folga para a moldura subir no hover */
 @media (min-width: 600px) {
-  .grupo--carrossel .grupo__grid { --quadro: var(--s-6); }
+  .quadro { padding: var(--s-6) var(--s-4); }
+}
+@media (min-width: 1100px) {
+  .quadro { padding: var(--s-6); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quadro::before { animation: quadro-grade 24s linear infinite; }
+}
+@keyframes quadro-grade {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 0 0, 48px 48px, 48px 48px; }
 }
 
 /* ==========================================================================
@@ -1090,15 +1128,18 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
 }
 @media (min-width: 600px) {
   .theme-gsa .model-item__actions {
+    flex-wrap: nowrap;
     justify-content: flex-start;
-    gap: var(--s-1) 0;
+    gap: 0;
   }
+  .theme-gsa .model-item__actions .model-item__demo { white-space: nowrap; }
   .theme-gsa .model-item__actions .model-item__details {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    margin-left: var(--s-4);
-    padding-left: var(--s-4);
+    margin-left: clamp(8px, 1.1vw, var(--s-4));
+    padding-left: clamp(8px, 1.1vw, var(--s-4));
+    white-space: nowrap;
     font-size: var(--fs-small);
     text-decoration-line: none;
   }
