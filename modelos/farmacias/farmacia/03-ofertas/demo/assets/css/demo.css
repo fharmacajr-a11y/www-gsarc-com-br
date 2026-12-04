@@ -3197,7 +3197,7 @@ figure {
 .prod__media img {
   display: block;
   aspect-ratio: 4 / 3;
-  padding: 7%;
+  padding: 3%;
   mix-blend-mode: multiply;
 }
 
@@ -3244,6 +3244,7 @@ figure {
 }
 
 @media (max-width: 540px) {
+  .prod__media img { aspect-ratio: 1; }
   .prod__body { padding-inline: 11px; }
   .prod__badge { top: 8px; left: 8px; }
 }

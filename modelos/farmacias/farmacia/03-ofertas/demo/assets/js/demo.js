@@ -342,14 +342,17 @@
     selects.forEach(function (sel) {
       sel.addEventListener("change", apply);
     });
+    function resetFilters() {
+      current = "todos";
+      if (search) search.value = "";
+      selects.forEach(function (sel) {
+        sel.value = "";
+      });
+      apply();
+    }
     $$("[data-filter-reset]", root).forEach(function (btn) {
       btn.addEventListener("click", function () {
-        current = "todos";
-        if (search) search.value = "";
-        selects.forEach(function (sel) {
-          sel.value = "";
-        });
-        apply();
+        resetFilters();
         if (search) search.focus();
       });
     });
@@ -359,6 +362,16 @@
     var qName = root.getAttribute("data-filter-q") || "q";
     if (search && params.get(qName)) search.value = params.get(qName);
     apply();
+
+    function revealLinkedOffer() {
+      var id = window.location.hash.slice(1);
+      var offer = items.find(function (item) { return item.id === id; });
+      if (!offer || !offer.hidden) return;
+      resetFilters();
+      offer.scrollIntoView({ block: "start" });
+    }
+    window.addEventListener("hashchange", revealLinkedOffer);
+    revealLinkedOffer();
   });
 
   /* ---------------------------------------------------------- jump to a filter (e.g. city select in the hero) */
