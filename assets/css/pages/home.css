@@ -1013,17 +1013,25 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
   pointer-events: none;
   --azul: rgba(0, 120, 255, 0.16);
   --ponto: rgba(0, 120, 255, 0.35);
+  --seta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 240' preserveAspectRatio='xMinYMid meet'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231e9bff' stop-opacity='0'/%3E%3Cstop offset='0.5' stop-color='%231e9bff' stop-opacity='0.85'/%3E%3Cstop offset='1' stop-color='%231e9bff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url%28%23g%29' stroke-width='1.5' vector-effect='non-scaling-stroke'%3E%3Cpath d='M10 4 L114 120 L10 236'/%3E%3Cpath d='M2 28 L92 120 L2 212'/%3E%3C/g%3E%3C/svg%3E");
   background:
+    /* o sinal > da logo em traço fino, como no herói, no canto de baixo */
+    var(--seta) left 3% bottom 4% / auto 78% no-repeat,
     /* pontos nos cruzamentos da grade */
     radial-gradient(circle, var(--ponto) 1.5px, transparent 2px) -24px -24px / 48px 48px,
     /* brilho azul */
     radial-gradient(38rem 22rem at 85% 0%, rgba(0, 140, 255, 0.22), transparent 70%),
-    radial-gradient(26rem 18rem at 0% 100%, rgba(0, 120, 255, 0.10), transparent 70%),
+    radial-gradient(34rem 22rem at 8% 100%, rgba(0, 140, 255, 0.22), transparent 70%),
     /* grade */
     linear-gradient(to right, var(--azul) 1px, transparent 1px) 0 0 / 48px 48px,
     linear-gradient(to bottom, var(--azul) 1px, transparent 1px) 0 0 / 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse 95% 90% at 75% 10%, #000 0%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
-  mask-image: radial-gradient(ellipse 95% 90% at 75% 10%, #000 0%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
+  /* dois focos: canto de cima à direita e canto de baixo à esquerda */
+  -webkit-mask-image:
+    radial-gradient(ellipse 80% 85% at 80% 5%, #000 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%),
+    radial-gradient(ellipse 65% 90% at 10% 100%, #000 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 80% 85% at 80% 5%, #000 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%),
+    radial-gradient(ellipse 65% 90% at 10% 100%, #000 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
 }
 html[data-theme="dark"] .quadro::before { --azul: rgba(63, 176, 255, 0.16); --ponto: rgba(63, 176, 255, 0.45); }
 /* quadradinhos nos quatro cantos, como alças de seleção */
@@ -1056,8 +1064,8 @@ html[data-theme="dark"] .quadro::before { --azul: rgba(63, 176, 255, 0.16); --po
   .quadro::before { animation: quadro-grade 24s linear infinite; }
 }
 @keyframes quadro-grade {
-  from { background-position: -24px -24px, 0 0, 0 0, 0 0, 0 0; }
-  to { background-position: 24px 24px, 0 0, 0 0, 48px 48px, 48px 48px; }
+  from { background-position: left 3% bottom 4%, -24px -24px, 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: left 3% bottom 4%, 24px 24px, 0 0, 0 0, 48px 48px, 48px 48px; }
 }
 
 /* ==========================================================================
