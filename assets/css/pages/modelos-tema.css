@@ -117,7 +117,8 @@
 @media (max-width: 599px) {
   .theme-gsa .filtro__linha { gap: 8px; }
   .theme-gsa .filtro__formatos { flex: 1 1 0; min-width: 0; }
-  .theme-gsa .filtro__formatos .formato-menu__toggle { width: 100%; justify-content: space-between; padding: 0 14px 0 16px; }
+  .theme-gsa .filtro__formatos .formato-menu__toggle { --pt: 14px; width: 100%; gap: 6px; justify-content: space-between; padding: 0 16px 0 19px; }
+  .theme-gsa .filtro__formatos .formato-menu__rotulo { font-size: 0.625rem; letter-spacing: 0.1em; }
   .theme-gsa .filtro__formatos:not(.filtro__tipos) .formato-menu__painel { left: auto; right: 0; }
   .formato-menu__atual { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 }
@@ -125,11 +126,18 @@
 /* janelinha de terminal no fundo do herói (detalhe de desenvolvimento, só no computador) */
 .hero-term { display: none; }
 @media (min-width: 1280px) {
-  .theme-gsa .page-hero--modelos .container { position: relative; }
+  /* o terminal ganha uma coluna própria ao lado do texto: nunca encosta no título */
+  .theme-gsa .page-hero--modelos .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    column-gap: 48px;
+    align-items: start;
+  }
+  .theme-gsa .page-hero--modelos .container > * { grid-column: 1 / -1; }
+  .theme-gsa .page-hero--modelos .container > .lead { grid-column: 1; }
+  .theme-gsa .page-hero--modelos .container > .hero-term { grid-column: 2; margin-top: 32px; }
   .hero-term {
-    position: absolute;
-    right: var(--gutter, 24px);
-    bottom: 50px;
+    position: relative;
     z-index: 0;
     display: block;
     width: 280px;
@@ -213,10 +221,10 @@
 .formato-menu.is-filtrado .formato-menu__toggle { border-color: var(--t-accent); }
 .formato-menu.is-filtrado .formato-menu__atual { color: var(--t-accent); }
 .formato-menu__toggle {
-  --pt: 11px;
+  --pt: 17px;
   position: relative;
-  min-height: 40px;
-  padding: 0 20px 0 22px;
+  min-height: 38px;
+  padding: 0 26px 0 28px;
   border-color: transparent;
   background: var(--t-bg-2);
   -webkit-clip-path: var(--hex);
@@ -452,13 +460,13 @@ html[data-theme="dark"] .theme-gsa .filter-bar.is-stuck { box-shadow: 0 10px 30p
   color: var(--c-muted);
 }
 .carrossel-nav__btn {
-  --pt: 10px;
+  --pt: 16px;
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 54px;
-  height: 38px;
+  width: 56px;
+  height: 34px;
   padding: 0;
   border: 0;
   background: var(--t-bg-2);
@@ -484,7 +492,7 @@ html[data-theme="dark"] .theme-gsa .filter-bar.is-stuck { box-shadow: 0 10px 30p
 .carrossel-nav__btn:focus-visible { outline: none; background: var(--ice); }
 .carrossel-nav__btn:focus-visible::before { background: var(--t-accent); }
 @media (max-width: 599px) {
-  .carrossel-nav__btn { width: 46px; height: 36px; }
+  .carrossel-nav__btn { width: 52px; height: 34px; }
   .carrossel-nav__pos { display: none; }
 }
 @media (max-width: 599px) {
