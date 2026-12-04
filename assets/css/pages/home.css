@@ -991,3 +991,120 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
 .theme-gsa .model-hero__eyebrow::before { margin-top: 0; }
 .theme-gsa .model-hero__kicker { display: inline; overflow: visible; }
 .theme-gsa .model-hero__kind::before { position: static; margin: 0 0.5em 0 0.2em; }
+
+/* ==========================================================================
+   Cartões em caixa: cada fileira de modelos fica dentro de um quadro reto,
+   no mesmo traço das divisórias
+   ========================================================================== */
+.grupo--carrossel .grupo__grid {
+  border: 1px solid var(--t-line-accent, rgba(0, 151, 255, 0.45));
+  padding: var(--s-5) var(--s-4);
+  scroll-padding-inline: var(--s-4);
+  background: var(--t-bg, #fff);
+}
+@media (min-width: 600px) {
+  .grupo--carrossel .grupo__grid {
+    padding: var(--s-6);
+    scroll-padding-inline: var(--s-6);
+  }
+}
+
+/* ==========================================================================
+   Opções de layout dentro do cartão (variantes.js): setas e bolinhas sobre a
+   miniatura e o nome da opção acima do título
+   ========================================================================== */
+.tem-variantes .model-item__media { position: relative; }
+.variantes__nome {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t-accent, var(--c-link));
+}
+.variantes {
+  position: relative;
+  z-index: 2; /* acima do link que cobre o cartão */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 8px;
+}
+.variantes__seta,
+.variantes__rotulo { display: none; }
+.variantes__bolinhas { display: inline-flex; }
+.variantes__bolinha {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.variantes__bolinha::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--t-line-accent, rgba(0, 151, 255, 0.45));
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+.variantes__bolinha[aria-pressed="true"]::before {
+  width: 18px;
+  border-radius: 999px;
+  background: var(--t-accent, var(--c-link));
+}
+.variantes button:focus-visible { outline: 2px solid var(--focus, #0a72e0); outline-offset: 1px; }
+
+@media (min-width: 600px) {
+  .variantes {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    margin: 0;
+    padding: 3px;
+    border-radius: 999px;
+    background: rgba(8, 18, 34, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.6);
+    transform: translateX(-50%);
+    transition: transform 0.3s var(--ease, ease);
+  }
+  .model-item:hover .variantes { transform: translate(-50%, -4px); }
+  .variantes__seta {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+  }
+  .variantes__seta:hover { background: rgba(255, 255, 255, 0.16); }
+  .variantes__seta .icon { width: 18px; height: 18px; }
+  .variantes__rotulo {
+    display: block;
+    padding: 0 6px 0 4px;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .variantes__nome { display: none; }
+  .variantes__bolinha::before { background: rgba(255, 255, 255, 0.5); }
+  .variantes__bolinha[aria-pressed="true"]::before { background: #fff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .variantes, .variantes__bolinha::before { transition: none; }
+}
