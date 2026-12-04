@@ -865,3 +865,102 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
 .theme-gsa .select:focus,
 .theme-gsa .textarea:focus { border-color: var(--t-accent); box-shadow: 0 0 0 3px var(--t-fill-hover); }
 .theme-gsa .select option { background: var(--t-bg); color: var(--ink); }
+
+/* ==========================================================================
+   Home: "Logo e identidade visual" (serviço à parte)
+   ========================================================================== */
+.identidade__grid { display: grid; gap: var(--s-10); align-items: center; }
+@media (min-width: 900px) {
+  .identidade__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-16); }
+}
+.identidade__copy .h2 { max-width: 22ch; text-wrap: balance; }
+.identidade__copy .lead { margin-top: var(--s-5); max-width: 40rem; }
+/* selo pequeno com as pontas < > dos botões */
+.theme-gsa .selo {
+  --pt: 10px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin: 0 0 var(--s-5);
+  padding: 0 18px;
+  background: var(--t-fill);
+  color: var(--t-accent);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  -webkit-clip-path: polygon(0 50%, var(--pt) 0, calc(100% - var(--pt)) 0, 100% 50%, calc(100% - var(--pt)) 100%, var(--pt) 100%);
+  clip-path: polygon(0 50%, var(--pt) 0, calc(100% - var(--pt)) 0, 100% 50%, calc(100% - var(--pt)) 100%, var(--pt) 100%);
+}
+.identidade__lista {
+  display: grid;
+  margin: var(--s-8) 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-rule);
+}
+.identidade__lista li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--c-rule);
+}
+.identidade__lista p { margin: 0; color: var(--ink); font-size: 1rem; line-height: 1.5; }
+.identidade__num { font-family: var(--font-mono); font-size: 0.8125rem; font-weight: 600; color: var(--t-accent); }
+
+/* arte: "kit de marca" numa janelinha, no mesmo desenho do terminal do topo */
+.kit {
+  background: var(--t-bg);
+  box-shadow: var(--t-frame);
+  font-family: var(--font-mono);
+  max-width: 440px;
+  margin-inline: auto;
+}
+.kit__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--c-rule);
+  color: var(--c-muted);
+  font-size: 0.75rem;
+}
+.kit__bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--hairline-strong); }
+.kit__bar i:first-child { background: var(--t-accent); }
+.kit__bar span { margin-left: 8px; }
+.kit__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px 20px;
+  border-bottom: 1px solid var(--c-rule);
+  background:
+    linear-gradient(var(--t-grid) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--t-grid) 1px, transparent 1px) 0 0 / 22px 22px;
+}
+.kit__chev { color: var(--t-accent-soft); font-size: 2.75rem; font-weight: 600; line-height: 1; }
+.kit__nome { font-family: var(--font-display); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.kit__linha { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--c-rule); }
+.kit__cores { display: flex; gap: 8px; padding: 18px 14px; border-right: 1px solid var(--c-rule); }
+.kit__cores i {
+  flex: 1;
+  aspect-ratio: 1;
+  max-width: 34px;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px var(--hairline-hover);
+  transform: rotate(45deg) scale(0.78);
+}
+.kit__fonte { display: flex; align-items: center; gap: 10px; padding: 14px; color: var(--c-muted); font-size: 0.6875rem; }
+.kit__fonte b { font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; color: var(--ink); }
+.kit__usos { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px; }
+.kit__usos span {
+  padding: 4px 10px;
+  background: var(--t-fill);
+  color: var(--t-accent);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+}
+.kit__usos span::before { content: "✓ "; }
