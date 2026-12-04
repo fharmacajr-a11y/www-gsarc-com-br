@@ -25,6 +25,10 @@ As 16 imagens de abertura foram geradas para a GSA com o ImageGen. Algumas cenas
 | Expresso Modelo Transportes | `expresso-frota` | Frota estacionada em um centro de distribuição ao anoitecer, com docas iluminadas em âmbar. |
 | Glacial Climatização | `glacial-climatizacao` | Técnico inspecionando um aparelho de ar-condicionado split instalado na parede de uma casa em Goiânia. |
 
+## Produtos individuais da Drogaria Preço Bom
+
+As 16 fotos dos cartões de oferta foram geradas no ImageGen com as embalagens inteiras e rótulos frontais em português. Cada rótulo usa o nome e o tamanho informados no cartão. Os protetores Solmare, as fraldas Petiz e o esmalte Lumi seguem a identidade mostrada nos expositores da demonstração. As fotos estão em `modelos/farmacias/farmacia/03-ofertas/demo/assets/img/produtos/`.
+
 ## Outras imagens originais da Farmácia Bem Estar
 
 As cenas foram criadas do zero no ImageGen para a demonstração da farmácia de bairro.
