@@ -10,7 +10,7 @@ As 16 imagens de abertura foram geradas para a GSA com o ImageGen. Algumas cenas
 |---|---|---|
 | Farmácia Bem Estar | `bem-estar-drogaria-capa` | Farmacêutica ao balcão de uma drogaria de bairro em Campinas, com gôndolas claras, embalagens coloridas e o letreiro Bem Estar ao fundo. |
 | Farmácia Cedro | `cedro-capa` | Farmacêutico atendendo uma cliente ao balcão de uma farmácia familiar no Centro de Ribeirão Preto, com letreiro vinho da Cedro. |
-| Drogaria Preço Bom | `gsa-original-preco-bom` | Três embalagens de cuidados pessoais sem marca sobre um pedestal rosa, em uma composição de estúdio. |
+| Drogaria Preço Bom | `preco-bom-capa` | Atendente com uniforme vermelho entrega uma sacola da drogaria a uma cliente no balcão de uma loja de bairro em Sorocaba. |
 | Alecrim Farmácia & Beleza | `gsa-original-alecrim` | Creme e sérum com ramos de alecrim sobre calcário, em tons suaves de damasco. |
 | Farmácia Expressa | `gsa-original-expressa` | Ciclista entregando um pacote de papel kraft a uma cliente à porta de casa. |
 | Fórmula Viva | `formula-viva-capa` | Farmacêutica conversa com uma cliente no balcão de uma farmácia de manipulação em Curitiba, com o letreiro da Fórmula Viva em verde-oliva. |
@@ -43,6 +43,7 @@ As cenas foram criadas do zero no ImageGen para a demonstração da farmácia de
 | Demonstração | Prefixos dos arquivos | Cenas solicitadas ao ImageGen |
 |---|---|---|
 | Farmácia Cedro | `cedro-{fachada,equipe,servicos,convenios}` | Fachada de rua, equipe no balcão, aferição de pressão em sala reservada e entrega de sacola da marca. As edições retiram a vegetação decorativa dos interiores. |
+| Drogaria Preço Bom | `preco-bom-{fachada,solar,bebe,beleza}` | Fachada com letreiro vermelho no Centro de Sorocaba e prateleiras de proteção solar, cuidados do bebê e beleza. As embalagens têm nomes dos produtos em português, impressos nos rótulos, com marcas fictícias. |
 | Fórmula Viva | `formula-viva-{balcao,equipe,fachada,laboratorio,produtos,retirada}` | Atendimento, farmacêutica, fachada, laboratório, frascos e retirada com embalagens da marca. |
 | Drogarias Horizonte | `horizonte-{atendimento,contato,equipe,historia,pocos,pouso-alegre,varginha}` | Balcão, equipe, central de atendimento e fachadas de três unidades no Sul de Minas. |
 | Drogarias Aurora | `aurora-{aldeota,atendimento,benfica,entrega,maracanau,messejana}` | Atendimento, motoboy da rede e fachadas das quatro unidades de plantão. |
