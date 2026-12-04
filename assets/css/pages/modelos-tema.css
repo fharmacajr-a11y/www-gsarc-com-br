@@ -246,16 +246,16 @@
   z-index: 45;
   width: max-content;
   min-width: 220px;
-  padding: 8px 22px;
+  padding: 10px 8px;
   border: 0;
   border-radius: 0;
-  /* mesmas pontas < > do botão */
-  --pt: 18px;
-  -webkit-clip-path: polygon(0 50%, var(--pt) 0, calc(100% - var(--pt)) 0, 100% 50%, calc(100% - var(--pt)) 100%, var(--pt) 100%);
-  clip-path: polygon(0 50%, var(--pt) 0, calc(100% - var(--pt)) 0, 100% 50%, calc(100% - var(--pt)) 100%, var(--pt) 100%);
-  background: linear-gradient(color-mix(in srgb, var(--t-accent) 10%, transparent), color-mix(in srgb, var(--t-accent) 10%, transparent)), var(--t-bg);
+  /* laterais retas com as pontas em seta, como o botão */
+  --pt: 14px;
+  -webkit-clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt), 100% calc(100% - var(--pt)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt)), 0 var(--pt));
+  clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt), 100% calc(100% - var(--pt)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt)), 0 var(--pt));
+  background: linear-gradient(color-mix(in srgb, var(--t-accent) 11%, transparent), color-mix(in srgb, var(--t-accent) 11%, transparent)), var(--t-bg);
 }
-html[data-theme="dark"] .formato-menu__painel { background: linear-gradient(color-mix(in srgb, var(--t-accent) 18%, transparent), color-mix(in srgb, var(--t-accent) 18%, transparent)), var(--t-panel); }
+html[data-theme="dark"] .formato-menu__painel { background: linear-gradient(color-mix(in srgb, var(--t-accent) 22%, transparent), color-mix(in srgb, var(--t-accent) 22%, transparent)), var(--t-panel); }
 @media (max-width: 599px) {
   .formato-menu__painel { right: auto; left: 0; }
 }

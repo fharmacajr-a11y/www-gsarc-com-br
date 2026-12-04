@@ -702,16 +702,16 @@ html[data-theme="dark"] .theme-gsa .btn--secondary:hover,
   z-index: 30;
   min-width: 250px;
   margin: 0;
-  padding: 8px 22px;
+  padding: 10px 8px;
   list-style: none;
   border: 0;
-  /* mesmas pontas < > do botão */
-  --pt: 18px;
-  -webkit-clip-path: polygon(0 50%, var(--pt) 0, calc(100% - var(--pt)) 0, 100% 50%, calc(100% - var(--pt)) 100%, var(--pt) 100%);
-  clip-path: polygon(0 50%, var(--pt) 0, calc(100% - var(--pt)) 0, 100% 50%, calc(100% - var(--pt)) 100%, var(--pt) 100%);
-  background: linear-gradient(color-mix(in srgb, var(--t-accent) 10%, transparent), color-mix(in srgb, var(--t-accent) 10%, transparent)), var(--t-bg);
+  /* laterais retas com as pontas em seta, como o botão */
+  --pt: 14px;
+  -webkit-clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt), 100% calc(100% - var(--pt)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt)), 0 var(--pt));
+  clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt), 100% calc(100% - var(--pt)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt)), 0 var(--pt));
+  background: linear-gradient(color-mix(in srgb, var(--t-accent) 11%, transparent), color-mix(in srgb, var(--t-accent) 11%, transparent)), var(--t-bg);
 }
-html[data-theme="dark"] .theme-gsa .tipo-menu__painel { background: linear-gradient(color-mix(in srgb, var(--t-accent) 18%, transparent), color-mix(in srgb, var(--t-accent) 18%, transparent)), var(--t-panel); }
+html[data-theme="dark"] .theme-gsa .tipo-menu__painel { background: linear-gradient(color-mix(in srgb, var(--t-accent) 22%, transparent), color-mix(in srgb, var(--t-accent) 22%, transparent)), var(--t-panel); }
 .tipo-menu__item {
   display: flex;
   align-items: center;
@@ -742,3 +742,5 @@ html[data-theme="dark"] .theme-gsa .tipo-menu__item:hover { background: color-mi
   --head-gap: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem);
 }
 .theme-gsa .cta-band { padding-block: var(--section-y); }
+/* sem a faixa de destaques no topo: o herói fecha com o mesmo respiro do começo */
+.theme-gsa .hero__grid { padding-bottom: clamp(40px, 2rem + 3vw, 80px); }
