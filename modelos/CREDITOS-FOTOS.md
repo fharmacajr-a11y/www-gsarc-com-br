@@ -59,6 +59,16 @@ As cenas foram criadas do zero no ImageGen para a demonstração da farmácia de
 | Vértice Distribuidora | `vertice-{comercial,conferencia,entrega,fachada,frota,separacao}` | Escritório, conferência e separação de pedidos, entrega, frota e fachada da Vértice em Maringá. |
 | TransModelo Logística | `transmodelo-{armazenagem,entregas,equipe,fachada,fracionada,lotacao}` | Galpão, equipe, van, carreta, fachada e operação de carga da TransModelo. |
 
+## Imagens provisórias (Bem Estar, opção 2, e Drogaria Plantão do Bairro)
+
+Estas imagens ficam até a chegada das fotos finais.
+
+| Arquivos | Origem |
+|---|---|
+| `bem-estar-faixa-*` (Bem Estar, opção 2) | Recorte panorâmico de `bem-estar-drogaria-fachada`, gerada no ImageGen. |
+| `plantao-capa-*` (Drogaria Plantão do Bairro) | Recorte de `g-noite`, do acervo abaixo (Unsplash). |
+| `plantao-equipe-*` (Drogaria Plantão do Bairro) | Recorte de `g-farmaceutica`, do acervo abaixo (Pexels). |
+
 ## Acervo anterior de Pexels e Unsplash
 
 As fotos deste acervo foram obtidas sob licenças gratuitas para uso comercial. Placas, logotipos e nomes legíveis foram borrados.

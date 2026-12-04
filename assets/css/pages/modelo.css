@@ -265,3 +265,35 @@
 }
 .model-limits__foot strong { color: var(--c-heading); font-weight: 600; }
 
+
+
+/* ==========================================================================
+   6. Opções de layout (.model-options): o mesmo modelo com composições
+   diferentes, cada uma com miniatura e link para abrir a demonstração.
+   ========================================================================== */
+.model-options__head { max-width: 40rem; margin-bottom: var(--s-8); }
+.model-options__head .lead { margin-top: var(--s-3); }
+.model-options__list {
+  display: grid;
+  gap: var(--s-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.model-option { display: grid; gap: var(--s-5); align-content: start; }
+.model-option__media { display: block; border-radius: 12px; }
+.model-option__num {
+  margin: 0 0 var(--s-2);
+  font-family: var(--font-mono, inherit);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-eyebrow, var(--link));
+}
+.model-option__title { margin: 0; font-size: 1.25rem; line-height: 1.25; }
+.model-option__text { margin: var(--s-2) 0 0; max-width: 34rem; }
+.model-option__link { margin-top: var(--s-4); }
+@media (min-width: 768px) {
+  .model-options__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8); }
+}

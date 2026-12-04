@@ -1,0 +1,156 @@
+/* Farmácia Bem Estar, opção 2 (empresa fictícia).
+   Usa o demo.css da opção 1 e muda só o começo da página:
+   título centralizado, faixa panorâmica da fachada e faixa de horário e endereço. */
+
+/* ------------------------------------------------------------ título centralizado */
+.hero-centro {
+  background: var(--soft);
+}
+
+.hero-centro__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(36px, 4.6vw, 60px) clamp(32px, 3.6vw, 48px);
+  text-align: center;
+}
+
+.hero-centro h1 {
+  max-width: 15ch;
+  font-size: clamp(2.375rem, 4.4vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.hero-centro h1 em {
+  color: var(--brand);
+  font-style: normal;
+}
+
+.hero-centro .hero__lead {
+  max-width: 44ch;
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+}
+
+.hero-centro .hero__actions {
+  justify-content: center;
+  margin-top: 28px;
+}
+
+/* no celular, os dois botões ocupam a largura toda, um embaixo do outro */
+@media (max-width: 559px) {
+  .hero-centro .hero__actions {
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  .hero-centro .hero__actions .btn {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------ faixa panorâmica da fachada */
+.faixa-foto {
+  margin: 0;
+  background: var(--brand-deep);
+}
+
+.faixa-foto img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+@media (min-width: 700px) {
+  .faixa-foto img {
+    aspect-ratio: 8 / 3;
+    max-height: 600px;
+  }
+}
+
+/* ------------------------------------------------------------ faixa de horário e endereço */
+.faixa-info {
+  background: var(--brand-deep);
+  color: #fff;
+}
+
+.faixa-info__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+
+.faixa-info__grid > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-block: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.faixa-info__grid > li:first-child {
+  border-top: 0;
+}
+
+.faixa-info .ico {
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  color: var(--accent);
+}
+
+.faixa-info strong {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1.08rem;
+  color: #fff;
+}
+
+.faixa-info strong a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.faixa-info strong a:hover {
+  text-decoration: underline;
+}
+
+.faixa-info li > span > span {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.faixa-info .open-status {
+  display: flex;
+}
+
+.faixa-info .open-status::before {
+  flex: none;
+}
+
+@media (min-width: 860px) {
+  .faixa-info__grid {
+    grid-template-columns: 1.25fr 1fr 1fr;
+    gap: 32px;
+  }
+
+  .faixa-info__grid > li {
+    padding-block: 26px;
+    border-top: 0;
+  }
+
+  .faixa-info__grid > li + li {
+    padding-left: 32px;
+    border-left: 1px solid rgba(255, 255, 255, 0.14);
+  }
+}
+
+.faixa-info .nw {
+  white-space: nowrap;
+}
