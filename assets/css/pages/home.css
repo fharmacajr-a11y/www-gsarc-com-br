@@ -964,3 +964,18 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
   letter-spacing: 0.06em;
 }
 .kit__usos span::before { content: "✓ "; }
+
+/* Perguntas frequentes: título em cima e as perguntas em duas colunas,
+   sem a coluna vazia embaixo do título */
+@media (min-width: 900px) {
+  .theme-gsa .split:has(> .accordion) { display: block; }
+  .theme-gsa .split:has(> .accordion) > .split__sticky { position: static; margin-bottom: var(--head-gap); }
+  .theme-gsa .split:has(> .accordion) > .accordion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--s-12);
+    align-items: start;
+    border-top: 0;
+  }
+  .theme-gsa .split:has(> .accordion) .accordion__item:nth-child(-n + 2) { border-top: 1px solid var(--c-rule); }
+}

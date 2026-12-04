@@ -408,26 +408,33 @@ html[data-theme="dark"] .theme-gsa .filter-bar.is-stuck { box-shadow: 0 10px 30p
   .carrossel-nav { grid-column: 1; grid-row: auto; justify-self: end; margin-top: 10px; }
 }
 
-/* Distribuidoras + Transportadoras lado a lado (vista "Todos", >= 900):
-   cada uma vira um carrossel de uma fileira (2 por vez e 1 por vez),
-   no lugar da grade 2x2 + coluna de 2 */
+/* Distribuidoras e Transportadoras: um carrossel para cada, um embaixo do outro,
+   iguais aos de farmácias (desfaz a dupla lado a lado do modelos.css) */
 @media (min-width: 900px) {
-  html:not([data-filtro], [data-formato]) .catalogo__par--dt > .grupo.grupo--carrossel {
+  html:not([data-filtro], [data-formato]) .catalogo__par--dt {
     display: flex;
     flex-direction: column;
-    grid-row: auto;
-    min-width: 0;
+    gap: var(--grupo-gap);
   }
-  html:not([data-filtro], [data-formato]) .catalogo__par--dt > .grupo--carrossel .grupo__head { display: grid; flex: 1 0 auto; align-content: start; }
+  html:not([data-filtro], [data-formato]) .catalogo__par--dt > .grupo {
+    display: block;
+    grid-row: auto;
+    grid-column: auto;
+  }
   html:not([data-filtro], [data-formato]) .catalogo__par--dt .grupo--carrossel .grupo__grid {
     grid-row: auto;
-    grid-template-columns: none;
+    grid-column: auto;
     grid-template-rows: none;
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - 2 * var(--s-8)) / 3);
   }
-  html:not([data-filtro], [data-formato]) #distribuidoras.grupo--carrossel .grupo__grid {
-    grid-auto-columns: calc((100% - var(--s-8)) / 2);
-  }
-  html:not([data-filtro], [data-formato]) #transportadoras.grupo--carrossel .grupo__grid { grid-auto-columns: 100%; }
-  html:not([data-filtro], [data-formato]) #transportadoras .carrossel-nav__pos { display: none; }
-  html:not([data-filtro], [data-formato]) .catalogo__par--dt .grupo--carrossel .grupo__head { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+/* Outras empresas: título na largura toda, e embaixo o card ao lado do
+   "Não achou o modelo certo?" (antes o título ficava espremido na coluna do card) */
+@media (min-width: 600px) {
+  html:not([data-formato]):is(:not([data-filtro]), [data-filtro="outras-empresas"]) .catalogo__par--oe { row-gap: 0; }
+  html:not([data-formato]):is(:not([data-filtro]), [data-filtro="outras-empresas"]) #outras-empresas { display: contents; }
+  html:not([data-formato]):is(:not([data-filtro]), [data-filtro="outras-empresas"]) #outras-empresas .grupo__head { grid-column: 1 / -1; grid-row: 1; }
+  html:not([data-formato]):is(:not([data-filtro]), [data-filtro="outras-empresas"]) #outras-empresas .grupo__grid { grid-column: 1; grid-row: 2; }
 }
