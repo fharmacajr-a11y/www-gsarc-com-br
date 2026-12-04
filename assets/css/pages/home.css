@@ -1178,3 +1178,25 @@ html[data-theme="dark"] .quadro::before { --azul: rgba(63, 176, 255, 0.11); --po
   }
   .theme-gsa .model-item__actions .model-item__details:hover { text-decoration-line: underline; }
 }
+
+/* ==========================================================================
+   Tons de azul da logo nos cartões em quadro: "Ver demonstração" no azul do
+   meio, "Detalhes" e o nome da opção no azul escuro (claro); no escuro, azuis
+   claros
+   ========================================================================== */
+.quadro {
+  --q-demo: #0669b2;
+  --q-detalhes: #003e6c;
+  --q-rotulo: #003e6c;
+}
+html[data-theme="dark"] .quadro {
+  --q-demo: #6cc1ff;
+  --q-detalhes: #b9dcff;
+  --q-rotulo: #9fd0ff;
+}
+.theme-gsa .quadro .model-item__demo { color: var(--q-demo); }
+.theme-gsa .quadro .model-item__actions .model-item__details { color: var(--q-detalhes); }
+.theme-gsa .quadro .variantes__rotulo,
+.theme-gsa .quadro .variantes__nome { color: var(--q-rotulo); }
+.theme-gsa .quadro .variantes__bolinha::before { box-shadow: inset 0 0 0 1.5px var(--q-demo); }
+.theme-gsa .quadro .variantes__bolinha[aria-pressed="true"]::before { background: var(--q-demo); }
