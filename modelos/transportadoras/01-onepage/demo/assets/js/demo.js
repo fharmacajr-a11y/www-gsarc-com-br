@@ -67,11 +67,8 @@
       var section = document.getElementById(id);
       if (section) observer.observe(section);
     });
-    // seções fora do menu (início, cotação) limpam o destaque
-    ["inicio", "cotacao"].forEach(function (id) {
-      var section = document.getElementById(id);
-      if (section) observer.observe(section);
-    });
+    // A capa limpa o destaque quando a navegação volta ao início.
+    observer.observe(document.getElementById("inicio"));
   }
 
   /* ---------------------------------------------------------- forms */
@@ -83,8 +80,7 @@
 
   function goToQuote(focusName) {
     if (!quoteForm) return;
-    var section = document.getElementById("cotacao");
-    section.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    quoteForm.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     quoteForm.classList.remove("is-highlight");
     void quoteForm.offsetWidth;
     quoteForm.classList.add("is-highlight");
@@ -194,38 +190,6 @@
       var text = "Olá! Quero saber onde está a minha carga. Nota fiscal: " + code;
       window.location.href =
         "https://wa.me/" + trackForm.getAttribute("data-whatsapp") + "?text=" + encodeURIComponent(DEMO_PREFIX + text);
-    });
-  }
-
-  /* ---------------------------------------------------------- numbers */
-  var counters = document.querySelectorAll("[data-count]");
-  if (!reduceMotion && "IntersectionObserver" in window && counters.length) {
-    var format = function (n, decimals) {
-      return n.toLocaleString("pt-BR", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-    };
-    var countObserver = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          var el = entry.target;
-          countObserver.unobserve(el);
-          var end = parseFloat(el.getAttribute("data-count"));
-          var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
-          var start = null;
-          var step = function (ts) {
-            if (start === null) start = ts;
-            var p = Math.min((ts - start) / 1200, 1);
-            var eased = 1 - Math.pow(1 - p, 3);
-            el.textContent = format(end * eased, decimals);
-            if (p < 1) window.requestAnimationFrame(step);
-          };
-          window.requestAnimationFrame(step);
-        });
-      },
-      { threshold: 0.6 }
-    );
-    counters.forEach(function (el) {
-      countObserver.observe(el);
     });
   }
 
