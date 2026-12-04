@@ -3,14 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Farmácia Expressa | Delivery de farmácia em Goiânia</title>
+    <title>Farmácia Expressa | Farmácia com entrega em Goiânia</title>
     <meta name="description" content="Demonstração fictícia de farmácia delivery: carrinho de produtos, taxa por bairro, envio de receita e pedido pelo WhatsApp com pagamento na entrega." />
     <meta name="robots" content="noindex, follow" />
     <meta name="theme-color" content="#0b3a8c" />
     <link rel="icon" type="image/svg+xml" href="assets/img/logo-expressa.svg" />
     <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/css/demo.css?v=20261204" />
+    <link rel="stylesheet" href="assets/css/demo.css?v=expressa-20261204" />
   </head>
   <body data-hours='{"1": [8, 22], "2": [8, 22], "3": [8, 22], "4": [8, 22], "5": [8, 22], "6": [8, 22], "0": [8, 20]}' data-whatsapp="5519996275900" data-cart="expressa-carrinho" data-cart-empty="Seu carrinho está vazio. Adicione produtos para fazer o pedido." data-cart-toast="Adicionado ao carrinho" data-cart-title="Olá! Quero fazer este pedido pela Farmácia Expressa:">
     <script src="/assets/js/demo-bar.js"></script>
@@ -24,7 +24,7 @@
     </div>
     <header class="header" data-header>
       <div class="container header__inner">
-        <a class="brand" href="index.html" aria-label="Farmácia Expressa, página inicial"><img src="assets/img/logo-expressa.svg" alt="" width="44" height="44" /><span class="brand__name">Expressa<small>Farmácia delivery</small></span></a>
+        <a class="brand" href="index.html" aria-label="Farmácia Expressa, página inicial"><img src="assets/img/logo-expressa.svg" alt="" width="44" height="44" /><span class="brand__name">Expressa<small>Farmácia</small></span></a>
         <nav class="nav" aria-label="Menu principal">
             <a href="#produtos">Produtos</a>
             <a href="#como-funciona">Como funciona</a>
@@ -57,14 +57,14 @@
           <div class="hero-split__copy">
             <div class="hero-split__intro">
               <p class="tag tag--soft open-status" data-open-status>Entregas das 8h às 22h</p>
-              <h1 id="titulo">Farmácia na sua porta em até <em>40 minutos.</em></h1>
-              <p class="hero__lead">Monte o carrinho, escolha o bairro e envie o pedido pelo WhatsApp. Pague na entrega com Pix, cartão ou dinheiro.</p>
+              <h1 id="titulo">Farmácia <em>na sua porta</em></h1>
+              <p class="hero__lead">Em Goiânia, escolha seus produtos, consulte a entrega para o seu bairro e envie o pedido pelo WhatsApp.</p>
             </div>
             <form class="fee-box" onsubmit="return false">
-              <label>Consulte a taxa do seu bairro
+              <label>Consulte a taxa e o prazo do seu bairro
                 <select data-fee-check="#taxa"><option value="">Escolha o bairro</option><option value="Jardim América" data-fee="4.90" data-eta="25 min">Jardim América</option><option value="Nova Suíça" data-fee="5.90" data-eta="30 min">Nova Suíça</option><option value="Parque Amazônia" data-fee="8.90" data-eta="45 min">Parque Amazônia</option><option value="Setor Bela Vista" data-fee="7.90" data-eta="40 min">Setor Bela Vista</option><option value="Setor Bueno" data-fee="6.90" data-eta="35 min">Setor Bueno</option><option value="Setor Central" data-fee="9.90" data-eta="50 min">Setor Central</option><option value="Setor Marista" data-fee="7.90" data-eta="40 min">Setor Marista</option><option value="Setor Oeste" data-fee="6.90" data-eta="35 min">Setor Oeste</option></select>
               </label>
-              <output id="taxa" aria-live="polite">Taxas de R$ 4,90 a R$ 9,90 · pedido mínimo R$ 25,00.</output>
+              <output id="taxa" aria-live="polite">Taxas de R$ 4,90 a R$ 9,90. Pedido mínimo de R$ 25 em produtos.</output>
             </form>
             <p class="closed-note" data-when-closed hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Estamos fora do horário de entrega. Você pode enviar o pedido agora: ele sai às 8h.</span></p>
             <div class="hero__actions">
@@ -72,11 +72,10 @@
               <a class="btn btn--ghost btn--lg" href="#receitas"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Tenho receita</a>
             </div>
           </div>
-          <div class="hero-split__media">
-            <img src="assets/img/fotos/gsa-original-expressa-1200x900.webp" srcset="assets/img/fotos/gsa-original-expressa-640x480.webp 640w, assets/img/fotos/gsa-original-expressa-1200x900.webp 1200w" sizes="(min-width: 960px) 560px, 92vw" alt="Ciclista entrega um pedido da farmácia a uma cliente na porta de casa" width="1200" height="900" fetchpriority="high" decoding="async" />
-            <p class="float-card float-card--a"><span class="float-card__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h5l3-6h-4M12 8h3l3.5 9"/><path d="M5.5 17 9 11h4"/></svg></span><span><strong>Até 40 minutos</strong>na maior parte dos bairros</span></p>
-            <p class="float-card float-card--b"><span class="float-card__icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7V6a2 2 0 0 1 2-2h10v3M16 13.5h.01"/></svg></span><span><strong>Pague na entrega</strong>Pix, cartão ou dinheiro</span></p>
-          </div>
+          <figure class="hero-split__media expressa-photo">
+            <img src="assets/img/fotos/expressa-capa-1200.webp" srcset="assets/img/fotos/expressa-capa-640.webp 640w, assets/img/fotos/expressa-capa-1200.webp 1200w" sizes="(min-width: 960px) 54vw, 92vw" alt="Motoboy com uniforme azul entrega uma sacola da Farmácia Expressa na porta da cliente" width="1200" height="900" fetchpriority="high" decoding="async" />
+            <figcaption><strong>Pague na entrega</strong><span>Pix, cartão ou dinheiro</span></figcaption>
+          </figure>
         </div>
       </section>
 
@@ -85,177 +84,180 @@
           <div class="section-head section-head--row">
             <div>
               <p class="eyebrow">Produtos</p>
-              <h2 id="produtos-titulo">O que você precisa, a um toque</h2>
+              <h2 id="produtos-titulo">Escolha os produtos</h2>
             </div>
             <p class="min-note">Pedido mínimo de R$&nbsp;25. Preços válidos para entrega.</p>
           </div>
           <div class="toolbar">
-            <div class="chips" role="group" aria-label="Filtrar por categoria"><button class="chip" type="button" data-filter-btn="todos" aria-pressed="true">Todos</button><button class="chip" type="button" data-filter-btn="dermo" aria-pressed="false">Dermocosméticos</button><button class="chip" type="button" data-filter-btn="solar" aria-pressed="false">Proteção solar</button><button class="chip" type="button" data-filter-btn="corpo" aria-pressed="false">Corpo e banho</button><button class="chip" type="button" data-filter-btn="cabelo" aria-pressed="false">Cabelos</button><button class="chip" type="button" data-filter-btn="bucal" aria-pressed="false">Higiene bucal</button><button class="chip" type="button" data-filter-btn="infantil" aria-pressed="false">Infantil</button><button class="chip" type="button" data-filter-btn="saude" aria-pressed="false">Saúde e acessórios</button></div>
             <label class="search"><span class="sr-only">Buscar produto</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" placeholder="Buscar produto" data-filter-search /></label>
+            <div class="chips" role="group" aria-label="Filtrar por categoria"><button class="chip" type="button" data-filter-btn="todos" aria-pressed="true">Todos</button><button class="chip" type="button" data-filter-btn="dermo" aria-pressed="false">Cuidados com a pele</button><button class="chip" type="button" data-filter-btn="solar" aria-pressed="false">Proteção solar</button><button class="chip" type="button" data-filter-btn="corpo" aria-pressed="false">Corpo e banho</button><button class="chip" type="button" data-filter-btn="cabelo" aria-pressed="false">Cabelos</button><button class="chip" type="button" data-filter-btn="bucal" aria-pressed="false">Higiene bucal</button><button class="chip" type="button" data-filter-btn="infantil" aria-pressed="false">Bebê</button><button class="chip" type="button" data-filter-btn="saude" aria-pressed="false">Saúde e acessórios</button></div>
           </div>
-          <p class="toolbar__count" data-filter-count aria-live="polite" style="margin:-6px 0 18px">16 produtos encontrados.</p>
+          <p class="toolbar__count" data-filter-count aria-live="polite">16 produtos encontrados.</p>
           <div class="prod-grid prod-grid--4"><article class="prod" data-item data-cat="solar" data-text="Protetor Solar Facial FPS 50 Solmare Proteção solar">
               <span class="prod__badge">-18%</span>
-              <div class="prod__media"><img src="assets/img/produtos/protetor_facial-480.webp" srcset="assets/img/produtos/protetor_facial-480.webp 480w, assets/img/produtos/protetor_facial-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/protetor_facial-480.webp?v=expressa-20261204" srcset="assets/img/produtos/protetor_facial-480.webp?v=expressa-20261204 480w, assets/img/produtos/protetor_facial-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Solmare</p>
                 <h3 class="prod__name">Protetor Solar Facial FPS 50</h3>
                 <p class="prod__size">60 g</p>
                 <p class="price"><span class="price__old"><span class="sr-only">De </span>R$ 72,90</span><span class="price__now">R$ 59,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="protetor-solar-facial-fps-50" data-name="Protetor Solar Facial FPS 50" data-price="59.90" data-img="assets/img/produtos/protetor_facial-160.webp" data-size="60 g" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="protetor-solar-facial-fps-50" data-name="Protetor Solar Facial FPS 50" data-price="59.90" data-img="assets/img/produtos/protetor_facial-160.webp?v=expressa-20261204" data-size="60 g" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="dermo" data-text="Sérum Vitamina C 10% Aurévie Dermocosméticos">
               <span class="prod__badge">-25%</span>
-              <div class="prod__media"><img src="assets/img/produtos/serum-480.webp" srcset="assets/img/produtos/serum-480.webp 480w, assets/img/produtos/serum-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/serum-480.webp?v=expressa-20261204" srcset="assets/img/produtos/serum-480.webp?v=expressa-20261204 480w, assets/img/produtos/serum-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Aurévie</p>
                 <h3 class="prod__name">Sérum Vitamina C 10%</h3>
                 <p class="prod__size">30 ml</p>
                 <p class="price"><span class="price__old"><span class="sr-only">De </span>R$ 119,90</span><span class="price__now">R$ 89,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="serum-vitamina-c" data-name="Sérum Vitamina C 10%" data-price="89.90" data-img="assets/img/produtos/serum-160.webp" data-size="30 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="serum-vitamina-c" data-name="Sérum Vitamina C 10%" data-price="89.90" data-img="assets/img/produtos/serum-160.webp?v=expressa-20261204" data-size="30 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="dermo" data-text="Água Micelar Pele Sensível Aurévie Dermocosméticos">
               <span class="prod__badge">-20%</span>
-              <div class="prod__media"><img src="assets/img/produtos/micelar-480.webp" srcset="assets/img/produtos/micelar-480.webp 480w, assets/img/produtos/micelar-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/micelar-480.webp?v=expressa-20261204" srcset="assets/img/produtos/micelar-480.webp?v=expressa-20261204 480w, assets/img/produtos/micelar-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Aurévie</p>
                 <h3 class="prod__name">Água Micelar Pele Sensível</h3>
                 <p class="prod__size">200 ml</p>
                 <p class="price"><span class="price__old"><span class="sr-only">De </span>R$ 49,90</span><span class="price__now">R$ 39,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="agua-micelar" data-name="Água Micelar Pele Sensível" data-price="39.90" data-img="assets/img/produtos/micelar-160.webp" data-size="200 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="agua-micelar" data-name="Água Micelar Pele Sensível" data-price="39.90" data-img="assets/img/produtos/micelar-160.webp?v=expressa-20261204" data-size="200 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="solar" data-text="Protetor Labial FPS 30 Solmare Proteção solar">
               <span class="prod__badge">-23%</span>
-              <div class="prod__media"><img src="assets/img/produtos/labial-480.webp" srcset="assets/img/produtos/labial-480.webp 480w, assets/img/produtos/labial-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/labial-480.webp?v=expressa-20261204" srcset="assets/img/produtos/labial-480.webp?v=expressa-20261204 480w, assets/img/produtos/labial-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Solmare</p>
                 <h3 class="prod__name">Protetor Labial FPS 30</h3>
                 <p class="prod__size">4,5 g</p>
                 <p class="price"><span class="price__old"><span class="sr-only">De </span>R$ 21,90</span><span class="price__now">R$ 16,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="protetor-labial-fps-30" data-name="Protetor Labial FPS 30" data-price="16.90" data-img="assets/img/produtos/labial-160.webp" data-size="4,5 g" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="protetor-labial-fps-30" data-name="Protetor Labial FPS 30" data-price="16.90" data-img="assets/img/produtos/labial-160.webp?v=expressa-20261204" data-size="4,5 g" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="corpo" data-text="Loção Hidratante Corporal Verdelis Corpo e banho">
               <span class="prod__badge">-22%</span>
-              <div class="prod__media"><img src="assets/img/produtos/locao-480.webp" srcset="assets/img/produtos/locao-480.webp 480w, assets/img/produtos/locao-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/locao-480.webp?v=expressa-20261204" srcset="assets/img/produtos/locao-480.webp?v=expressa-20261204 480w, assets/img/produtos/locao-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Verdelis</p>
                 <h3 class="prod__name">Loção Hidratante Corporal</h3>
                 <p class="prod__size">400 ml</p>
                 <p class="price"><span class="price__old"><span class="sr-only">De </span>R$ 54,90</span><span class="price__now">R$ 42,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="locao-hidratante-corporal" data-name="Loção Hidratante Corporal" data-price="42.90" data-img="assets/img/produtos/locao-160.webp" data-size="400 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="locao-hidratante-corporal" data-name="Loção Hidratante Corporal" data-price="42.90" data-img="assets/img/produtos/locao-160.webp?v=expressa-20261204" data-size="400 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="corpo" data-text="Sabonete Líquido para as Mãos Verdelis Corpo e banho">
               
-              <div class="prod__media"><img src="assets/img/produtos/sabonete-480.webp" srcset="assets/img/produtos/sabonete-480.webp 480w, assets/img/produtos/sabonete-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/sabonete-480.webp?v=expressa-20261204" srcset="assets/img/produtos/sabonete-480.webp?v=expressa-20261204 480w, assets/img/produtos/sabonete-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Verdelis</p>
                 <h3 class="prod__name">Sabonete Líquido para as Mãos</h3>
                 <p class="prod__size">250 ml</p>
                 <p class="price"><span class="price__now">R$ 24,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="sabonete-liquido-maos" data-name="Sabonete Líquido para as Mãos" data-price="24.90" data-img="assets/img/produtos/sabonete-160.webp" data-size="250 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="sabonete-liquido-maos" data-name="Sabonete Líquido para as Mãos" data-price="24.90" data-img="assets/img/produtos/sabonete-160.webp?v=expressa-20261204" data-size="250 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="corpo" data-text="Desodorante Roll-on 48 h Fresca Corpo e banho">
               <span class="prod__badge">-21%</span>
-              <div class="prod__media"><img src="assets/img/produtos/desodorante-480.webp" srcset="assets/img/produtos/desodorante-480.webp 480w, assets/img/produtos/desodorante-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/desodorante-480.webp?v=expressa-20261204" srcset="assets/img/produtos/desodorante-480.webp?v=expressa-20261204 480w, assets/img/produtos/desodorante-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Fresca</p>
                 <h3 class="prod__name">Desodorante Roll-on 48 h</h3>
                 <p class="prod__size">50 ml</p>
                 <p class="price"><span class="price__old"><span class="sr-only">De </span>R$ 18,90</span><span class="price__now">R$ 14,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="desodorante-roll-on" data-name="Desodorante Roll-on 48 h" data-price="14.90" data-img="assets/img/produtos/desodorante-160.webp" data-size="50 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="desodorante-roll-on" data-name="Desodorante Roll-on 48 h" data-price="14.90" data-img="assets/img/produtos/desodorante-160.webp?v=expressa-20261204" data-size="50 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="cabelo" data-text="Shampoo Reparação Capilé Cabelos">
               
-              <div class="prod__media"><img src="assets/img/produtos/shampoo-480.webp" srcset="assets/img/produtos/shampoo-480.webp 480w, assets/img/produtos/shampoo-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/shampoo-480.webp?v=expressa-20261204" srcset="assets/img/produtos/shampoo-480.webp?v=expressa-20261204 480w, assets/img/produtos/shampoo-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Capilé</p>
                 <h3 class="prod__name">Shampoo Reparação</h3>
                 <p class="prod__size">300 ml</p>
                 <p class="price"><span class="price__now">R$ 32,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="shampoo-reparacao" data-name="Shampoo Reparação" data-price="32.90" data-img="assets/img/produtos/shampoo-160.webp" data-size="300 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="shampoo-reparacao" data-name="Shampoo Reparação" data-price="32.90" data-img="assets/img/produtos/shampoo-160.webp?v=expressa-20261204" data-size="300 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="bucal" data-text="Creme Dental Branqueador Dentiva Higiene bucal">
               <span class="prod__badge">-23%</span>
-              <div class="prod__media"><img src="assets/img/produtos/creme_dental-480.webp" srcset="assets/img/produtos/creme_dental-480.webp 480w, assets/img/produtos/creme_dental-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/creme_dental-480.webp?v=expressa-20261204" srcset="assets/img/produtos/creme_dental-480.webp?v=expressa-20261204 480w, assets/img/produtos/creme_dental-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Dentiva</p>
                 <h3 class="prod__name">Creme Dental Branqueador</h3>
                 <p class="prod__size">90 g</p>
                 <p class="price"><span class="price__old"><span class="sr-only">De </span>R$ 12,90</span><span class="price__now">R$ 9,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="creme-dental-branqueador" data-name="Creme Dental Branqueador" data-price="9.90" data-img="assets/img/produtos/creme_dental-160.webp" data-size="90 g" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="creme-dental-branqueador" data-name="Creme Dental Branqueador" data-price="9.90" data-img="assets/img/produtos/creme_dental-160.webp?v=expressa-20261204" data-size="90 g" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="bucal" data-text="Enxaguante Bucal Sem Álcool Dentiva Higiene bucal">
               
-              <div class="prod__media"><img src="assets/img/produtos/enxaguante-480.webp" srcset="assets/img/produtos/enxaguante-480.webp 480w, assets/img/produtos/enxaguante-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/enxaguante-480.webp?v=expressa-20261204" srcset="assets/img/produtos/enxaguante-480.webp?v=expressa-20261204 480w, assets/img/produtos/enxaguante-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Dentiva</p>
                 <h3 class="prod__name">Enxaguante Bucal Sem Álcool</h3>
                 <p class="prod__size">500 ml</p>
                 <p class="price"><span class="price__now">R$ 22,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="enxaguante-bucal" data-name="Enxaguante Bucal Sem Álcool" data-price="22.90" data-img="assets/img/produtos/enxaguante-160.webp" data-size="500 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="enxaguante-bucal" data-name="Enxaguante Bucal Sem Álcool" data-price="22.90" data-img="assets/img/produtos/enxaguante-160.webp?v=expressa-20261204" data-size="500 ml" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="infantil" data-text="Fraldas Noites Secas M Petiz Infantil">
               <span class="prod__badge">-19%</span>
-              <div class="prod__media"><img src="assets/img/produtos/fraldas-480.webp" srcset="assets/img/produtos/fraldas-480.webp 480w, assets/img/produtos/fraldas-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/fraldas-480.webp?v=expressa-20261204" srcset="assets/img/produtos/fraldas-480.webp?v=expressa-20261204 480w, assets/img/produtos/fraldas-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Petiz</p>
                 <h3 class="prod__name">Fraldas Noites Secas M</h3>
                 <p class="prod__size">48 fraldas</p>
                 <p class="price"><span class="price__old"><span class="sr-only">De </span>R$ 79,90</span><span class="price__now">R$ 64,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="fraldas-noites-secas-m" data-name="Fraldas Noites Secas M" data-price="64.90" data-img="assets/img/produtos/fraldas-160.webp" data-size="48 fraldas" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="fraldas-noites-secas-m" data-name="Fraldas Noites Secas M" data-price="64.90" data-img="assets/img/produtos/fraldas-160.webp?v=expressa-20261204" data-size="48 fraldas" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="infantil" data-text="Lenços Umedecidos Petiz Infantil">
               
-              <div class="prod__media"><img src="assets/img/produtos/lenco-480.webp" srcset="assets/img/produtos/lenco-480.webp 480w, assets/img/produtos/lenco-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/lenco-480.webp?v=expressa-20261204" srcset="assets/img/produtos/lenco-480.webp?v=expressa-20261204 480w, assets/img/produtos/lenco-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Petiz</p>
                 <h3 class="prod__name">Lenços Umedecidos</h3>
                 <p class="prod__size">48 unidades</p>
                 <p class="price"><span class="price__now">R$ 12,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="lencos-umedecidos" data-name="Lenços Umedecidos" data-price="12.90" data-img="assets/img/produtos/lenco-160.webp" data-size="48 unidades" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="lencos-umedecidos" data-name="Lenços Umedecidos" data-price="12.90" data-img="assets/img/produtos/lenco-160.webp?v=expressa-20261204" data-size="48 unidades" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="infantil" data-text="Creme Preventivo de Assaduras Petiz Infantil">
               <span class="prod__badge">-20%</span>
-              <div class="prod__media"><img src="assets/img/produtos/creme_assadura-480.webp" srcset="assets/img/produtos/creme_assadura-480.webp 480w, assets/img/produtos/creme_assadura-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/creme_assadura-480.webp?v=expressa-20261204" srcset="assets/img/produtos/creme_assadura-480.webp?v=expressa-20261204 480w, assets/img/produtos/creme_assadura-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Petiz</p>
                 <h3 class="prod__name">Creme Preventivo de Assaduras</h3>
                 <p class="prod__size">45 g</p>
                 <p class="price"><span class="price__old"><span class="sr-only">De </span>R$ 24,90</span><span class="price__now">R$ 19,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="creme-preventivo-assaduras" data-name="Creme Preventivo de Assaduras" data-price="19.90" data-img="assets/img/produtos/creme_assadura-160.webp" data-size="45 g" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="creme-preventivo-assaduras" data-name="Creme Preventivo de Assaduras" data-price="19.90" data-img="assets/img/produtos/creme_assadura-160.webp?v=expressa-20261204" data-size="45 g" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="saude" data-text="Termômetro Digital Medix Saúde e acessórios">
               <span class="prod__badge">-25%</span>
-              <div class="prod__media"><img src="assets/img/produtos/termometro-480.webp" srcset="assets/img/produtos/termometro-480.webp 480w, assets/img/produtos/termometro-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/termometro-480.webp?v=expressa-20261204" srcset="assets/img/produtos/termometro-480.webp?v=expressa-20261204 480w, assets/img/produtos/termometro-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Medix</p>
                 <h3 class="prod__name">Termômetro Digital</h3>
                 <p class="prod__size">1 unidade</p>
                 <p class="price"><span class="price__old"><span class="sr-only">De </span>R$ 39,90</span><span class="price__now">R$ 29,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="termometro-digital" data-name="Termômetro Digital" data-price="29.90" data-img="assets/img/produtos/termometro-160.webp" data-size="1 unidade" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="termometro-digital" data-name="Termômetro Digital" data-price="29.90" data-img="assets/img/produtos/termometro-160.webp?v=expressa-20261204" data-size="1 unidade" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="saude" data-text="Medidor de Pressão Digital de Braço Medix Saúde e acessórios">
               <span class="prod__badge">-17%</span>
-              <div class="prod__media"><img src="assets/img/produtos/medidor-480.webp" srcset="assets/img/produtos/medidor-480.webp 480w, assets/img/produtos/medidor-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/medidor-480.webp?v=expressa-20261204" srcset="assets/img/produtos/medidor-480.webp?v=expressa-20261204 480w, assets/img/produtos/medidor-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Medix</p>
                 <h3 class="prod__name">Medidor de Pressão Digital de Braço</h3>
                 <p class="prod__size">1 unidade</p>
                 <p class="price"><span class="price__old"><span class="sr-only">De </span>R$ 229,90</span><span class="price__now">R$ 189,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="medidor-de-pressao-digital" data-name="Medidor de Pressão Digital de Braço" data-price="189.90" data-img="assets/img/produtos/medidor-160.webp" data-size="1 unidade" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="medidor-de-pressao-digital" data-name="Medidor de Pressão Digital de Braço" data-price="189.90" data-img="assets/img/produtos/medidor-160.webp?v=expressa-20261204" data-size="1 unidade" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article><article class="prod" data-item data-cat="saude" data-text="Curativos Resistentes à Água Medix Saúde e acessórios">
               
-              <div class="prod__media"><img src="assets/img/produtos/curativos-480.webp" srcset="assets/img/produtos/curativos-480.webp 480w, assets/img/produtos/curativos-960.webp 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
+              <div class="prod__media"><img src="assets/img/produtos/curativos-480.webp?v=expressa-20261204" srcset="assets/img/produtos/curativos-480.webp?v=expressa-20261204 480w, assets/img/produtos/curativos-960.webp?v=expressa-20261204 960w" sizes="(min-width: 1100px) 260px, (min-width: 760px) 30vw, 45vw" alt="" width="480" height="480" loading="lazy" decoding="async" /></div>
               <div class="prod__body">
                 <p class="prod__brand">Medix</p>
                 <h3 class="prod__name">Curativos Resistentes à Água</h3>
                 <p class="prod__size">40 unidades</p>
                 <p class="price"><span class="price__now">R$ 13,90</span></p>
-                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="curativos" data-name="Curativos Resistentes à Água" data-price="13.90" data-img="assets/img/produtos/curativos-160.webp" data-size="40 unidades" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
+                <button class="btn btn--primary btn--sm prod__add" type="button" data-add data-id="curativos" data-name="Curativos Resistentes à Água" data-price="13.90" data-img="assets/img/produtos/curativos-160.webp?v=expressa-20261204" data-size="40 unidades" data-add-text="Adicionar" data-added-text="No carrinho"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span data-add-label>Adicionar</span></button>
               </div>
             </article></div>
-          <p class="empty-state" data-filter-empty hidden>Nenhum produto encontrado. Mande o nome pelo WhatsApp que a gente procura para você.</p>
+          <div class="empty-state" data-filter-empty hidden>
+            <p>Nenhum produto encontrado.</p>
+            <button class="btn btn--ghost" type="button" data-filter-reset>Limpar filtros</button>
+          </div>
           <div class="rx-box">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
             <div><h3>Precisa de medicamento?</h3><p>Mande a foto da receita ou o nome do remédio pelo WhatsApp. O farmacêutico confere e responde com o valor.</p></div>
@@ -266,10 +268,10 @@
 
       <section class="section section--soft" id="como-funciona" aria-labelledby="como-titulo">
         <div class="container split">
-          <figure class="split__media"><img src="assets/img/fotos/g-celular-1200x900.webp" srcset="assets/img/fotos/g-celular-640x480.webp 640w, assets/img/fotos/g-celular-1200x900.webp 1200w" sizes="(min-width: 960px) 540px, 92vw" alt="Mulher em casa fazendo um pedido pelo celular" width="1200" height="900" loading="lazy" decoding="async" /></figure>
+          <figure class="split__media"><img src="assets/img/fotos/expressa-pedido-1200.webp" srcset="assets/img/fotos/expressa-pedido-640.webp 640w, assets/img/fotos/expressa-pedido-1200.webp 1200w" sizes="(min-width: 960px) 46vw, 92vw" alt="Cliente consulta o celular em casa, ao lado da sacola da Farmácia Expressa" width="1200" height="900" loading="lazy" decoding="async" /></figure>
           <div class="split__copy">
             <p class="eyebrow">Como funciona</p>
-            <h2 id="como-titulo">Do sofá até a sua porta, em quatro passos.</h2>
+            <h2 id="como-titulo">Como fazer seu pedido</h2>
             <ul class="feature-list howto">
               <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg><span><strong>Monte o carrinho</strong><span>Adicione os produtos. O carrinho fica salvo no seu celular.</span></span></li>
               <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><strong>Informe o endereço</strong><span>Escolha o bairro e veja a taxa de entrega antes de enviar.</span></span></li>
@@ -287,7 +289,10 @@
           <h2 id="bairros-titulo">Onde entregamos</h2>
           <p class="lead">Taxa fixa por bairro e prazo médio de entrega a partir da confirmação do pedido.</p>
         </div>
-          <div class="areas"><div class="area"><strong>Jardim América</strong><span>Taxa <b>R$ 4,90</b></span><span>Entrega em até 25 min</span></div><div class="area"><strong>Nova Suíça</strong><span>Taxa <b>R$ 5,90</b></span><span>Entrega em até 30 min</span></div><div class="area"><strong>Parque Amazônia</strong><span>Taxa <b>R$ 8,90</b></span><span>Entrega em até 45 min</span></div><div class="area"><strong>Setor Bela Vista</strong><span>Taxa <b>R$ 7,90</b></span><span>Entrega em até 40 min</span></div><div class="area"><strong>Setor Bueno</strong><span>Taxa <b>R$ 6,90</b></span><span>Entrega em até 35 min</span></div><div class="area"><strong>Setor Central</strong><span>Taxa <b>R$ 9,90</b></span><span>Entrega em até 50 min</span></div><div class="area"><strong>Setor Marista</strong><span>Taxa <b>R$ 7,90</b></span><span>Entrega em até 40 min</span></div><div class="area"><strong>Setor Oeste</strong><span>Taxa <b>R$ 6,90</b></span><span>Entrega em até 35 min</span></div></div>
+          <div class="areas-layout">
+            <figure class="split__media areas-photo"><img src="assets/img/fotos/expressa-bairros-1200.webp" srcset="assets/img/fotos/expressa-bairros-640.webp 640w, assets/img/fotos/expressa-bairros-1200.webp 1200w" sizes="(min-width: 1040px) 37vw, 92vw" alt="Equipe da Farmácia Expressa organiza sacolas de entrega no balcão" width="1200" height="900" loading="lazy" decoding="async" /></figure>
+            <div class="areas"><div class="area"><strong>Jardim América</strong><span>Taxa <b>R$ 4,90</b></span><span>Entrega em até 25 min</span></div><div class="area"><strong>Nova Suíça</strong><span>Taxa <b>R$ 5,90</b></span><span>Entrega em até 30 min</span></div><div class="area"><strong>Parque Amazônia</strong><span>Taxa <b>R$ 8,90</b></span><span>Entrega em até 45 min</span></div><div class="area"><strong>Setor Bela Vista</strong><span>Taxa <b>R$ 7,90</b></span><span>Entrega em até 40 min</span></div><div class="area"><strong>Setor Bueno</strong><span>Taxa <b>R$ 6,90</b></span><span>Entrega em até 35 min</span></div><div class="area"><strong>Setor Central</strong><span>Taxa <b>R$ 9,90</b></span><span>Entrega em até 50 min</span></div><div class="area"><strong>Setor Marista</strong><span>Taxa <b>R$ 7,90</b></span><span>Entrega em até 40 min</span></div><div class="area"><strong>Setor Oeste</strong><span>Taxa <b>R$ 6,90</b></span><span>Entrega em até 35 min</span></div></div>
+          </div>
           <p class="areas-note">Não achou o seu bairro? <a href="https://wa.me/5519996275900?text=%5BTESTE%5D%20Mensagem%20enviada%20de%20uma%20demonstra%C3%A7%C3%A3o%20da%20GSA%20%28gsarc.com.br%29.%20N%C3%A3o%20%C3%A9%20um%20pedido%20real.%0A%0AOl%C3%A1%21%20Voc%C3%AAs%20entregam%20no%20meu%20bairro%3F">Pergunte pelo WhatsApp</a>: atendemos outros bairros sob consulta.</p>
         </div>
       </section>
@@ -331,8 +336,8 @@
     <footer class="footer">
       <div class="container footer__grid">
         <div>
-          <a class="brand" href="index.html" aria-label="Farmácia Expressa, página inicial"><img src="assets/img/logo-expressa.svg" alt="" width="44" height="44" /><span class="brand__name">Expressa<small>Farmácia delivery</small></span></a>
-          <p class="footer__about">Farmácia delivery no Jardim América, em Goiânia. Entregamos dermocosméticos, higiene, bebê, saúde e medicamentos com receita em até 40 minutos.</p>
+          <a class="brand" href="index.html" aria-label="Farmácia Expressa, página inicial"><img src="assets/img/logo-expressa.svg" alt="" width="44" height="44" /><span class="brand__name">Expressa<small>Farmácia</small></span></a>
+          <p class="footer__about">Farmácia no Jardim América, em Goiânia. Consulte as taxas, os prazos e os bairros atendidos para entrega.</p>
         </div>
         <div><h2>Navegação</h2><ul><li><a href="#produtos">Produtos</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#bairros">Bairros e taxas</a></li><li><a href="#receitas">Receitas</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div><div><h2>Contato</h2><ul class="footer__contact"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-2z"/></svg><a href="https://wa.me/5519996275900?text=%5BTESTE%5D%20Mensagem%20enviada%20de%20uma%20demonstra%C3%A7%C3%A3o%20da%20GSA%20%28gsarc.com.br%29.%20N%C3%A3o%20%C3%A9%20um%20pedido%20real.%0A%0AOl%C3%A1%21%20Vim%20pelo%20site%20da%20Farm%C3%A1cia%20Expressa.">(00) 90000-0000</a></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></svg><a href="tel:+550030000000">(00) 3000-0000</a></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:pedidos@farmaciaexpressa.com.br">pedidos@farmaciaexpressa.com.br</a></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Avenida Brasil, 2.300, Jardim América</span></li></ul></div><div><h2>Entregas</h2><ul><li>Segunda a sábado: 8h às 22h</li><li>Domingo e feriados: 8h às 20h</li><li>Pedido mínimo: R$ 25</li></ul></div>
       </div>
@@ -382,6 +387,6 @@
       </div>
     </div>
     <a class="wa-float" href="https://wa.me/5519996275900?text=%5BTESTE%5D%20Mensagem%20enviada%20de%20uma%20demonstra%C3%A7%C3%A3o%20da%20GSA%20%28gsarc.com.br%29.%20N%C3%A3o%20%C3%A9%20um%20pedido%20real.%0A%0AOl%C3%A1%21%20Vim%20pelo%20site%20da%20Farm%C3%A1cia%20Expressa." aria-label="Falar pelo WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-2z"/></svg><span>WhatsApp</span></a>
-    <script src="assets/js/demo.js?v=20261204" defer></script>
+    <script src="assets/js/demo.js?v=expressa-20261204" defer></script>
   </body>
 </html>
