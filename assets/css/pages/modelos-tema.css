@@ -113,18 +113,73 @@
   .theme-gsa .filtro__formatos { padding-top: 0; }
 }
 
-/* chips menores e mais leves */
-.theme-gsa .filtro__chips { gap: 6px; }
+/* tipo de empresa: menu segmentado (uma trilha arredondada, o item ativo
+   "levantado" com o azul do tema), no lugar das pílulas soltas */
+.theme-gsa .filtro__chips {
+  gap: 2px;
+  width: max-content;
+  max-width: 100%;
+  padding: 4px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: var(--t-bg-2);
+}
 .theme-gsa .filtro__chips .chip {
-  min-height: 38px;
-  gap: 6px;
-  padding: 0 13px;
+  min-height: 34px;
+  gap: 7px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--t-nav);
   font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: none;
 }
-@media (min-width: 900px) {
-  .theme-gsa .filtro__chips .chip { min-height: 36px; }
+.theme-gsa .filtro__chips .chip:hover { color: var(--ink); background: var(--ice); }
+.theme-gsa .filtro__chips .chip__count {
+  min-width: 1.6em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--ice);
+  font-size: 0.6875rem;
+  text-align: center;
 }
+.theme-gsa .filtro__chips .chip[aria-pressed="true"] {
+  background: var(--t-bg);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--t-line-accent), 0 4px 14px -6px var(--t-glow);
+}
+.theme-gsa .filtro__chips .chip[aria-pressed="true"] .chip__count {
+  background: var(--t-btn-bg);
+  color: var(--t-btn-fg);
+  opacity: 1;
+}
+html[data-theme="dark"] .theme-gsa .filtro__chips .chip[aria-pressed="true"] { background: var(--t-panel); }
 .theme-gsa .filtro__barra { padding-block: 10px; }
+
+/* celular: a trilha rola de lado, sem sangrar até a borda da tela */
+@media (max-width: 599px) {
+  .theme-gsa .filtro__chips {
+    width: auto;
+    margin-inline: 0;
+    padding: 4px;
+    scroll-padding-inline: 4px;
+  }
+  .theme-gsa .filtro__chips.tem-mais-esq { --fade-esq: 32px; }
+  .theme-gsa .filtro__chips.tem-mais-dir { --fade-dir: 40px; }
+}
+/* 600-899: a trilha quebra em duas fileiras; a lista "Formato" vai embaixo */
+@media (min-width: 600px) and (max-width: 899px) {
+  .theme-gsa .filtro__chips:not(.filtro__chips--formatos) { max-width: 100%; border-radius: 22px; }
+  .theme-gsa .filtro__linha { display: block; }
+  .theme-gsa .filtro__formatos { margin: 8px 0 0; }
+}
+/* 900-1099: itens um pouco mais justos para caber em uma fileira */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .theme-gsa .filtro__chips .chip { padding: 0 10px; font-size: 0.8125rem; }
+}
 
 /* botão da lista */
 .formato-menu { position: relative; }
@@ -132,7 +187,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 12px 0 14px;
   border: 1px solid var(--hairline-strong);
   border-radius: 999px;
@@ -163,9 +218,7 @@
 .formato-menu[open] .formato-menu__toggle,
 .formato-menu.is-filtrado .formato-menu__toggle { border-color: var(--t-accent); }
 .formato-menu.is-filtrado .formato-menu__atual { color: var(--t-accent); }
-@media (min-width: 900px) {
-  .formato-menu__toggle { min-height: 36px; }
-}
+.formato-menu__toggle { background: var(--t-bg-2); }
 
 /* painel com a lista */
 .formato-menu__painel {
