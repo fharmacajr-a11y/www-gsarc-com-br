@@ -1,0 +1,194 @@
+/* ==========================================================================
+   /modelos/ - galeria no tema "Sites & Apps" (o mesmo da home).
+   Carregada depois de site.css, home.css (tokens, cabeçalho, botão de tema,
+   molduras, itens de modelo, perguntas, rodapé) e modelos.css.
+   Aqui ficam só as peças desta página:
+   1. Herói: grade azul, brilho e sinais < >
+   2. Passos do herói
+   3. Barra de filtro e chips
+   4. Grupos e linha de resultado
+   5. "Não achou o modelo certo?"
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Herói
+   ========================================================================== */
+.theme-gsa .page-hero--modelos {
+  background-color: var(--t-bg);
+  color: var(--c-text);
+  border-bottom: 1px solid var(--hairline);
+  padding-block: clamp(44px, 1.5rem + 3vw, 80px) clamp(40px, 1.5rem + 2.4vw, 64px);
+}
+.theme-gsa .page-hero--modelos::before {
+  background:
+    radial-gradient(40rem 24rem at 85% 20%, var(--t-glow), transparent 70%),
+    radial-gradient(30rem 20rem at 0% 0%, rgba(63, 176, 255, 0.08), transparent 70%);
+}
+.theme-gsa .page-hero--modelos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--t-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--t-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 65% 90% at 80% 20%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 65% 90% at 80% 20%, #000 0%, transparent 75%);
+}
+.theme-gsa .page-hero--modelos .page-hero__title {
+  font-size: clamp(2.25rem, 1.2rem + 3vw, 3.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+}
+
+/* sinal ">" grande e fino à direita (o "<" fica para o fundo da home) */
+.page-hero__chevron {
+  position: absolute;
+  top: 50%;
+  right: max(-40px, calc(50% - 720px));
+  z-index: -1;
+  height: min(120%, 420px);
+  width: auto;
+  transform: translateY(-50%);
+  opacity: var(--t-chev-opacity);
+  pointer-events: none;
+  overflow: visible;
+}
+.page-hero__chevron path {
+  fill: none;
+  stroke: url(#modelos-chev-grad);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+@media (max-width: 899px) {
+  .page-hero__chevron { right: -60px; opacity: 0.35; }
+}
+
+
+/* ==========================================================================
+   2. Passos do herói: números em monoespaçada, com anel azul
+   ========================================================================== */
+@media (min-width: 600px) {
+  .theme-gsa .hero-steps { border-top-color: var(--hairline); }
+  .theme-gsa .hero-steps__num {
+    border-color: var(--t-line-accent);
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--t-accent);
+    box-shadow: 0 0 12px -4px var(--t-glow);
+  }
+}
+
+
+/* ==========================================================================
+   3. Barra de filtro e chips
+   ========================================================================== */
+.theme-gsa .filtro__label { color: var(--c-muted); }
+/* segunda fileira: "Formato do site" */
+.theme-gsa .filtro__formatos { border-top-color: var(--hairline); }
+.theme-gsa .filtro__formato-label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+.theme-gsa .filter-bar {
+  background: var(--t-header);
+  border-bottom-color: var(--hairline);
+}
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .theme-gsa .filter-bar {
+    background: var(--t-header-blur);
+    -webkit-backdrop-filter: saturate(1.6) blur(12px);
+    backdrop-filter: saturate(1.6) blur(12px);
+  }
+}
+html[data-theme="dark"] .theme-gsa .filter-bar.is-stuck { box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.9); }
+
+.theme-gsa .chip {
+  border-color: var(--hairline-strong);
+  border-radius: 999px;
+  background: var(--t-bg);
+  color: var(--ink);
+}
+.theme-gsa .chip:hover { border-color: var(--t-accent); color: var(--t-accent); }
+.theme-gsa .chip__count { font-family: var(--font-mono); font-weight: 500; color: var(--t-accent); }
+.theme-gsa .chip[aria-pressed="true"],
+.theme-gsa .chip.is-active {
+  background: var(--t-btn-bg);
+  border-color: var(--t-btn-bg);
+  color: var(--t-btn-fg);
+  box-shadow: 0 0 0 1px var(--t-btn-ring), 0 8px 24px -12px var(--t-glow);
+}
+.theme-gsa .chip[aria-pressed="true"] .chip__count,
+.theme-gsa .chip.is-active .chip__count { color: inherit; opacity: 0.8; }
+
+
+/* ==========================================================================
+   4. Grupos e linha de resultado
+   ========================================================================== */
+.theme-gsa .filtro__resultado {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+.theme-gsa .filtro__resultado::before { content: "> "; color: var(--t-accent-soft); }
+
+.theme-gsa .grupo__head { position: relative; border-color: var(--hairline-strong); }
+.theme-gsa .grupo__title { font-family: var(--font-display); letter-spacing: -0.03em; }
+.theme-gsa .grupo__title::before {
+  content: "<";
+  margin-right: 0.35em;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--t-accent-soft);
+}
+.theme-gsa .grupo__count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--t-accent);
+}
+.theme-gsa .model-item__details { color: var(--c-muted); }
+.theme-gsa .model-item__details:hover { color: var(--t-accent); }
+
+
+/* ==========================================================================
+   5. "Não achou o modelo certo?"
+   ========================================================================== */
+.theme-gsa .nao-achou {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-color: var(--t-line-accent);
+  border-radius: 14px;
+  background: var(--t-bg-2);
+}
+.theme-gsa .nao-achou::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(26rem 18rem at 100% 0%, var(--t-glow), transparent 70%),
+    linear-gradient(to right, var(--t-grid) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(to bottom, var(--t-grid) 1px, transparent 1px) 0 0 / 32px 32px;
+}
+.theme-gsa .nao-achou__title { font-family: var(--font-display); }
+@media (min-width: 600px) {
+  .theme-gsa .nao-achou__icon {
+    border-color: var(--t-line-accent);
+    background: var(--t-bg);
+    color: var(--t-accent);
+    box-shadow: 0 0 16px -6px var(--t-glow);
+  }
+}
