@@ -15,7 +15,7 @@ As 16 imagens de abertura foram geradas para a GSA com o ImageGen. Algumas cenas
 | Farmácia Expressa | `gsa-original-expressa` | Ciclista entregando um pacote de papel kraft a uma cliente à porta de casa. |
 | Fórmula Viva | `formula-viva-capa` | Farmacêutica conversa com uma cliente no balcão de uma farmácia de manipulação em Curitiba, com o letreiro da Fórmula Viva em verde-oliva. |
 | Drogarias Horizonte | `horizonte-capa` | Farmacêutica atende um cliente no balcão de uma drogaria do Sul de Minas, com a placa azul, vermelha e branca da rede. |
-| Drogarias Aurora | `aurora-fachada-original` | Fachada envidraçada de uma drogaria em Fortaleza ao anoitecer, com cruz verde e interior iluminado. |
+| Drogarias Aurora | `aurora-capa` | Fachada da rede em Fortaleza ao anoitecer, com letreiro em verde-petróleo, laranja e branco. |
 | Drogarias Viva Mais | `viva-mais-corrida-original` | Corredor segurando uma garrafa de água em um parque arborizado, sob luz natural quente. |
 | Ipê Farma Distribuidora | `ipe-centro-original` | Corredor de um centro de distribuição farmacêutica em Minas Gerais, com racks de aço e caixas organizadas. |
 | Farol Distribuidora | `farol-conferencia-original` | Conferente usando um leitor portátil para registrar uma caixa ao lado de um tablet. |
@@ -44,6 +44,7 @@ As cenas foram criadas do zero no ImageGen para a demonstração da farmácia de
 |---|---|---|
 | Fórmula Viva | `formula-viva-{balcao,equipe,fachada,laboratorio,produtos,retirada}` | Atendimento, farmacêutica, fachada, laboratório, frascos e retirada com embalagens da marca. |
 | Drogarias Horizonte | `horizonte-{atendimento,contato,equipe,historia,pocos,pouso-alegre,varginha}` | Balcão, equipe, central de atendimento e fachadas de três unidades no Sul de Minas. |
+| Drogarias Aurora | `aurora-{aldeota,atendimento,benfica,entrega,maracanau,messejana}` | Atendimento, motoboy da rede e fachadas das quatro unidades de plantão. |
 | Vértice Distribuidora | `vertice-{comercial,conferencia,entrega,fachada,frota,separacao}` | Escritório, conferência e separação de pedidos, entrega, frota e fachada da Vértice em Maringá. |
 | TransModelo Logística | `transmodelo-{armazenagem,entregas,equipe,fachada,fracionada,lotacao}` | Galpão, equipe, van, carreta, fachada e operação de carga da TransModelo. |
 
