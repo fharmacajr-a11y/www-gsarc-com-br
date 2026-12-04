@@ -723,7 +723,7 @@ a.topbar__item:hover {
 /* ------------------------------------------------------------ sections */
 
 .section {
-  padding-block: clamp(60px, 8vw, 104px);
+  padding-block: clamp(42px, 6vw, 80px);
 }
 
 .section--tight {
@@ -746,7 +746,7 @@ a.topbar__item:hover {
 
 .section-head {
   max-width: 720px;
-  margin-bottom: clamp(32px, 5vw, 52px);
+  margin-bottom: clamp(22px, 3.6vw, 40px);
 }
 
 .section-head--center {
@@ -2875,8 +2875,9 @@ legend {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px 24px;
-  padding-block: 20px 96px;
+  align-items: center;
+  gap: 16px 24px;
+  padding-block: 26px 86px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.6);
@@ -2917,7 +2918,7 @@ legend {
   min-height: 56px;
   padding: 0 18px;
   border-radius: 999px;
-  background: #128c4a;
+  background: #0f7e43;
   color: #fff;
   font-weight: 700;
   text-decoration: none;
@@ -3031,319 +3032,286 @@ figure {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* ---------- próprio desta demonstração ---------- */
-.hero--formula {
-  --hero-overlay: linear-gradient(180deg, rgba(14, 18, 12, 0.15) 0%, rgba(14, 18, 12, 0.72) 42%, rgba(14, 18, 12, 0.94) 100%);
-  background: #121410;
+/* ---------- Fórmula Viva ---------- */
+
+.formula-hero {
+  padding-block: clamp(32px, 5vw, 70px);
+  background: var(--brand-deep);
+  color: var(--soft);
 }
-@media (max-width: 959px) {
-  .hero--formula::after { display: none; }
-  .hero--formula .hero__media {
-    position: relative;
-    inset: auto;
-    height: clamp(260px, 46vw, 380px);
-    z-index: 0;
-  }
-  .hero--formula .hero__media img { object-position: 88% 50%; }
-  .hero--formula .hero__media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(18, 20, 16, 0) 45%, #121410 100%);
-  }
-  .hero--formula .hero__inner {
-    min-height: 0;
-    padding-block: 4px 56px;
-  }
-}
-.hero--formula h1 {
-  font-size: clamp(2.2rem, 4.6vw, 3.5rem);
-  line-height: 1.06;
-}
-.hero--formula h1 em {
-  font-style: normal;
-  color: var(--accent-on-dark);
-}
-.hero--formula .tag--glass .ico {
-  color: var(--accent-on-dark);
-}
-.hero--formula .hero__facts {
-  color: rgba(255, 255, 255, 0.88);
-}
-.hero--formula .hero__facts .ico {
-  color: var(--accent-on-dark);
-}
-@media (min-width: 960px) {
-  .hero--formula {
-    --hero-overlay: linear-gradient(90deg, rgba(14, 18, 12, 0.76), rgba(14, 18, 12, 0.38) 48%, transparent 73%);
-  }
-  .hero--formula .hero__media img { object-position: 72% 50%; }
-  .hero--formula .hero__inner { min-height: clamp(600px, 84vh, 740px); }
-  .hero--formula .hero__copy { max-width: 520px; }
-}
-.lines {
+
+.formula-hero__inner,
+.formula-lines,
+.formula-process,
+.formula-team,
+.formula-location,
+.formula-location__visuals,
+.formula-quote {
   display: grid;
-  gap: 22px;
   grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
 }
-.lines__feature {
-  position: relative;
-  overflow: hidden;
-  min-height: 420px;
-  border-radius: var(--radius-xl);
-  color: #fff;
-  isolation: isolate;
-}
-.lines__feature img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-}
-.lines__feature::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(20, 28, 18, 0) 30%, rgba(20, 28, 18, 0.88) 100%);
-}
-.lines__feature div {
-  position: absolute;
-  inset: auto 0 0 0;
-  padding: 28px;
-}
-.lines__feature span {
-  display: inline-block;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-.lines__feature h3 {
-  margin-top: 12px;
-  color: #fff;
-  font-size: 1.7rem;
-}
-.lines__feature p {
-  margin-top: 8px;
-  color: rgba(255, 255, 255, 0.86);
-}
-.lines__grid {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: minmax(0, 1fr);
-}
-.line-card {
-  display: grid;
-  gap: 8px;
-  align-content: start;
-  padding: 24px;
-  border-radius: var(--radius-lg);
-  background: #fff;
-  border: 1px solid var(--line);
-}
-.line-card .icon-badge {
-  margin-bottom: 6px;
-}
-.line-card h3 {
-  font-size: 1.22rem;
-}
-.line-card p {
-  color: var(--muted);
-}
-.line-card .line-card__ex {
-  margin-top: 4px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--line-strong);
-  font-size: 0.88rem;
-  color: var(--ink);
-}
-.line-card__ex b {
-  color: var(--brand);
-}
-@media (min-width: 640px) {
-  .lines__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1100px) {
-  .lines { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr); align-items: stretch; }
-  .lines__feature { min-height: 0; }
-}
-.section--brand .steps--4 {
-  margin-top: 44px;
-}
-.how {
-  display: grid;
-  gap: 28px;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: end;
-}
-.how .btn {
-  justify-self: start;
-}
-@media (min-width: 1000px) {
-  .how { grid-template-columns: minmax(0, 1fr) auto; }
-}
-.how__note {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  margin-top: 40px;
-  padding: 18px 20px;
-  border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.88);
-}
-.how__note .ico {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  color: var(--accent-on-dark);
-}
-.duo {
-  position: relative;
-  padding-bottom: 48px;
-  max-width: 520px;
-  justify-self: center;
-  width: 100%;
-}
-.duo > img {
-  aspect-ratio: 4 / 5;
-  border-radius: var(--radius-xl);
-}
-.duo__inset {
-  position: absolute;
-  right: -14px;
-  bottom: 0;
-  width: 46%;
-  border: 6px solid #fff;
-  border-radius: 22px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-.duo__inset img {
-  aspect-ratio: 1;
-}
-.duo .split__badge {
-  top: 22px;
-  left: -14px;
-  right: auto;
-  bottom: auto;
-}
-@media (max-width: 599px) {
-  .duo__inset { right: 10px; width: 42%; }
-  .duo .split__badge { left: 10px; }
-}
-.quality-stats {
-  margin-top: 30px;
-  padding-top: 26px;
-  border-top: 1px solid var(--line);
-  text-align: left;
-}
-.quality-stats dd {
-  color: var(--brand);
-  font-size: clamp(1.8rem, 3vw, 2.3rem);
-}
-.quality-stats dt {
-  color: var(--muted);
-}
-.quality-stats div {
-  justify-content: flex-end;
-}
-.quality-stats {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-@media (max-width: 599px) {
-  .quality-stats dt { font-size: 0.86rem; }
-}
-.quote-grid {
-  display: grid;
-  gap: 28px;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-}
-@media (min-width: 1000px) {
-  .quote-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 40px; }
-}
-.quote-aside {
-  display: grid;
-  gap: 18px;
-}
-.tip-card,
-.privacy-card {
-  padding: 26px;
-  border-radius: var(--radius-lg);
-  background: #fff;
-  border: 1px solid var(--line);
-}
-.tip-card h3,
-.privacy-card h3 {
-  display: flex;
+
+.formula-hero__inner,
+.formula-lines,
+.formula-process {
   align-items: center;
-  gap: 10px;
-  font-size: 1.2rem;
 }
-.tip-card h3 .ico,
-.privacy-card h3 .ico {
-  width: 22px;
-  height: 22px;
-  color: var(--accent);
+
+.formula-hero .eyebrow {
+  margin-bottom: 16px;
+  color: #f1cba6;
 }
-.tip-card ol {
-  display: grid;
-  gap: 12px;
+
+.formula-hero .eyebrow::before {
+  flex: 0 0 24px;
+  background: currentColor;
+}
+
+.formula-hero h1 {
+  max-width: 12ch;
+  font-size: clamp(2.6rem, 5.1vw, 4.7rem);
+  line-height: 1;
+  color: var(--soft);
+}
+
+.formula-hero__copy > p:not(.eyebrow) {
+  max-width: 42ch;
   margin-top: 16px;
-  counter-reset: tip;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
 }
-.tip-card li {
+
+.formula-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.formula-hero__actions .btn {
+  padding-inline: 15px;
+}
+
+.formula-hero__actions .btn:focus-visible {
+  outline-color: #f1cba6;
+}
+
+.formula-hero__inner > img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: clamp(38px, 5vw, 76px) var(--radius-lg) var(--radius-lg) var(--radius-lg);
+  object-fit: cover;
+}
+
+.formula-lines > img,
+.formula-process__photo img,
+.formula-team__card img,
+.formula-location__visuals img,
+.formula-quote__photo img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.formula-lines > img,
+.formula-process__photo,
+.formula-quote__photo {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.formula-process__photo,
+.formula-team__card,
+.formula-location__visuals figure,
+.formula-quote__photo {
+  margin: 0;
+}
+
+.formula-lines__list {
+  display: grid;
+  gap: 16px 24px;
+}
+
+.formula-lines__list li {
+  padding-top: 12px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.formula-lines__list h3,
+.formula-steps h3 {
+  margin-bottom: 4px;
+}
+
+.formula-lines__list p,
+.formula-steps p {
+  color: var(--muted);
+}
+
+.formula-steps {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  counter-reset: formula-step;
+}
+
+.formula-steps li {
   position: relative;
-  padding-left: 38px;
-  counter-increment: tip;
+  padding-left: 41px;
+  counter-increment: formula-step;
 }
-.tip-card li::before {
-  content: counter(tip);
+
+.formula-steps li::before {
   position: absolute;
-  left: 0;
   top: 0;
+  left: 0;
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--line-strong);
   border-radius: 50%;
-  background: var(--soft-2);
   color: var(--brand-deep);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   font-weight: 700;
+  content: counter(formula-step);
 }
-.privacy-card {
-  background: var(--brand-deep);
-  border-color: var(--brand-deep);
-  color: rgba(255, 255, 255, 0.86);
+
+.formula-team {
+  align-items: stretch;
+  gap: 18px;
 }
-.privacy-card h3 {
-  color: #fff;
+
+.formula-team__card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
 }
-.privacy-card h3 .ico {
-  color: var(--accent-on-dark);
-}
-.privacy-card p {
-  margin-top: 12px;
-}
-.form-card h2 {
-  font-size: clamp(1.6rem, 3vw, 2rem);
-}
-.form-card > p:not([class]) {
-  margin-top: 8px;
+
+.formula-team__card figcaption {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px 18px;
   color: var(--muted);
 }
-.visit__photo {
-  min-height: 380px;
+
+.formula-team__card strong {
+  color: var(--heading);
 }
-.hero--formula .tag--glass,
-.hero--formula .hero__facts li {
-  font-family: var(--font-body);
+
+.formula-location__copy p {
+  margin-top: 10px;
+}
+
+.formula-location__copy .open-status {
+  margin-top: 14px;
+  color: var(--brand-deep);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.formula-location .hours {
+  max-width: 305px;
+  margin-block: 4px 10px;
+}
+
+.formula-location .hours div {
+  gap: 8px;
+  padding-block: 6px;
+}
+
+.formula-link {
+  color: var(--brand-deep);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.formula-location__visuals {
+  gap: 14px;
+}
+
+.formula-location__visuals figure {
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--soft);
+}
+
+.formula-location__map {
+  position: relative;
+}
+
+.formula-location__map figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.formula-quote {
+  align-items: start;
+}
+
+.formula-quote__note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.formula-quote .form-card {
+  min-width: 0;
+}
+
+.formula-quote .form-actions .ico {
+  flex: none;
+}
+
+@media (min-width: 600px) {
+  .formula-lines__list,
+  .formula-location__visuals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 720px) {
+  .formula-team {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  }
+
+  .formula-team__card img {
+    height: clamp(230px, 30vw, 370px);
+  }
+}
+
+@media (min-width: 960px) {
+  .formula-hero__inner {
+    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+    gap: clamp(32px, 4vw, 60px);
+  }
+
+  .formula-lines,
+  .formula-process {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 60px);
+  }
+
+  .formula-location {
+    grid-template-columns: minmax(225px, 0.77fr) minmax(0, 2fr);
+    gap: 32px;
+    align-items: center;
+  }
+
+  .formula-quote {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    grid-template-areas: "intro form" "photo form";
+    grid-template-rows: auto 1fr;
+    gap: 18px clamp(32px, 5vw, 64px);
+  }
+
+  .formula-quote__intro { grid-area: intro; }
+  .formula-quote .form-card { grid-area: form; }
+  .formula-quote__photo { grid-area: photo; }
 }
