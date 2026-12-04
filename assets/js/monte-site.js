@@ -12,7 +12,7 @@
   var MODELS = {
     "farmacia-onepage": ["Farmácia em uma página", "farmacias/farmacia/01-onepage/", "preview.webp?v=bem-estar-drogaria-20261202"],
     "farmacia-institucional": ["Site completo para farmácia", "farmacias/farmacia/02-institucional/", "preview.webp?v=cedro-20261204"],
-    "farmacia-ofertas": ["Farmácia com Ofertas", "farmacias/farmacia/03-ofertas/"],
+    "farmacia-ofertas": ["Farmácia com Ofertas", "farmacias/farmacia/03-ofertas/", "preview.webp?v=preco-bom-20261204"],
     "farmacia-catalogo": ["Farmácia com Catálogo", "farmacias/farmacia/04-catalogo/"],
     "farmacia-delivery": ["Farmácia com entrega", "farmacias/farmacia/05-delivery-assistido/"],
     manipulacao: ["Farmácia de Manipulação", "farmacias/farmacia/06-manipulacao/"],

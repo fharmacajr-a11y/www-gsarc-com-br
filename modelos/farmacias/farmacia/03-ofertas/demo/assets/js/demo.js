@@ -391,16 +391,23 @@
   /* ---------------------------------------------------------- share links */
   $$("[data-share]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var url = window.location.href.split("#")[0] + "#" + btn.getAttribute("data-share");
+      var offerUrl = new URL(window.location.href);
+      offerUrl.searchParams.delete("cat");
+      offerUrl.searchParams.delete("q");
+      offerUrl.hash = btn.getAttribute("data-share");
+      var url = offerUrl.href;
       var done = function () {
         toast("Link da oferta copiado");
+      };
+      var failed = function () {
+        toast("Não foi possível copiar o link da oferta.");
       };
       if (navigator.share && window.matchMedia("(pointer: coarse)").matches) {
         navigator.share({ title: document.title, url: url }).catch(function () {});
       } else if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).then(done, done);
+        navigator.clipboard.writeText(url).then(done, failed);
       } else {
-        done();
+        failed();
       }
     });
   });
