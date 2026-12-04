@@ -742,7 +742,7 @@ html[data-theme="dark"] .theme-gsa .fact .icon { filter: drop-shadow(0 0 6px rgb
    uma categoria e outra). site.css usa 64 -> 112px; aqui 48 -> 76px.
    ========================================================================== */
 .theme-gsa {
-  --section-y: clamp(3rem, 2.25rem + 2.4vw, 4.75rem);
+  --section-y: clamp(2.5rem, 2rem + 2vw, 4rem);
   --head-gap: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem);
 }
 .theme-gsa .cta-band { padding-block: var(--section-y); }
@@ -1231,3 +1231,42 @@ html[data-theme="dark"] .quadro {
 .theme-gsa .quadro .variantes__nome { color: var(--q-rotulo); }
 .theme-gsa .quadro .variantes__bolinha::before { box-shadow: inset 0 0 0 1.5px var(--q-demo); }
 .theme-gsa .quadro .variantes__bolinha[aria-pressed="true"]::before { background: var(--q-demo); }
+
+/* ==========================================================================
+   Celular, cartões dentro do quadro: "Ver demonstração" em uma linha só,
+   como link (igual ao computador), com "Detalhes" logo abaixo
+   ========================================================================== */
+@media (max-width: 599px) {
+  .theme-gsa .quadro .model-item__demo {
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 0;
+    background: none;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  .theme-gsa .quadro .model-item:hover .model-item__demo { background: none; }
+  .theme-gsa .quadro .model-item__demo .icon { width: 16px; height: 16px; flex: none; }
+  .theme-gsa .quadro .model-item__actions .model-item__details { min-height: 32px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 379px) {
+  .theme-gsa .quadro .model-item__demo .icon { display: none; }
+  .variantes__nome { letter-spacing: 0.06em; white-space: nowrap; }
+}
+
+/* ==========================================================================
+   Formulário "Monte o seu site" no tema do site (cartões e chips de escolha
+   seguem o claro/escuro)
+   ========================================================================== */
+.theme-gsa .choice,
+.theme-gsa .check-chip span { background: var(--t-bg); }
+.theme-gsa .choice:has(input:checked) {
+  border-color: var(--t-accent);
+  background: var(--t-fill);
+  box-shadow: inset 0 0 0 1px var(--t-accent);
+}
+.theme-gsa .choice input { accent-color: var(--t-accent); }
+.theme-gsa .check-chip span::before { background-color: var(--t-bg); }
+.theme-gsa .check-chip:hover span { border-color: var(--t-accent); }
+.theme-gsa .check-chip input:checked + span { border-color: var(--t-accent); background: var(--t-accent); color: #ffffff; }
+html[data-theme="dark"] .theme-gsa .check-chip input:checked + span { color: #07111f; }
