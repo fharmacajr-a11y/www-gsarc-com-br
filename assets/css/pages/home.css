@@ -742,7 +742,7 @@ html[data-theme="dark"] .theme-gsa .fact .icon { filter: drop-shadow(0 0 6px rgb
    uma categoria e outra). site.css usa 64 -> 112px; aqui 48 -> 76px.
    ========================================================================== */
 .theme-gsa {
-  --section-y: clamp(3rem, 2.25rem + 2.4vw, 4.75rem);
+  --section-y: clamp(2.5rem, 2rem + 2vw, 4rem);
   --head-gap: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem);
 }
 .theme-gsa .cta-band { padding-block: var(--section-y); }
@@ -1011,10 +1011,10 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  --azul: rgba(0, 120, 255, 0.16);
-  --ponto: rgba(0, 120, 255, 0.35);
-  --seta-esq: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231e9bff' stop-opacity='0'/%3E%3Cstop offset='0.5' stop-color='%231e9bff' stop-opacity='0.85'/%3E%3Cstop offset='1' stop-color='%231e9bff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url%28%23g%29' stroke-width='2' vector-effect='non-scaling-stroke'%3E%3Cpath d='M110 4 L6 120 L110 236'/%3E%3Cpath d='M118 28 L28 120 L118 212'/%3E%3C/g%3E%3C/svg%3E");
-  --seta-dir: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231e9bff' stop-opacity='0'/%3E%3Cstop offset='0.5' stop-color='%231e9bff' stop-opacity='0.85'/%3E%3Cstop offset='1' stop-color='%231e9bff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url%28%23g%29' stroke-width='2' vector-effect='non-scaling-stroke'%3E%3Cpath d='M10 4 L114 120 L10 236'/%3E%3Cpath d='M2 28 L92 120 L2 212'/%3E%3C/g%3E%3C/svg%3E");
+  --azul: rgba(0, 120, 255, 0.11);
+  --ponto: rgba(0, 120, 255, 0.26);
+  --seta-esq: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231e9bff' stop-opacity='0'/%3E%3Cstop offset='0.5' stop-color='%231e9bff' stop-opacity='0.6'/%3E%3Cstop offset='1' stop-color='%231e9bff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url%28%23g%29' stroke-width='2' vector-effect='non-scaling-stroke'%3E%3Cpath d='M110 4 L6 120 L110 236'/%3E%3Cpath d='M118 28 L28 120 L118 212'/%3E%3C/g%3E%3C/svg%3E");
+  --seta-dir: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%231e9bff' stop-opacity='0'/%3E%3Cstop offset='0.5' stop-color='%231e9bff' stop-opacity='0.6'/%3E%3Cstop offset='1' stop-color='%231e9bff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='none' stroke='url%28%23g%29' stroke-width='2' vector-effect='non-scaling-stroke'%3E%3Cpath d='M10 4 L114 120 L10 236'/%3E%3Cpath d='M2 28 L92 120 L2 212'/%3E%3C/g%3E%3C/svg%3E");
   background:
     /* os sinais < > da logo em traço fino, como no herói: < embaixo à esquerda,
        > mais acima à direita, atrás do último cartão */
@@ -1023,8 +1023,8 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
     /* pontos nos cruzamentos da grade */
     radial-gradient(circle, var(--ponto) 1.5px, transparent 2px) -24px -24px / 48px 48px,
     /* brilho azul */
-    radial-gradient(38rem 22rem at 85% 0%, rgba(0, 140, 255, 0.22), transparent 70%),
-    radial-gradient(34rem 22rem at 8% 100%, rgba(0, 140, 255, 0.22), transparent 70%),
+    radial-gradient(38rem 22rem at 85% 0%, rgba(0, 140, 255, 0.13), transparent 70%),
+    radial-gradient(34rem 22rem at 8% 100%, rgba(0, 140, 255, 0.13), transparent 70%),
     /* grade */
     linear-gradient(to right, var(--azul) 1px, transparent 1px) 0 0 / 48px 48px,
     linear-gradient(to bottom, var(--azul) 1px, transparent 1px) 0 0 / 48px 48px;
@@ -1036,7 +1036,7 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
     radial-gradient(ellipse 80% 85% at 80% 5%, #000 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%),
     radial-gradient(ellipse 65% 90% at 10% 100%, #000 0%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
 }
-html[data-theme="dark"] .quadro::before { --azul: rgba(63, 176, 255, 0.16); --ponto: rgba(63, 176, 255, 0.45); }
+html[data-theme="dark"] .quadro::before { --azul: rgba(63, 176, 255, 0.11); --ponto: rgba(63, 176, 255, 0.32); }
 /* quadradinhos nos quatro cantos, como alças de seleção */
 .quadro::after {
   content: "";
@@ -1095,7 +1095,8 @@ html[data-theme="dark"] .quadro::before { --azul: rgba(63, 176, 255, 0.16); --po
 .variantes .carrossel-nav__btn { width: 32px; height: 32px; flex: none; }
 .variantes .carrossel-nav__btn .icon { width: 15px; height: 15px; }
 .variantes__rotulo { display: none; }
-.variantes__bolinhas { display: inline-flex; }
+.variantes__meio,
+.variantes__bolinhas { display: inline-flex; align-items: center; }
 .variantes__bolinha {
   display: inline-grid;
   place-items: center;
@@ -1122,8 +1123,38 @@ html[data-theme="dark"] .quadro::before { --azul: rgba(63, 176, 255, 0.16); --po
 
 @media (min-width: 600px) {
   .variantes__nome { display: none; }
-  .variantes { margin-top: auto; padding-top: var(--s-4); }
-  .tem-variantes .model-item__actions { margin-top: 0; }
+  /* faixa embaixo da imagem, como a barra do navegador em cima; a imagem
+     encolhe a mesma altura para o cartão ficar do tamanho dos outros */
+  .model-item .browser .variantes {
+    justify-content: space-between;
+    gap: 0;
+    height: 36px;
+    margin: 0;
+    padding: 0 4px;
+    border-top: 1px solid var(--hairline);
+    background: var(--t-panel, #f7f9fb);
+  }
+  /* a moldura fica acima do link do cartão, mas deixa o clique passar
+     (a imagem continua abrindo a demonstração); só a faixa recebe clique */
+  .tem-variantes .browser { z-index: 2; pointer-events: none; }
+  .tem-variantes .browser .variantes { pointer-events: auto; }
+  .tem-variantes .browser img { aspect-ratio: auto; height: calc(62.5cqw - 36px); }
+  /* na faixa, setas simples (sem o losango) para não parecerem os losangos
+     da divisória entre os cartões */
+  .model-item .browser .variantes .carrossel-nav__btn {
+    width: 26px;
+    height: 28px;
+    background: none;
+    -webkit-clip-path: none;
+    clip-path: none;
+    border-radius: 4px;
+  }
+  .model-item .browser .variantes .carrossel-nav__btn .icon { width: 13px; height: 13px; }
+  .model-item .browser .variantes .carrossel-nav__btn:hover,
+  .model-item .browser .variantes .carrossel-nav__btn:focus-visible { background: var(--t-fill); color: var(--t-accent); }
+  .model-item .browser .variantes .carrossel-nav__btn:focus-visible { outline: 2px solid var(--focus, #0a72e0); outline-offset: -2px; }
+  /* sem espaço solto entre o texto e "Ver demonstração" nos quadros */
+  .quadro .model-item__actions { margin-top: 0; }
   .variantes__rotulo {
     display: block;
     min-width: 9ch;
@@ -1178,3 +1209,64 @@ html[data-theme="dark"] .quadro::before { --azul: rgba(63, 176, 255, 0.16); --po
   }
   .theme-gsa .model-item__actions .model-item__details:hover { text-decoration-line: underline; }
 }
+
+/* ==========================================================================
+   Tons de azul da logo nos cartões em quadro: "Ver demonstração" no azul do
+   meio, "Detalhes" e o nome da opção no azul escuro (claro); no escuro, azuis
+   claros
+   ========================================================================== */
+.quadro {
+  --q-demo: #0669b2;
+  --q-detalhes: #003e6c;
+  --q-rotulo: #003e6c;
+}
+html[data-theme="dark"] .quadro {
+  --q-demo: #6cc1ff;
+  --q-detalhes: #b9dcff;
+  --q-rotulo: #9fd0ff;
+}
+.theme-gsa .quadro .model-item__demo { color: var(--q-demo); }
+.theme-gsa .quadro .model-item__actions .model-item__details { color: var(--q-detalhes); }
+.theme-gsa .quadro .variantes__rotulo,
+.theme-gsa .quadro .variantes__nome { color: var(--q-rotulo); }
+.theme-gsa .quadro .variantes__bolinha::before { box-shadow: inset 0 0 0 1.5px var(--q-demo); }
+.theme-gsa .quadro .variantes__bolinha[aria-pressed="true"]::before { background: var(--q-demo); }
+
+/* ==========================================================================
+   Celular, cartões dentro do quadro: "Ver demonstração" em uma linha só,
+   como link (igual ao computador), com "Detalhes" logo abaixo
+   ========================================================================== */
+@media (max-width: 599px) {
+  .theme-gsa .quadro .model-item__demo {
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 0;
+    background: none;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+  .theme-gsa .quadro .model-item:hover .model-item__demo { background: none; }
+  .theme-gsa .quadro .model-item__demo .icon { width: 16px; height: 16px; flex: none; }
+  .theme-gsa .quadro .model-item__actions .model-item__details { min-height: 32px; display: inline-flex; align-items: center; }
+}
+@media (max-width: 379px) {
+  .theme-gsa .quadro .model-item__demo .icon { display: none; }
+  .variantes__nome { letter-spacing: 0.06em; white-space: nowrap; }
+}
+
+/* ==========================================================================
+   Formulário "Monte o seu site" no tema do site (cartões e chips de escolha
+   seguem o claro/escuro)
+   ========================================================================== */
+.theme-gsa .choice,
+.theme-gsa .check-chip span { background: var(--t-bg); }
+.theme-gsa .choice:has(input:checked) {
+  border-color: var(--t-accent);
+  background: var(--t-fill);
+  box-shadow: inset 0 0 0 1px var(--t-accent);
+}
+.theme-gsa .choice input { accent-color: var(--t-accent); }
+.theme-gsa .check-chip span::before { background-color: var(--t-bg); }
+.theme-gsa .check-chip:hover span { border-color: var(--t-accent); }
+.theme-gsa .check-chip input:checked + span { border-color: var(--t-accent); background: var(--t-accent); color: #ffffff; }
+html[data-theme="dark"] .theme-gsa .check-chip input:checked + span { color: #07111f; }

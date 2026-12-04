@@ -62,13 +62,25 @@
     rotulo.setAttribute("aria-hidden", "true");
 
     caixa.appendChild(ant);
-    caixa.appendChild(rotulo);
-    caixa.appendChild(bolinhas);
+    var meio = document.createElement("span");
+    meio.className = "variantes__meio";
+    meio.appendChild(rotulo);
+    meio.appendChild(bolinhas);
+    caixa.appendChild(meio);
     caixa.appendChild(prox);
     if (titulo) titulo.parentNode.insertBefore(nome, titulo);
+    // tablet e computador: faixa colada embaixo da imagem, dentro da moldura;
+    // celular: abaixo do texto, antes de "Ver demonstração"
     var acoes = item.querySelector(".model-item__actions");
-    if (acoes) acoes.parentNode.insertBefore(caixa, acoes);
-    else media.appendChild(caixa);
+    var moldura = item.querySelector(".model-item__media .browser") || media;
+    var largo = window.matchMedia("(min-width: 600px)");
+    var posicionar = function () {
+      if (largo.matches || !acoes) moldura.appendChild(caixa);
+      else acoes.parentNode.insertBefore(caixa, acoes);
+    };
+    posicionar();
+    if (largo.addEventListener) largo.addEventListener("change", posicionar);
+    else if (largo.addListener) largo.addListener(posicionar);
     item.classList.add("tem-variantes");
 
     // carrega as outras miniaturas quando o cartão chega perto da tela
