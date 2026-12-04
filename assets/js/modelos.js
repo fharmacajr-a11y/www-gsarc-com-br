@@ -1,14 +1,9 @@
 /* ==========================================================================
    GSA · /modelos/ · filtro da galeria (script só desta página, depois do main.js)
 
-   - Chips <button data-filter aria-pressed>: "Todos" ou um grupo.
-   - O estado fica em <html data-filtro="grupo"> (sem o atributo = todos);
-     modelos.css esconde os outros grupos e arruma a grade.
-   - Endereço: #farmacias, #redes, #distribuidoras, #transportadoras,
-     #outras-empresas (ou #todos) é lido ao carregar e no hashchange; o
-     clique no chip grava o endereço com history.replaceState.
-   - Linha de resultado (aria-live="polite") com o texto do chip ativo.
-   - Celular: fileira de chips com rolagem lateral; as bordas esmaecem quando
+   - O grupo vem da âncora e o formato vem de ?formato=. Os chips atualizam
+     o endereço com history.replaceState e só oferecem formatos do grupo ativo.
+   - As fileiras de chips têm rolagem lateral quando necessário; as bordas esmaecem quando
      há mais chips daquele lado e o chip ativo é trazido para a vista.
    - Barra fixa (.filter-bar de site.css): .is-stuck na barra e
      .has-stuck-bar no <html> enquanto ela gruda sob o cabeçalho (a sombra
@@ -24,18 +19,33 @@
   var galeria = document.querySelector("[data-galeria]");
   if (!galeria) return;
 
-  var chips = Array.prototype.slice.call(galeria.querySelectorAll("[data-filter]"));
   var row = galeria.querySelector("[data-filtro-chips]");
+  var formatRow = galeria.querySelector("[data-filtro-formatos]");
   var bar = galeria.querySelector("[data-filtro-barra]");
   var top = galeria.querySelector(".filtro__topo");
   var result = galeria.querySelector("[data-filtro-resultado]");
   var header = document.querySelector("[data-header]");
-  if (!chips.length || !row || !bar || !top) return;
+  if (!row || !formatRow || !bar || !top) return;
 
   var ALL = "todos";
+  var chips = Array.from(row.querySelectorAll("[data-filter]"));
+  var formatChips = Array.from(formatRow.querySelectorAll("[data-formato-filtro]"));
   var values = chips.map(function (chip) {
-    return chip.getAttribute("data-filter");
+    return chip.dataset.filter;
   });
+  var groups = Array.from(galeria.querySelectorAll("[data-grupo]"), function (section) {
+    return {
+      section: section,
+      count: section.querySelector(".grupo__count"),
+      cards: Array.from(section.querySelectorAll("[data-formatos]"), function (card) {
+        return { element: card, formats: card.dataset.formatos.split(/\s+/) };
+      })
+    };
+  });
+  var transportAndDistribution = galeria.querySelector(".catalogo__par--dt");
+  var rows = [row, formatRow];
+  var activeGroup = ALL;
+  var activeFormat = ALL;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function motion(smooth) {
@@ -54,27 +64,22 @@
     return values.indexOf(hash) !== -1 ? hash : null;
   }
 
-  function chipFor(value) {
-    return chips[values.indexOf(value)] || chips[0];
+  function formatFromUrl() {
+    return new URLSearchParams(window.location.search).get("formato") || ALL;
   }
 
   /* ------------------------------------------------------------------------
      Fileira de chips com rolagem (celular)
      ------------------------------------------------------------------------ */
-  function scrollable() {
-    return row.scrollWidth > row.clientWidth + 1;
-  }
-
-  function syncEdges() {
-    var can = scrollable();
+  function syncEdges(row) {
     var max = row.scrollWidth - row.clientWidth;
-    row.classList.toggle("tem-mais-esq", can && row.scrollLeft > 2);
-    row.classList.toggle("tem-mais-dir", can && row.scrollLeft < max - 2);
+    row.classList.toggle("tem-mais-esq", row.scrollLeft > 2);
+    row.classList.toggle("tem-mais-dir", row.scrollLeft < max - 2);
   }
 
   /* traz o chip para a vista quando ele está escondido ou sob o esmaecimento */
-  function revealChip(chip, smooth) {
-    if (!scrollable()) return;
+  function revealChip(row, chip, smooth) {
+    if (!chip || row.scrollWidth <= row.clientWidth + 1) return;
     var box = row.getBoundingClientRect();
     var rect = chip.getBoundingClientRect();
     var margin = 56;
@@ -84,6 +89,13 @@
     left = Math.max(0, Math.min(max, left));
     if (row.scrollTo) row.scrollTo({ left: left, behavior: motion(smooth) });
     else row.scrollLeft = left;
+  }
+
+  function revealActiveChips(smooth) {
+    rows.forEach(function (row) {
+      syncEdges(row);
+      revealChip(row, row.querySelector('[aria-pressed="true"]'), smooth);
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -132,26 +144,63 @@
   /* ------------------------------------------------------------------------
      Filtro
      ------------------------------------------------------------------------ */
-  function apply(value, smooth) {
-    if (values.indexOf(value) === -1) value = ALL;
-    if (value === ALL) root.removeAttribute("data-filtro");
-    else root.setAttribute("data-filtro", value);
-
-    chips.forEach(function (chip) {
-      chip.setAttribute("aria-pressed", String(chip.getAttribute("data-filter") === value));
-    });
-
-    var chip = chipFor(value);
-    var text = chip.getAttribute("data-result");
-    if (result && text && result.textContent !== text) result.textContent = text;
-
-    syncEdges();
-    revealChip(chip, smooth);
+  function modelCount(count) {
+    return count + (count === 1 ? " modelo" : " modelos");
   }
 
-  function writeUrl(value) {
+  function apply(value, format, smooth) {
+    activeGroup = values.indexOf(value) === -1 ? ALL : value;
+    var available = new Set([ALL]);
+    groups.forEach(function (group) {
+      if (activeGroup !== ALL && group.section.dataset.grupo !== activeGroup) return;
+      group.cards.forEach(function (card) {
+        card.formats.forEach(function (option) { available.add(option); });
+      });
+    });
+    activeFormat = available.has(format) ? format : ALL;
+
+    if (activeGroup === ALL) root.removeAttribute("data-filtro");
+    else root.setAttribute("data-filtro", activeGroup);
+    root.toggleAttribute("data-formato", activeFormat !== ALL);
+
+    chips.forEach(function (chip) {
+      chip.setAttribute("aria-pressed", String(chip.dataset.filter === activeGroup));
+    });
+    formatChips.forEach(function (chip) {
+      chip.hidden = !available.has(chip.dataset.formatoFiltro);
+      chip.setAttribute("aria-pressed", String(chip.dataset.formatoFiltro === activeFormat));
+    });
+
+    var total = 0;
+    groups.forEach(function (group) {
+      var matchesGroup = activeGroup === ALL || group.section.dataset.grupo === activeGroup;
+      var count = 0;
+      group.cards.forEach(function (card) {
+        var matchesFormat = activeFormat === ALL || card.formats.includes(activeFormat);
+        card.element.hidden = !matchesFormat;
+        if (matchesGroup && matchesFormat) count++;
+      });
+      group.section.hidden = count === 0;
+      if (group.count) group.count.textContent = modelCount(count);
+      total += count;
+    });
+    if (transportAndDistribution) {
+      transportAndDistribution.hidden = !transportAndDistribution.querySelector("[data-grupo]:not([hidden])");
+    }
+
+    var text = activeFormat === ALL ? chips[values.indexOf(activeGroup)].dataset.result : modelCount(total);
+    if (result && result.textContent !== text) result.textContent = text;
+
+    revealActiveChips(smooth);
+    syncBarHeight();
+  }
+
+  function writeUrl() {
     if (!window.history || !window.history.replaceState) return;
-    var url = window.location.pathname + window.location.search + (value === ALL ? "" : "#" + value);
+    var url = new URL(window.location.href);
+    if (activeFormat === ALL) url.searchParams.delete("formato");
+    else url.searchParams.set("formato", activeFormat);
+    url.hash = activeGroup === ALL ? "" : activeGroup;
     try {
       window.history.replaceState(window.history.state, "", url);
     } catch (error) {
@@ -159,12 +208,11 @@
     }
   }
 
-  chips.forEach(function (chip) {
+  chips.concat(formatChips).forEach(function (chip) {
     chip.addEventListener("click", function () {
-      var value = chip.getAttribute("data-filter");
       var stuck = isStuck();
-      apply(value, true);
-      writeUrl(value);
+      apply(chip.dataset.filter || activeGroup, chip.dataset.formatoFiltro || activeFormat, true);
+      writeUrl();
       /* com a barra grudada, a lista nova começa logo abaixo dela */
       if (stuck) scrollToGallery(true, false);
     });
@@ -175,50 +223,52 @@
      tela). Outros # (#topo, #perguntas...) não mexem no filtro. Se o filtro
      não muda, a rolagem fica por conta do navegador (pulo da âncora ou
      posição guardada ao voltar). */
-  window.addEventListener("hashchange", function () {
+  function syncUrl() {
     var value = valueFromHash();
     if (!value) {
       if (window.location.hash.replace(/^#/, "")) return;
       value = ALL;
     }
-    if (value === (root.getAttribute("data-filtro") || ALL)) return;
-    apply(value, false);
+    var format = formatFromUrl();
+    if (value === activeGroup && format === activeFormat) return;
+    apply(value, format, false);
     var section = value === ALL ? null : document.getElementById(value);
     if (section && section.scrollIntoView) section.scrollIntoView({ block: "start" });
     else scrollToGallery(false, true);
-  });
+  }
+  window.addEventListener("hashchange", syncUrl);
+  window.addEventListener("popstate", syncUrl);
 
   /* Tab até um chip escondido na fileira: ele vem para a vista */
-  row.addEventListener("focusin", function (event) {
-    var chip = event.target.closest ? event.target.closest("[data-filter]") : null;
-    if (chip) revealChip(chip, true);
+  rows.forEach(function (row) {
+    row.addEventListener("focusin", function (event) {
+      revealChip(row, event.target.closest("button:focus-visible"), true);
+    });
+    row.addEventListener("scroll", function () { syncEdges(row); }, { passive: true });
   });
 
-  row.addEventListener("scroll", syncEdges, { passive: true });
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", function () {
-    syncEdges();
+    rows.forEach(syncEdges);
     syncBarHeight();
     onScroll();
   });
   if (window.ResizeObserver) {
     var observer = new ResizeObserver(function () {
-      syncEdges();
+      rows.forEach(syncEdges);
       syncBarHeight();
     });
-    observer.observe(row);
+    rows.forEach(function (row) { observer.observe(row); });
     observer.observe(bar);
   }
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(function () {
-      syncEdges();
+      revealActiveChips(false);
       syncBarHeight();
-      revealChip(chipFor(root.getAttribute("data-filtro") || ALL), false);
     });
   }
 
   /* estado inicial: o endereço manda; sem # de grupo, vale o que o <head> já marcou (ou todos) */
-  apply(valueFromHash() || root.getAttribute("data-filtro") || ALL, false);
-  syncBarHeight();
+  apply(valueFromHash() || root.getAttribute("data-filtro") || ALL, formatFromUrl(), false);
   syncStuck();
 })();

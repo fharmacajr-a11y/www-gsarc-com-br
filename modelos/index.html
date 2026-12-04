@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128">
-    <link rel="stylesheet" href="/assets/css/pages/modelos.css?v=20261128">
+    <link rel="stylesheet" href="/assets/css/pages/modelos.css?v=20261204">
     <!-- /gsa:head -->
     <script>!function(h){if(/^(farmacias|redes|distribuidoras|transportadoras|outras-empresas)$/.test(h))document.documentElement.setAttribute("data-filtro",h)}(location.hash.slice(1).toLowerCase());</script>
     <script type="application/ld+json">
@@ -229,7 +229,7 @@
           <h1 class="h1 page-hero__title" id="pagina-titulo">Modelos de site com demonstração</h1>
           <p class="lead">Explore modelos para farmácias de bairro, de manipulação, redes de drogarias e&nbsp;transportadoras. Abra a&nbsp;demonstração e&nbsp;teste no celular.</p>
           <ol class="hero-steps" aria-label="Como escolher">
-            <li class="hero-steps__item"><span class="hero-steps__num" aria-hidden="true">1</span><span class="hero-steps__text">Filtre pelo tipo de empresa</span></li>
+            <li class="hero-steps__item"><span class="hero-steps__num" aria-hidden="true">1</span><span class="hero-steps__text">Filtre por empresa e formato</span></li>
             <li class="hero-steps__item"><span class="hero-steps__num" aria-hidden="true">2</span><span class="hero-steps__text">Abra a&nbsp;demonstração e&nbsp;teste</span></li>
             <li class="hero-steps__item"><span class="hero-steps__num" aria-hidden="true">3</span><span class="hero-steps__text">Peça o&nbsp;orçamento</span></li>
           </ol>
@@ -250,6 +250,20 @@
               <button class="chip" type="button" aria-pressed="false" data-filter="transportadoras" data-result="2 modelos para transportadoras">Transportadoras <span class="chip__count">2<span class="visually-hidden"> modelos</span></span></button>
               <button class="chip" type="button" aria-pressed="false" data-filter="outras-empresas" data-result="1 modelo para outras empresas">Outras empresas <span class="chip__count">1<span class="visually-hidden"> modelo</span></span></button>
             </div>
+            <div class="filtro__formatos">
+              <p class="filtro__formato-label" id="formatos-titulo">Formato do site</p>
+              <div class="chips filtro__chips filtro__chips--formatos" role="group" aria-labelledby="formatos-titulo" data-filtro-formatos>
+                <button class="chip" type="button" aria-pressed="true" data-formato-filtro="todos">Todos os formatos</button>
+                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="one-page">One Page</button>
+                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="institucional">Institucional</button>
+                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="ofertas">Ofertas</button>
+                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="loja-virtual">Loja virtual</button>
+                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="catalogo-b2b">Catálogo B2B</button>
+                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="delivery">Delivery</button>
+                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="unidades">Busca de lojas</button>
+                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="manipulacao">Manipulação</button>
+              </div>
+            </div>
           </div>
         </div>
         <div class="container">
@@ -264,7 +278,7 @@
                 <p class="grupo__text">Para a&nbsp;farmácia de bairro, com ou sem entrega, e&nbsp;para a&nbsp;manipulação.</p>
               </div>
               <ul class="model-grid grupo__grid" aria-label="Modelos: Farmácias e drogarias">
-                <li class="model-item">
+                <li class="model-item" data-formatos="one-page">
                   <div class="model-item__media">
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -277,14 +291,14 @@
                   <div class="model-item__body">
                     <p class="model-item__meta"><span class="model-item__tag">Farmácia de bairro</span> <span class="model-item__pages">1 página</span></p>
                     <h3 class="model-item__title">Farmácia OnePage</h3>
-                    <p class="model-item__text">Tudo em uma página: serviços, horário, endereço e&nbsp;WhatsApp.</p>
+                    <p class="model-item__text">A&nbsp;Farmácia Bem Estar reúne serviços, horários, endereço e&nbsp;WhatsApp em uma página.</p>
                     <div class="model-item__actions">
                       <a class="model-item__demo" href="/modelos/farmacias/farmacia/01-onepage/demo/">Ver demonstração<span class="visually-hidden"> do modelo Farmácia OnePage</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                       <a class="link-quiet model-item__details" href="/modelos/farmacias/farmacia/01-onepage/">Detalhes<span class="visually-hidden"> do modelo Farmácia OnePage</span></a>
                     </div>
                   </div>
                 </li>
-                <li class="model-item">
+                <li class="model-item" data-formatos="institucional">
                   <div class="model-item__media">
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -304,7 +318,7 @@
                     </div>
                   </div>
                 </li>
-                <li class="model-item">
+                <li class="model-item" data-formatos="one-page ofertas">
                   <div class="model-item__media">
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -324,7 +338,7 @@
                     </div>
                   </div>
                 </li>
-                <li class="model-item">
+                <li class="model-item" data-formatos="loja-virtual">
                   <div class="model-item__media">
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -344,7 +358,7 @@
                     </div>
                   </div>
                 </li>
-                <li class="model-item">
+                <li class="model-item" data-formatos="one-page delivery">
                   <div class="model-item__media">
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -364,7 +378,7 @@
                     </div>
                   </div>
                 </li>
-                <li class="model-item">
+                <li class="model-item" data-formatos="one-page manipulacao">
                   <div class="model-item__media">
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -377,7 +391,7 @@
                   <div class="model-item__body">
                     <p class="model-item__meta"><span class="model-item__tag">Farmácia de manipulação</span> <span class="model-item__pages">1 página</span></p>
                     <h3 class="model-item__title">Farmácia de Manipulação</h3>
-                    <p class="model-item__text">Orçamento pelo WhatsApp, apresentação da equipe e&nbsp;opções de retirada ou entrega.</p>
+                    <p class="model-item__text">A&nbsp;Fórmula Viva mostra a&nbsp;equipe, o&nbsp;laboratório e&nbsp;o&nbsp;orçamento pelo WhatsApp.</p>
                     <div class="model-item__actions">
                       <a class="model-item__demo" href="/modelos/farmacias/farmacia/06-manipulacao/demo/">Ver demonstração<span class="visually-hidden"> do modelo Farmácia de Manipulação</span><svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                       <a class="link-quiet model-item__details" href="/modelos/farmacias/farmacia/06-manipulacao/">Detalhes<span class="visually-hidden"> do modelo Farmácia de Manipulação</span></a>
@@ -395,7 +409,7 @@
                 <p class="grupo__text">Para redes com duas ou mais lojas.</p>
               </div>
               <ul class="model-grid grupo__grid" aria-label="Modelos: Redes de drogarias">
-                <li class="model-item">
+                <li class="model-item" data-formatos="institucional">
                   <div class="model-item__media">
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -415,7 +429,7 @@
                     </div>
                   </div>
                 </li>
-                <li class="model-item">
+                <li class="model-item" data-formatos="one-page unidades">
                   <div class="model-item__media">
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -435,7 +449,7 @@
                     </div>
                   </div>
                 </li>
-                <li class="model-item">
+                <li class="model-item" data-formatos="one-page ofertas">
                   <div class="model-item__media">
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -467,7 +481,7 @@
                   <p class="grupo__text">Para distribuidoras de medicamentos e&nbsp;atacados que vendem para outras empresas.</p>
                 </div>
                 <ul class="model-grid grupo__grid" aria-label="Modelos: Distribuidoras">
-                  <li class="model-item">
+                  <li class="model-item" data-formatos="institucional">
                     <div class="model-item__media">
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -487,7 +501,7 @@
                       </div>
                     </div>
                   </li>
-                  <li class="model-item">
+                  <li class="model-item" data-formatos="catalogo-b2b">
                     <div class="model-item__media">
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -507,7 +521,7 @@
                       </div>
                     </div>
                   </li>
-                  <li class="model-item">
+                  <li class="model-item" data-formatos="one-page">
                     <div class="model-item__media">
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -527,7 +541,7 @@
                       </div>
                     </div>
                   </li>
-                  <li class="model-item">
+                  <li class="model-item" data-formatos="catalogo-b2b">
                     <div class="model-item__media">
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -558,7 +572,7 @@
                   <p class="grupo__text">Para quem faz frete e&nbsp;entregas.</p>
                 </div>
                 <ul class="model-grid grupo__grid" aria-label="Modelos: Transportadoras">
-                  <li class="model-item">
+                  <li class="model-item" data-formatos="one-page">
                     <div class="model-item__media">
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -578,7 +592,7 @@
                       </div>
                     </div>
                   </li>
-                  <li class="model-item">
+                  <li class="model-item" data-formatos="institucional">
                     <div class="model-item__media">
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -611,7 +625,7 @@
                   <p class="grupo__text">Para prestadores de serviço, clínicas, escritórios e&nbsp;comércio.</p>
                 </div>
                 <ul class="model-grid grupo__grid" aria-label="Modelos: Outras empresas">
-                  <li class="model-item">
+                  <li class="model-item" data-formatos="one-page">
                     <div class="model-item__media">
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
@@ -742,6 +756,6 @@
     </footer>
     <!-- /gsa:footer -->
     <script src="/assets/js/main.js?v=20261128"></script>
-    <script src="/assets/js/modelos.js"></script>
+    <script src="/assets/js/modelos.js?v=20261204"></script>
   </body>
 </html>
