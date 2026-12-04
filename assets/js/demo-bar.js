@@ -22,11 +22,11 @@
 
   // [pasta dentro de /modelos/, nome do modelo, grupo da galeria /modelos/#grupo]
   var MODELS = [
-    ["farmacias/farmacia/01-onepage", "Farmácia OnePage", "farmacias"],
-    ["farmacias/farmacia/02-institucional", "Farmácia Institucional", "farmacias"],
+    ["farmacias/farmacia/01-onepage", "Farmácia em uma página", "farmacias"],
+    ["farmacias/farmacia/02-institucional", "Site completo para farmácia", "farmacias"],
     ["farmacias/farmacia/03-ofertas", "Farmácia com Ofertas", "farmacias"],
     ["farmacias/farmacia/04-catalogo", "Farmácia com Catálogo", "farmacias"],
-    ["farmacias/farmacia/05-delivery-assistido", "Delivery Assistido", "farmacias"],
+    ["farmacias/farmacia/05-delivery-assistido", "Farmácia com entrega", "farmacias"],
     ["farmacias/farmacia/06-manipulacao", "Farmácia de Manipulação", "farmacias"],
     ["farmacias/drogaria-rede/01-institucional-rede", "Rede Institucional", "redes"],
     ["farmacias/drogaria-rede/02-rede-com-unidades", "Rede com Unidades", "redes"],

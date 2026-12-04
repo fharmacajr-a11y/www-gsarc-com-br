@@ -515,6 +515,13 @@ html[data-theme="dark"] .theme-gsa .fact .icon { filter: drop-shadow(0 0 6px rgb
 /* Demonstrações */
 .theme-gsa .model-item__meta { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0.14em; }
 .theme-gsa .model-item__tag { color: var(--t-accent); }
+.theme-gsa :is(#farmacias, .destaques) .model-item__meta {
+  font-family: inherit;
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.theme-gsa :is(#farmacias, .destaques) .model-item__text { font-size: 1rem; }
 .theme-gsa .model-item__demo { background: var(--ice); color: var(--c-link); }
 .theme-gsa .model-item:hover .model-item__demo { background: var(--ice-2); }
 .theme-gsa .model-item .browser { background: var(--bezel); box-shadow: 0 0 0 1px var(--t-line-accent), 0 14px 24px -16px rgba(0, 0, 0, 0.6); }
