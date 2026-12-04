@@ -226,22 +226,17 @@
   min-height: 38px;
   padding: 0 26px 0 28px;
   border-color: transparent;
-  background: var(--t-bg-2);
+  background: color-mix(in srgb, var(--t-accent) 9%, transparent);
   -webkit-clip-path: var(--hex);
   clip-path: var(--hex);
 }
-.formato-menu__toggle::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--hairline-strong);
-  -webkit-clip-path: var(--hex-moldura);
-  clip-path: var(--hex-moldura);
-  pointer-events: none;
+.formato-menu__toggle:hover { border-color: transparent; background: color-mix(in srgb, var(--t-accent) 16%, transparent); }
+.formato-menu[open] .formato-menu__toggle,
+.formato-menu.is-filtrado .formato-menu__toggle {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--t-accent) 20%, transparent);
 }
-.formato-menu__toggle:hover::before,
-.formato-menu[open] .formato-menu__toggle::before,
-.formato-menu.is-filtrado .formato-menu__toggle::before { background: var(--t-accent); }
+.formato-menu__toggle:focus-visible { outline: none; background: color-mix(in srgb, var(--t-accent) 24%, transparent); }
 
 /* painel com a lista */
 .formato-menu__painel {
@@ -403,39 +398,7 @@ html[data-theme="dark"] .theme-gsa .filter-bar.is-stuck { box-shadow: 0 10px 30p
 }
 
 
-/* ==========================================================================
-   Carrossel dos grupos grandes (Farmácias): uma fileira que desliza de lado,
-   com setas no formato da logo e a posição em monoespaçada
-   ========================================================================== */
-.grupo--carrossel .grupo__grid {
-  grid-template-columns: none;
-  grid-auto-flow: column;
-  grid-auto-columns: 86%;
-  gap: 0 var(--s-4);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  padding-bottom: 6px;
-}
-.grupo--carrossel .grupo__grid::-webkit-scrollbar { display: none; }
-.grupo--carrossel .grupo__grid > .model-item {
-  scroll-snap-align: start;
-  padding-block: 0;
-  border-bottom: 0;
-}
-@media (min-width: 600px) {
-  .grupo--carrossel .grupo__grid {
-    grid-auto-columns: calc((100% - var(--s-6)) / 2);
-    gap: 0 var(--s-6);
-  }
-}
-@media (min-width: 900px) {
-  .grupo--carrossel .grupo__grid {
-    grid-auto-columns: calc((100% - 2 * var(--s-8)) / 3);
-    gap: 0 var(--s-8);
-  }
-}
+/* Carrossel: a trilha e as setas ficam em home.css (usadas também na home) */
 .grupo--carrossel .grupo__head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -443,59 +406,31 @@ html[data-theme="dark"] .theme-gsa .filter-bar.is-stuck { box-shadow: 0 10px 30p
   align-items: end;
 }
 .grupo--carrossel .grupo__head > :not(.carrossel-nav) { grid-column: 1; }
-.carrossel-nav {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.carrossel-nav[hidden] { display: none; }
-.carrossel-nav__pos {
-  min-width: 7.5ch;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  text-align: center;
-  color: var(--c-muted);
-}
-.carrossel-nav__btn {
-  --pt: 16px;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 34px;
-  padding: 0;
-  border: 0;
-  background: var(--t-bg-2);
-  color: var(--ink);
-  cursor: pointer;
-  -webkit-clip-path: var(--hex);
-  clip-path: var(--hex);
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-.carrossel-nav__btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--hairline-strong);
-  -webkit-clip-path: var(--hex-moldura);
-  clip-path: var(--hex-moldura);
-  pointer-events: none;
-}
-.carrossel-nav__btn .icon { width: 18px; height: 18px; }
-.carrossel-nav__btn:hover:not(:disabled) { background: var(--t-btn-bg); color: var(--t-btn-fg); }
-.carrossel-nav__btn:hover:not(:disabled)::before { background: transparent; }
-.carrossel-nav__btn:disabled { color: var(--c-muted); opacity: 0.45; cursor: default; }
-.carrossel-nav__btn:focus-visible { outline: none; background: var(--ice); }
-.carrossel-nav__btn:focus-visible::before { background: var(--t-accent); }
-@media (max-width: 599px) {
-  .carrossel-nav__btn { width: 52px; height: 34px; }
-  .carrossel-nav__pos { display: none; }
-}
 @media (max-width: 599px) {
   .grupo--carrossel .grupo__head { grid-template-columns: minmax(0, 1fr); }
   .carrossel-nav { grid-column: 1; grid-row: auto; justify-self: end; margin-top: 10px; }
+}
+
+/* Distribuidoras + Transportadoras lado a lado (vista "Todos", >= 900):
+   cada uma vira um carrossel de uma fileira (2 por vez e 1 por vez),
+   no lugar da grade 2x2 + coluna de 2 */
+@media (min-width: 900px) {
+  html:not([data-filtro], [data-formato]) .catalogo__par--dt > .grupo.grupo--carrossel {
+    display: flex;
+    flex-direction: column;
+    grid-row: auto;
+    min-width: 0;
+  }
+  html:not([data-filtro], [data-formato]) .catalogo__par--dt > .grupo--carrossel .grupo__head { display: grid; flex: 1 0 auto; align-content: start; }
+  html:not([data-filtro], [data-formato]) .catalogo__par--dt .grupo--carrossel .grupo__grid {
+    grid-row: auto;
+    grid-template-columns: none;
+    grid-template-rows: none;
+  }
+  html:not([data-filtro], [data-formato]) #distribuidoras.grupo--carrossel .grupo__grid {
+    grid-auto-columns: calc((100% - var(--s-8)) / 2);
+  }
+  html:not([data-filtro], [data-formato]) #transportadoras.grupo--carrossel .grupo__grid { grid-auto-columns: 100%; }
+  html:not([data-filtro], [data-formato]) #transportadoras .carrossel-nav__pos { display: none; }
+  html:not([data-filtro], [data-formato]) .catalogo__par--dt .grupo--carrossel .grupo__head { grid-template-columns: minmax(0, 1fr) auto; }
 }
