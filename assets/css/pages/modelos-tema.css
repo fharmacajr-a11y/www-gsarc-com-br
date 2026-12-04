@@ -87,9 +87,69 @@
    3. Barra de filtro e chips
    ========================================================================== */
 .theme-gsa .filtro__label { color: var(--c-muted); }
-/* segunda fileira: "Formato do site" */
-.theme-gsa .filtro__formatos { border-top-color: var(--hairline); }
-.theme-gsa .filtro__formato-label {
+/* uma fileira só: chips do tipo de empresa + lista "Formato" que abre e fecha */
+.theme-gsa .filtro__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.theme-gsa .filtro__linha .filtro__chips { flex: 1 1 auto; min-width: 0; }
+.theme-gsa .filtro__formatos {
+  position: relative;
+  display: block;
+  flex: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+}
+@media (max-width: 599px) {
+  .theme-gsa .filtro__linha { display: block; }
+  .theme-gsa .filtro__formatos { margin: 0; padding: 2px 0 6px; }
+}
+@media (min-width: 600px) and (max-width: 899px) {
+  /* as duas fileiras de três chips ficam; a lista vai para o lado */
+  .theme-gsa .filtro__linha { align-items: flex-start; }
+  .theme-gsa .filtro__formatos { padding-top: 0; }
+}
+
+/* chips menores e mais leves */
+.theme-gsa .filtro__chips { gap: 6px; }
+.theme-gsa .filtro__chips .chip {
+  min-height: 38px;
+  gap: 6px;
+  padding: 0 13px;
+  font-size: 0.875rem;
+}
+@media (min-width: 900px) {
+  .theme-gsa .filtro__chips .chip { min-height: 36px; }
+}
+.theme-gsa .filtro__barra { padding-block: 10px; }
+
+/* botão da lista */
+.formato-menu { position: relative; }
+.formato-menu__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 12px 0 14px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: var(--t-bg);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.formato-menu__toggle::-webkit-details-marker { display: none; }
+.formato-menu__toggle::marker { content: ""; }
+.formato-menu__toggle:hover { border-color: var(--t-accent); }
+.formato-menu__rotulo {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 500;
@@ -97,6 +157,69 @@
   text-transform: uppercase;
   color: var(--c-muted);
 }
+.formato-menu__atual { font-weight: 600; }
+.formato-menu__seta { width: 16px; height: 16px; color: var(--c-muted); transition: transform 0.2s var(--ease); }
+.formato-menu[open] .formato-menu__seta { transform: rotate(180deg); }
+.formato-menu[open] .formato-menu__toggle,
+.formato-menu.is-filtrado .formato-menu__toggle { border-color: var(--t-accent); }
+.formato-menu.is-filtrado .formato-menu__atual { color: var(--t-accent); }
+@media (min-width: 900px) {
+  .formato-menu__toggle { min-height: 36px; }
+}
+
+/* painel com a lista */
+.formato-menu__painel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 45;
+  width: max-content;
+  min-width: 220px;
+  padding: 6px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 12px;
+  background: var(--t-bg);
+  box-shadow: 0 18px 40px -18px rgba(10, 31, 68, 0.45), 0 0 0 1px rgba(0, 151, 255, 0.06);
+}
+html[data-theme="dark"] .formato-menu__painel { background: var(--t-panel); box-shadow: 0 18px 40px -16px #000, 0 0 30px -14px var(--t-glow); }
+@media (max-width: 599px) {
+  .formato-menu__painel { right: auto; left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .formato-menu[open] .formato-menu__painel { animation: menu-in 0.18s var(--ease); }
+}
+.formato-menu__lista { display: grid; }
+.formato-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  cursor: pointer;
+}
+.formato-menu__item[hidden] { display: none; }
+.formato-menu__item:hover { background: var(--ice); }
+.formato-menu__item[aria-pressed="true"] { color: var(--t-accent); font-weight: 600; }
+.formato-menu__item[aria-pressed="true"]::after {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 8px;
+  margin-top: -3px;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+.formato-menu__item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
 .theme-gsa .filter-bar {
   background: var(--t-header);
   border-bottom-color: var(--hairline);
