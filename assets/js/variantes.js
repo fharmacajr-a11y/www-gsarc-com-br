@@ -1,6 +1,6 @@
 /* GSA · opções de layout dentro do cartão do modelo (home e /modelos/)
    Um li.model-item com data-variantes='[{"nome","curto","demo","img","imgm"}, ...]' ganha
-   setas e bolinhas sobre a miniatura. Trocar a opção troca a miniatura e o link de
+   setas e bolinhas abaixo do texto. Trocar a opção troca a miniatura e o link de
    "Ver demonstração". Sem JS, o cartão continua mostrando e abrindo a opção 1. */
 (function () {
   "use strict";
@@ -35,13 +35,13 @@
 
     var ant = document.createElement("button");
     ant.type = "button";
-    ant.className = "variantes__seta";
+    ant.className = "carrossel-nav__btn variantes__seta";
     ant.setAttribute("aria-label", "Opção de layout anterior");
     ant.innerHTML = SETA_ANT;
 
     var prox = document.createElement("button");
     prox.type = "button";
-    prox.className = "variantes__seta";
+    prox.className = "carrossel-nav__btn variantes__seta";
     prox.setAttribute("aria-label", "Próxima opção de layout");
     prox.innerHTML = SETA_PROX;
 
@@ -66,7 +66,9 @@
     caixa.appendChild(bolinhas);
     caixa.appendChild(prox);
     if (titulo) titulo.parentNode.insertBefore(nome, titulo);
-    media.appendChild(caixa);
+    var acoes = item.querySelector(".model-item__actions");
+    if (acoes) acoes.parentNode.insertBefore(caixa, acoes);
+    else media.appendChild(caixa);
     item.classList.add("tem-variantes");
 
     // carrega as outras miniaturas quando o cartão chega perto da tela
