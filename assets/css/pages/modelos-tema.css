@@ -113,72 +113,91 @@
   .theme-gsa .filtro__formatos { padding-top: 0; }
 }
 
-/* tipo de empresa: menu segmentado (uma trilha arredondada, o item ativo
-   "levantado" com o azul do tema), no lugar das pílulas soltas */
+/* tipo de empresa: etiquetas com pontas de seta dos dois lados, como a logo.
+   Contorno fino (::before); a ativa fica preenchida de azul */
 .theme-gsa .filtro__chips {
-  gap: 2px;
-  width: max-content;
-  max-width: 100%;
-  padding: 4px;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 999px;
-  background: var(--t-bg-2);
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
 }
 .theme-gsa .filtro__chips .chip {
-  min-height: 34px;
+  --pt: 11px;
+  position: relative;
+  min-height: 40px;
   gap: 7px;
-  padding: 0 14px;
+  padding: 0 22px;
   border: 0;
-  border-radius: 999px;
-  background: transparent;
+  border-radius: 0;
+  background: var(--t-bg-2);
   color: var(--t-nav);
   font-size: 0.875rem;
   font-weight: 500;
   box-shadow: none;
+  -webkit-clip-path: var(--hex);
+  clip-path: var(--hex);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.theme-gsa .filtro__chips .chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hairline-strong);
+  -webkit-clip-path: var(--hex-moldura);
+  clip-path: var(--hex-moldura);
+  pointer-events: none;
+  transition: background-color 0.15s ease;
 }
 .theme-gsa .filtro__chips .chip:hover { color: var(--ink); background: var(--ice); }
+.theme-gsa .filtro__chips .chip:hover::before { background: var(--t-accent); }
 .theme-gsa .filtro__chips .chip__count {
-  min-width: 1.6em;
-  padding: 1px 6px;
-  border-radius: 999px;
-  background: var(--ice);
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--t-accent);
   font-size: 0.6875rem;
-  text-align: center;
 }
 .theme-gsa .filtro__chips .chip[aria-pressed="true"] {
-  background: var(--t-bg);
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: 0 0 0 1px var(--t-line-accent), 0 4px 14px -6px var(--t-glow);
-}
-.theme-gsa .filtro__chips .chip[aria-pressed="true"] .chip__count {
   background: var(--t-btn-bg);
   color: var(--t-btn-fg);
-  opacity: 1;
+  font-weight: 600;
 }
-html[data-theme="dark"] .theme-gsa .filtro__chips .chip[aria-pressed="true"] { background: var(--t-panel); }
+.theme-gsa .filtro__chips .chip[aria-pressed="true"]::before { background: transparent; }
+.theme-gsa .filtro__chips .chip[aria-pressed="true"] .chip__count { color: inherit; opacity: 0.75; }
+.theme-gsa .filtro__chips .chip:focus-visible { outline: none; background: var(--ice); }
+.theme-gsa .filtro__chips .chip:focus-visible::before { background: var(--focus, var(--t-accent)); }
 .theme-gsa .filtro__barra { padding-block: 10px; }
 
-/* celular: a trilha rola de lado, sem sangrar até a borda da tela */
+/* menos espaço entre os passos do herói e o filtro */
+@media (min-width: 600px) {
+  .theme-gsa .page-hero--modelos { padding-bottom: 28px; }
+  .theme-gsa .galeria { padding-top: 18px; }
+}
+
+/* celular: a barra rola de lado, sem sangrar até a borda da tela */
 @media (max-width: 599px) {
   .theme-gsa .filtro__chips {
     width: auto;
     margin-inline: 0;
-    padding: 4px;
-    scroll-padding-inline: 4px;
+    padding: 2px 0;
   }
   .theme-gsa .filtro__chips.tem-mais-esq { --fade-esq: 32px; }
   .theme-gsa .filtro__chips.tem-mais-dir { --fade-dir: 40px; }
 }
-/* 600-899: a trilha quebra em duas fileiras; a lista "Formato" vai embaixo */
+/* 600-899: a barra quebra em duas fileiras; a lista "Formato" vai embaixo */
 @media (min-width: 600px) and (max-width: 899px) {
-  .theme-gsa .filtro__chips:not(.filtro__chips--formatos) { max-width: 100%; border-radius: 22px; }
+  .theme-gsa .filtro__chips:not(.filtro__chips--formatos) { max-width: 100%; }
   .theme-gsa .filtro__linha { display: block; }
   .theme-gsa .filtro__formatos { margin: 8px 0 0; }
 }
 /* 900-1099: itens um pouco mais justos para caber em uma fileira */
 @media (min-width: 900px) and (max-width: 1099px) {
-  .theme-gsa .filtro__chips .chip { padding: 0 10px; font-size: 0.8125rem; }
+  .theme-gsa .filtro__chips { gap: 2px; }
+  .theme-gsa .filtro__chips .chip { --pt: 9px; gap: 5px; padding: 0 12px; font-size: 0.8125rem; }
+  .theme-gsa .filtro__linha { column-gap: 8px; }
+  .formato-menu__toggle { padding: 0 14px 0 16px; }
 }
 
 /* botão da lista */
@@ -190,7 +209,7 @@ html[data-theme="dark"] .theme-gsa .filtro__chips .chip[aria-pressed="true"] { b
   min-height: 44px;
   padding: 0 12px 0 14px;
   border: 1px solid var(--hairline-strong);
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--t-bg);
   color: var(--ink);
   font-size: 0.875rem;
@@ -218,7 +237,28 @@ html[data-theme="dark"] .theme-gsa .filtro__chips .chip[aria-pressed="true"] { b
 .formato-menu[open] .formato-menu__toggle,
 .formato-menu.is-filtrado .formato-menu__toggle { border-color: var(--t-accent); }
 .formato-menu.is-filtrado .formato-menu__atual { color: var(--t-accent); }
-.formato-menu__toggle { background: var(--t-bg-2); }
+.formato-menu__toggle {
+  --pt: 11px;
+  position: relative;
+  min-height: 40px;
+  padding: 0 20px 0 22px;
+  border-color: transparent;
+  background: var(--t-bg-2);
+  -webkit-clip-path: var(--hex);
+  clip-path: var(--hex);
+}
+.formato-menu__toggle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hairline-strong);
+  -webkit-clip-path: var(--hex-moldura);
+  clip-path: var(--hex-moldura);
+  pointer-events: none;
+}
+.formato-menu__toggle:hover::before,
+.formato-menu[open] .formato-menu__toggle::before,
+.formato-menu.is-filtrado .formato-menu__toggle::before { background: var(--t-accent); }
 
 /* painel com a lista */
 .formato-menu__painel {
@@ -228,9 +268,9 @@ html[data-theme="dark"] .theme-gsa .filtro__chips .chip[aria-pressed="true"] { b
   z-index: 45;
   width: max-content;
   min-width: 220px;
-  padding: 6px;
+  padding: 4px;
   border: 1px solid var(--hairline-strong);
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--t-bg);
   box-shadow: 0 18px 40px -18px rgba(10, 31, 68, 0.45), 0 0 0 1px rgba(0, 151, 255, 0.06);
 }
@@ -251,7 +291,7 @@ html[data-theme="dark"] .formato-menu__painel { background: var(--t-panel); box-
   min-height: 40px;
   padding: 0 12px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 0;
   background: transparent;
   color: var(--ink);
   font: inherit;
