@@ -12,7 +12,7 @@ As 16 imagens de abertura foram geradas para a GSA com o ImageGen. Algumas cenas
 | Farmácia Cedro | `cedro-capa` | Farmacêutico atendendo uma cliente ao balcão de uma farmácia familiar no Centro de Ribeirão Preto, com letreiro vinho da Cedro. |
 | Drogaria Preço Bom | `preco-bom-capa` | Atendente com uniforme vermelho entrega uma sacola da drogaria a uma cliente no balcão de uma loja de bairro em Sorocaba. |
 | Alecrim Farmácia & Beleza | `gsa-original-alecrim` | Creme e sérum com ramos de alecrim sobre calcário, em tons suaves de damasco. |
-| Farmácia Expressa | `gsa-original-expressa` | Ciclista entregando um pacote de papel kraft a uma cliente à porta de casa. |
+| Farmácia Expressa | `expressa-capa` | Motoboy com uniforme azul e sacola da Farmácia Expressa entrega um pedido à cliente no portão de uma casa em Goiânia. |
 | Fórmula Viva | `formula-viva-capa` | Farmacêutica conversa com uma cliente no balcão de uma farmácia de manipulação em Curitiba, com o letreiro da Fórmula Viva em verde-oliva. |
 | Drogarias Horizonte | `horizonte-capa` | Farmacêutica atende um cliente no balcão de uma drogaria do Sul de Minas, com a placa azul, vermelha e branca da rede. |
 | Drogarias Aurora | `aurora-capa` | Fachada da rede em Fortaleza ao anoitecer, com letreiro em verde-petróleo, laranja e branco. |
@@ -28,6 +28,10 @@ As 16 imagens de abertura foram geradas para a GSA com o ImageGen. Algumas cenas
 ## Produtos individuais da Drogaria Preço Bom
 
 As 16 fotos dos cartões de oferta foram geradas no ImageGen com as embalagens inteiras e rótulos frontais em português. Cada rótulo usa o nome e o tamanho informados no cartão. Os protetores Solmare, as fraldas Petiz e o esmalte Lumi seguem a identidade mostrada nos expositores da demonstração. As fotos estão em `modelos/farmacias/farmacia/03-ofertas/demo/assets/img/produtos/`.
+
+## Produtos individuais da Farmácia Expressa
+
+Doze produtos têm a mesma marca, descrição e quantidade das ofertas da Preço Bom e usam as mesmas fotos de embalagem. Foram geradas no ImageGen quatro fotos adicionais com rótulos em português para sabonete líquido, enxaguante bucal, lenços umedecidos e curativos. As fotos estão em `modelos/farmacias/farmacia/05-delivery-assistido/demo/assets/img/produtos/`.
 
 ## Outras imagens originais da Farmácia Bem Estar
 
@@ -48,6 +52,7 @@ As cenas foram criadas do zero no ImageGen para a demonstração da farmácia de
 |---|---|---|
 | Farmácia Cedro | `cedro-{fachada,equipe,servicos,convenios}` | Fachada de rua, equipe no balcão, aferição de pressão em sala reservada e entrega de sacola da marca. As edições retiram a vegetação decorativa dos interiores. |
 | Drogaria Preço Bom | `preco-bom-{fachada,solar,bebe,beleza}` | Fachada com letreiro vermelho no Centro de Sorocaba e prateleiras de proteção solar, cuidados do bebê e beleza. As embalagens têm nomes dos produtos em português, impressos nos rótulos, com marcas fictícias. |
+| Farmácia Expressa | `expressa-{pedido,bairros}` | Cliente consulta o pedido pelo celular e equipe separa sacolas no balcão da drogaria. A marca Expressa aparece nas embalagens, no uniforme e no letreiro. |
 | Fórmula Viva | `formula-viva-{balcao,equipe,fachada,laboratorio,produtos,retirada}` | Atendimento, farmacêutica, fachada, laboratório, frascos e retirada com embalagens da marca. |
 | Drogarias Horizonte | `horizonte-{atendimento,contato,equipe,historia,pocos,pouso-alegre,varginha}` | Balcão, equipe, central de atendimento e fachadas de três unidades no Sul de Minas. |
 | Drogarias Aurora | `aurora-{aldeota,atendimento,benfica,entrega,maracanau,messejana}` | Atendimento, motoboy da rede e fachadas das quatro unidades de plantão. |

@@ -485,6 +485,9 @@
     var linesEl = $("[data-cart-lines]");
     var cartForm = $("[data-cart-form]");
     var lastFocus = null;
+    var catalogImages = new Map($$("[data-add][data-img]").map(function (button) {
+      return [button.getAttribute("data-id"), button.getAttribute("data-img")];
+    }));
 
     var save = function () {
       try {
@@ -537,9 +540,10 @@
         linesEl.innerHTML = ids
           .map(function (id) {
             var it = cart[id];
+            var picture = catalogImages.get(id) || it.img;
             return (
               '<div class="cart-line" data-line="' + id + '">' +
-              (it.img ? '<img src="' + it.img + '" alt="" width="64" height="64" loading="lazy" />' : '<span class="cart-line__ph" aria-hidden="true">' + (it.ph || "") + "</span>") +
+              (picture ? '<img src="' + picture + '" alt="" width="64" height="64" loading="lazy" />' : '<span class="cart-line__ph" aria-hidden="true">' + (it.ph || "") + "</span>") +
               "<div><p class=\"cart-line__name\">" + it.name + "</p>" +
               (showPrices ? '<p class="cart-line__price">' + brl(it.price) + " cada</p>" : '<p class="cart-line__price">' + (it.size || "") + "</p>") +
               '<button type="button" class="cart-line__remove" data-remove="' + id + '">Remover</button></div>' +

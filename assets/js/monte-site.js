@@ -14,7 +14,7 @@
     "farmacia-institucional": ["Site completo para farmácia", "farmacias/farmacia/02-institucional/", "preview.webp?v=cedro-20261204"],
     "farmacia-ofertas": ["Farmácia com Ofertas", "farmacias/farmacia/03-ofertas/", "preview.webp?v=preco-bom-20261204"],
     "farmacia-catalogo": ["Farmácia com Catálogo", "farmacias/farmacia/04-catalogo/"],
-    "farmacia-delivery": ["Farmácia com entrega", "farmacias/farmacia/05-delivery-assistido/"],
+    "farmacia-delivery": ["Farmácia com entrega", "farmacias/farmacia/05-delivery-assistido/", "preview.webp?v=expressa-20261204"],
     manipulacao: ["Farmácia de Manipulação", "farmacias/farmacia/06-manipulacao/"],
     "rede-institucional": ["Rede Institucional", "farmacias/drogaria-rede/01-institucional-rede/"],
     "rede-unidades": ["Rede com Unidades", "farmacias/drogaria-rede/02-rede-com-unidades/"],
