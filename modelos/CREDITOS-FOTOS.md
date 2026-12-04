@@ -4,7 +4,7 @@ As empresas, pessoas e depoimentos das demonstrações são fictícios.
 
 ## Imagens originais de abertura
 
-As 16 imagens de abertura foram geradas do zero para o GSA com a ferramenta nativa ImageGen, sem fotos de referência. O letreiro da Bem Estar usou o logo fictício da própria demonstração como referência. Cada imagem tem versões em WebP para diferentes larguras.
+As 16 imagens de abertura foram geradas para a GSA com o ImageGen. Algumas cenas foram refinadas a partir das próprias imagens geradas. O letreiro da Bem Estar usou o logo fictício da demonstração como referência. Cada imagem tem versões em WebP para diferentes larguras.
 
 | Demonstração | Prefixo dos arquivos | Cena solicitada ao ImageGen |
 |---|---|---|
@@ -13,15 +13,15 @@ As 16 imagens de abertura foram geradas do zero para o GSA com a ferramenta nati
 | Drogaria Preço Bom | `gsa-original-preco-bom` | Três embalagens de cuidados pessoais sem marca sobre um pedestal rosa, em uma composição de estúdio. |
 | Alecrim Farmácia & Beleza | `gsa-original-alecrim` | Creme e sérum com ramos de alecrim sobre calcário, em tons suaves de damasco. |
 | Farmácia Expressa | `gsa-original-expressa` | Ciclista entregando um pacote de papel kraft a uma cliente à porta de casa. |
-| Fórmula Viva | `gsa-original-formula-viva` | Frasco âmbar, cápsulas verde-sálvia e marfim e almofariz em uma bancada escura. |
-| Drogarias Horizonte | `horizonte-atendimento-original` | Farmacêutica conversando com uma cliente ao balcão de madeira em uma drogaria mineira, com luz natural quente. |
+| Fórmula Viva | `formula-viva-capa` | Farmacêutica conversa com uma cliente no balcão de uma farmácia de manipulação em Curitiba, com o letreiro da Fórmula Viva em verde-oliva. |
+| Drogarias Horizonte | `horizonte-capa` | Farmacêutica atende um cliente no balcão de uma drogaria do Sul de Minas, com a placa azul, vermelha e branca da rede. |
 | Drogarias Aurora | `aurora-fachada-original` | Fachada envidraçada de uma drogaria em Fortaleza ao anoitecer, com cruz verde e interior iluminado. |
 | Drogarias Viva Mais | `viva-mais-corrida-original` | Corredor segurando uma garrafa de água em um parque arborizado, sob luz natural quente. |
 | Ipê Farma Distribuidora | `ipe-centro-original` | Corredor de um centro de distribuição farmacêutica em Minas Gerais, com racks de aço e caixas organizadas. |
 | Farol Distribuidora | `farol-conferencia-original` | Conferente usando um leitor portátil para registrar uma caixa ao lado de um tablet. |
-| Vértice Distribuidora | `vertice-armazem` | Funcionário com uma paleteira no corredor de um armazém paranaense, entre racks azul-petróleo. |
+| Vértice Distribuidora | `vertice-capa` | Funcionário movimenta caixas com uma paleteira diante do centro de distribuição da Vértice, em Maringá. |
 | Prisma Distribuidora | `prisma-higiene-infantil` | Embalagens sem marca de higiene e cuidados infantis em uma caixa de papelão e sobre um pedestal lavanda, em estúdio roxo. |
-| TransModelo Logística | `transmodelo-estrada` | Caminhão branco em uma curva da Serra do Mar, em luz azul do amanhecer. |
+| TransModelo Logística | `transmodelo-capa` | Caminhão branco com baú azul-marinho e letreiro TransModelo saindo de um galpão em Campinas. |
 | Expresso Modelo Transportes | `expresso-frota` | Frota estacionada em um centro de distribuição ao anoitecer, com docas iluminadas em âmbar. |
 | Glacial Climatização | `glacial-climatizacao` | Técnico inspecionando um aparelho de ar-condicionado split instalado na parede de uma casa em Goiânia. |
 
@@ -37,6 +37,15 @@ As cenas foram criadas do zero no ImageGen para a demonstração da farmácia de
 | `bem-estar-drogaria-glicemia` | Glicosímetro verde-claro e tira de teste lacrada no balcão da drogaria. |
 | `bem-estar-drogaria-vacinacao` | Frasco lacrado, materiais embalados e caderneta de vacinação em uma sala clara com detalhes em verde. |
 | `bem-estar-drogaria-dermo` | Protetor solar e hidratantes de marcas fictícias, com rótulos em português, em uma gôndola clara. |
+
+## Outras imagens originais das demos renovadas
+
+| Demonstração | Prefixos dos arquivos | Cenas solicitadas ao ImageGen |
+|---|---|---|
+| Fórmula Viva | `formula-viva-{balcao,equipe,fachada,laboratorio,produtos,retirada}` | Atendimento, farmacêutica, fachada, laboratório, frascos e retirada com embalagens da marca. |
+| Drogarias Horizonte | `horizonte-{atendimento,contato,equipe,historia,pocos,pouso-alegre,varginha}` | Balcão, equipe, central de atendimento e fachadas de três unidades no Sul de Minas. |
+| Vértice Distribuidora | `vertice-{comercial,conferencia,entrega,fachada,frota,separacao}` | Escritório, conferência e separação de pedidos, entrega, frota e fachada da Vértice em Maringá. |
+| TransModelo Logística | `transmodelo-{armazenagem,entregas,equipe,fachada,fracionada,lotacao}` | Galpão, equipe, van, carreta, fachada e operação de carga da TransModelo. |
 
 ## Acervo anterior de Pexels e Unsplash
 
