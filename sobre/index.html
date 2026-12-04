@@ -32,7 +32,7 @@
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128">
     <link rel="stylesheet" href="/assets/css/pages/sobre.css?v=20261128">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=JetBrains+Mono:wght@500;600&display=swap">
-    <link rel="stylesheet" href="/assets/css/pages/home.css?v=20261204o">
+    <link rel="stylesheet" href="/assets/css/pages/home.css?v=20261204q">
     <link rel="stylesheet" href="/assets/css/pages/sobre-tema.css?v=20261204">
     <script>
       /* tema do site (home e modelos): claro por padrão; a escolha do botão fica guardada (antes de desenhar, sem piscar) */
@@ -40,7 +40,7 @@
         var t = "light";
         try { t = localStorage.getItem("gsa-tema") === "dark" ? "dark" : "light"; } catch (e) {}
         document.documentElement.setAttribute("data-theme", t);
-        if (t === "dark") { var m = document.querySelector("meta[data-theme-color]"); if (m) m.content = "#04060a"; }
+        if (t === "dark") { var m = document.querySelector("meta[data-theme-color]"); if (m) m.content = "#141619"; }
       })();
     </script>
     <!-- /gsa:head -->
@@ -284,7 +284,7 @@
           var dark = root.getAttribute("data-theme") === "dark";
           btn.setAttribute("aria-pressed", dark ? "true" : "false");
           btn.title = dark ? "Trocar para o tema claro" : "Trocar para o tema escuro";
-          if (meta) meta.content = dark ? "#04060a" : "#ffffff";
+          if (meta) meta.content = dark ? "#141619" : "#ffffff";
         }
         btn.addEventListener("click", function () {
           var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
