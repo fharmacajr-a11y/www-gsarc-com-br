@@ -1030,14 +1030,15 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
   gap: 4px;
   margin-top: var(--s-3);
 }
-.variantes .carrossel-nav__btn { width: 40px; height: 40px; flex: none; }
+.variantes .carrossel-nav__btn { width: 32px; height: 32px; flex: none; }
+.variantes .carrossel-nav__btn .icon { width: 15px; height: 15px; }
 .variantes__rotulo { display: none; }
 .variantes__bolinhas { display: inline-flex; }
 .variantes__bolinha {
   display: inline-grid;
   place-items: center;
   width: 22px;
-  height: 40px;
+  height: 32px;
   padding: 0;
   border: 0;
   background: none;
@@ -1077,4 +1078,38 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
 }
 @media (prefers-reduced-motion: reduce) {
   .variantes__bolinha::before { transition: none; }
+}
+
+/* ==========================================================================
+   "Ver demonstração | Detalhes": os dois em azul, lado a lado, separados por
+   um traço vertical (a partir de 600; no celular, Detalhes fica embaixo)
+   ========================================================================== */
+.theme-gsa .model-item__actions .model-item__details {
+  color: var(--t-accent, var(--c-link));
+  font-weight: 600;
+}
+@media (min-width: 600px) {
+  .theme-gsa .model-item__actions {
+    justify-content: flex-start;
+    gap: var(--s-1) 0;
+  }
+  .theme-gsa .model-item__actions .model-item__details {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: var(--s-4);
+    padding-left: var(--s-4);
+    font-size: var(--fs-small);
+    text-decoration-line: none;
+  }
+  .theme-gsa .model-item__actions .model-item__details::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 20px;
+    margin-top: -10px;
+    border-left: 1px solid var(--t-line-accent, rgba(0, 151, 255, 0.45));
+  }
+  .theme-gsa .model-item__actions .model-item__details:hover { text-decoration-line: underline; }
 }
