@@ -107,9 +107,19 @@
     } catch (e) {
       hours = {};
     }
-    var now = new Date();
-    var day = now.getDay();
-    var h = now.getHours() + now.getMinutes() / 60;
+    var clock = new Intl.DateTimeFormat("en-US", {
+      timeZone: body.getAttribute("data-time-zone") || undefined,
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    });
+    var time = {};
+    clock.formatToParts(new Date()).forEach(function (part) {
+      time[part.type] = part.value;
+    });
+    var day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(time.weekday);
+    var h = Number(time.hour) + Number(time.minute) / 60;
     var fmt = function (x) {
       var hh = Math.floor(x);
       var mm = Math.round((x - hh) * 60);
