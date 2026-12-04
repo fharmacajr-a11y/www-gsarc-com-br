@@ -16,8 +16,9 @@
     return "R$ " + v.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   }
 
+  var DEMO_PREFIX = "[TESTE] Mensagem enviada de uma demonstração da GSA (gsarc.com.br). Não é um pedido real.\n\n";
   function wa(number, text) {
-    return "https://wa.me/" + number + "?text=" + encodeURIComponent(text);
+    return "https://wa.me/" + number + "?text=" + encodeURIComponent(DEMO_PREFIX + text);
   }
 
   var toastEl = null;
@@ -302,6 +303,13 @@
     var noun = root.getAttribute("data-filter-noun") || "itens";
     var nounOne = root.getAttribute("data-filter-noun-one") || "item";
     var current = "todos";
+    var categoryParam = root.getAttribute("data-filter-param") || "cat";
+    var queryParam = root.getAttribute("data-filter-q") || "q";
+    var params = new URLSearchParams(window.location.search);
+    var wanted = params.get(categoryParam);
+    var validCategory = chips.some(function (chip) {
+      return chip.getAttribute("data-filter-btn") === wanted;
+    });
 
     function norm(s) {
       return String(s || "")
@@ -331,32 +339,52 @@
       if (emptyEl) emptyEl.hidden = shown !== 0;
     }
 
+    function setParam(url, key, value) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+
+    function update() {
+      apply();
+      var url = new URL(window.location.href);
+      setParam(url, categoryParam, current === "todos" ? "" : current);
+      setParam(url, queryParam, search ? search.value.trim() : "");
+      selects.forEach(function (select) {
+        setParam(url, select.name, select.value);
+      });
+      var anchor = document.getElementById(url.hash.slice(1));
+      if (anchor && anchor.hasAttribute("data-item") && anchor.hidden) url.hash = "lojas";
+      if (url.href !== window.location.href) window.history.replaceState(window.history.state, "", url);
+    }
+
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
         current = chip.getAttribute("data-filter-btn");
-        apply();
+        update();
       });
     });
-    if (search) search.addEventListener("input", apply);
-    selects.forEach(function (sel) {
-      sel.addEventListener("change", apply);
+    if (search) search.addEventListener("input", update);
+    selects.forEach(function (select) {
+      select.addEventListener("change", update);
+      var wantedService = params.get(select.name);
+      if (select.name === "servico" && !validCategory && !wantedService) wantedService = wanted;
+      if (wantedService && Array.prototype.some.call(select.options, function (option) {
+        return option.value === wantedService;
+      })) select.value = wantedService;
     });
-    $$("[data-filter-reset]", root).forEach(function (btn) {
-      btn.addEventListener("click", function () {
+    $$("[data-filter-reset]", root).forEach(function (button) {
+      button.addEventListener("click", function () {
         current = "todos";
         if (search) search.value = "";
-        selects.forEach(function (sel) {
-          sel.value = "";
+        selects.forEach(function (select) {
+          select.value = "";
         });
-        apply();
+        update();
         if (search) search.focus();
       });
     });
-    var params = new URLSearchParams(window.location.search);
-    var wanted = params.get(root.getAttribute("data-filter-param") || "cat");
-    if (wanted && chips.some(function (c) { return c.getAttribute("data-filter-btn") === wanted; })) current = wanted;
-    var qName = root.getAttribute("data-filter-q") || "q";
-    if (search && params.get(qName)) search.value = params.get(qName);
+    if (validCategory) current = wanted;
+    if (search && params.has(queryParam)) search.value = params.get(queryParam);
     apply();
   });
 

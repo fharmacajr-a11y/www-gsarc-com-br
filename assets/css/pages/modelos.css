@@ -17,10 +17,10 @@
 
 :root {
   --grupo-gap: clamp(56px, 2rem + 4vw, 96px);   /* entre grupos */
-  --filtro-h: 65px;   /* altura da barra de chips (uma fileira); o modelos.js grava a medida real */
+  --filtro-h: 126px;   /* o modelos.js grava a medida real */
 }
 @media (min-width: 600px) and (max-width: 899px) {
-  :root { --filtro-h: 117px; }                   /* chips em duas fileiras */
+  :root { --filtro-h: 172px; }
 }
 
 
@@ -102,6 +102,20 @@
 .filtro__label { margin-bottom: 0; }
 
 .filtro__barra { padding-block: 10px; }
+.filtro__formatos {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}
+.filtro__formato-label {
+  flex: none;
+  color: var(--c-muted);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
 
 @property --fade-esq {
   syntax: "<length>";
@@ -116,6 +130,7 @@
 
 @media (max-width: 599px) {
   .filtro__barra { padding-block: 4px; }
+  .filtro__formatos { display: block; margin-top: 0; padding-top: 4px; }
   .filtro__chips {
     --fade-esq: 0px;
     --fade-dir: 0px;
@@ -142,7 +157,15 @@
 /* 600-899: duas fileiras de três (farmácias e redes em cima; distribuidoras,
    transportadoras e outras embaixo), em vez de 4 + 2 ou de um chip sozinho */
 @media (min-width: 600px) and (max-width: 899px) {
-  .filtro__chips { max-width: 33rem; }
+  .filtro__chips:not(.filtro__chips--formatos) { max-width: 33rem; }
+  .filtro__chips--formatos {
+    flex: 1;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-block: 4px;
+  }
+  .filtro__chips--formatos .chip { flex: none; }
 }
 
 /* 900-1099: os seis chips em uma fileira já em 900px (com folga para a
@@ -240,14 +263,14 @@ html[data-filtro="outras-empresas"] .catalogo__par--dt { display: none; }
    As linhas dos pares usam subgrid para alinhar imagens, títulos e links.
    ========================================================================== */
 @media (min-width: 600px) and (max-width: 899px) {
-  .grupo:not(#outras-empresas) .grupo__grid > .model-item:last-child:nth-child(odd) {
+  html:not([data-formato]) .grupo:not(#outras-empresas) .grupo__grid > .model-item:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--s-6);
     align-items: stretch;
   }
-  .grupo:not(#outras-empresas) .grupo__grid > .model-item:last-child:nth-child(odd) .model-item__body {
+  html:not([data-formato]) .grupo:not(#outras-empresas) .grupo__grid > .model-item:last-child:nth-child(odd) .model-item__body {
     padding-top: 0;
   }
 }
@@ -262,56 +285,51 @@ html[data-filtro="outras-empresas"] .catalogo__par--dt { display: none; }
 @supports (grid-template-rows: subgrid) {
   /* Outras empresas + "Não achou o modelo certo?" */
   @media (min-width: 600px) {
-    html:not([data-filtro]) .catalogo__par--oe,
-    html[data-filtro="outras-empresas"] .catalogo__par--oe {
+    html:not([data-formato]):is(:not([data-filtro]), [data-filtro="outras-empresas"]) .catalogo__par--oe {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0 var(--s-6);
     }
-    html:not([data-filtro]) #outras-empresas,
-    html[data-filtro="outras-empresas"] #outras-empresas {
+    html:not([data-formato]):is(:not([data-filtro]), [data-filtro="outras-empresas"]) #outras-empresas {
       display: grid;
       grid-column: 1;
       grid-row: 1 / span 2;
       grid-template-rows: subgrid;
     }
-    html:not([data-filtro]) #outras-empresas .grupo__grid,
-    html[data-filtro="outras-empresas"] #outras-empresas .grupo__grid {
+    html:not([data-formato]):is(:not([data-filtro]), [data-filtro="outras-empresas"]) #outras-empresas .grupo__grid {
       grid-row: 2;
       grid-template-columns: minmax(0, 1fr);
     }
-    html:not([data-filtro]) .catalogo__par--oe .nao-achou,
-    html[data-filtro="outras-empresas"] .catalogo__par--oe .nao-achou {
+    html:not([data-formato]):is(:not([data-filtro]), [data-filtro="outras-empresas"]) .catalogo__par--oe .nao-achou {
       grid-column: 2 / -1;
       grid-row: 2;
     }
   }
   @media (min-width: 900px) {
-    html:not([data-filtro]) .catalogo__par--oe,
-    html[data-filtro="outras-empresas"] .catalogo__par--oe {
+    html:not([data-formato]):is(:not([data-filtro]), [data-filtro="outras-empresas"]) .catalogo__par--oe {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       column-gap: var(--s-8);
     }
 
     /* Distribuidoras (2 colunas) + Transportadoras (1 coluna) */
-    html:not([data-filtro]) .catalogo__par--dt {
+    html:not([data-filtro], [data-formato]) .catalogo__par--dt {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0 var(--s-8);
     }
-    html:not([data-filtro]) .catalogo__par--dt > .grupo {
+    html:not([data-filtro], [data-formato]) .catalogo__par--dt > .grupo {
       display: grid;
       grid-row: span 3;
       grid-template-columns: subgrid;
       grid-template-rows: subgrid;
     }
-    html:not([data-filtro]) #distribuidoras { grid-column: 1 / span 2; }
-    html:not([data-filtro]) #transportadoras { grid-column: 3 / span 1; }
-    html:not([data-filtro]) .catalogo__par--dt .grupo__head {
+    html:not([data-filtro], [data-formato]) #distribuidoras { grid-column: 1 / span 2; }
+    html:not([data-filtro], [data-formato]) #transportadoras { grid-column: 3 / span 1; }
+    html:not([data-filtro], [data-formato]) .catalogo__par--dt .grupo__head {
       grid-column: 1 / -1;
       grid-row: 1;
     }
-    html:not([data-filtro]) .catalogo__par--dt .grupo__grid {
+    html:not([data-filtro], [data-formato]) .catalogo__par--dt .grupo__grid {
       grid-column: 1 / -1;
       grid-row: 2 / -1;
       grid-template-columns: subgrid;
@@ -359,8 +377,7 @@ html[data-filtro="outras-empresas"] .catalogo__par--dt { display: none; }
 
 /* ao lado do último modelo (>= 600) */
 @media (min-width: 600px) {
-  html:not([data-filtro]) .nao-achou__icon,
-  html[data-filtro="outras-empresas"] .nao-achou__icon {
+  html:not([data-formato]):is(:not([data-filtro]), [data-filtro="outras-empresas"]) .nao-achou__icon {
     display: inline-grid;
     place-items: center;
     width: 48px;
@@ -373,22 +390,21 @@ html[data-filtro="outras-empresas"] .catalogo__par--dt { display: none; }
   .nao-achou__icon .icon { width: 24px; height: 24px; stroke-width: 1.6; }
 }
 @media (min-width: 600px) and (max-width: 899px) {
-  html:not([data-filtro]) .nao-achou__actions .btn,
-  html[data-filtro="outras-empresas"] .nao-achou__actions .btn { flex: 1 1 100%; }
+  html:not([data-formato]):is(:not([data-filtro]), [data-filtro="outras-empresas"]) .nao-achou__actions .btn { flex: 1 1 100%; }
 }
 
 /* faixa larga (filtros sem "Outras empresas"): texto à esquerda, botões à
    direita a partir de 900; antes disso os dois botões ficam lado a lado
    embaixo do texto (na coluna estreita eles quebravam com larguras diferentes) */
 @media (min-width: 900px) {
-  html[data-filtro]:not([data-filtro="outras-empresas"]) .nao-achou__body {
+  html:is([data-formato], [data-filtro]:not([data-filtro="outras-empresas"])) .nao-achou__body {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: var(--s-8);
   }
   /* os botões ficam sempre lado a lado; quem se ajusta é o texto */
-  html[data-filtro]:not([data-filtro="outras-empresas"]) .nao-achou__actions {
+  html:is([data-formato], [data-filtro]:not([data-filtro="outras-empresas"])) .nao-achou__actions {
     flex: none;
     flex-wrap: nowrap;
   }
@@ -399,7 +415,7 @@ html[data-filtro="outras-empresas"] .catalogo__par--dt { display: none; }
 /* ==========================================================================
    9. Sem JavaScript: os chips não funcionariam; todos os grupos aparecem e
       os links /modelos/#grupo levam direto à seção. A linha de passos
-      ("1 Filtre pelo tipo de empresa") sai junto com o filtro.
+      ("1 Filtre por empresa e formato") sai junto com o filtro.
    ========================================================================== */
 html:not(.js) .hero-steps,
 html:not(.js) .filtro__topo,

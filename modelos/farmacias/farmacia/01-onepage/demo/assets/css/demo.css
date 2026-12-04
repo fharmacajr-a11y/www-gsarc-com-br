@@ -53,23 +53,23 @@
   --head-tracking: -0.015em;
   --brand-weight: 900;
   --brand-tracking: -0.01em;
-  --brand: #0b7a55;
-  --brand-deep: #064e3b;
-  --accent: #ffcf4a;
+  --brand: #166548;
+  --brand-deep: #124334;
+  --accent: #efcb89;
   --accent-ink: #1d2a1f;
-  --accent-hover: #ffd966;
-  --accent-on-dark: #ffcf4a;
-  --soft: #eef7f2;
-  --soft-2: #e1f1e8;
+  --accent-hover: #f6d79e;
+  --accent-on-dark: #efcb89;
+  --soft: #eff7f3;
+  --soft-2: #e2efe9;
   --heading: #0f2d24;
   --ring: rgba(11, 122, 85, 0.18);
   --btn-radius: 999px;
   --font-head: "Nunito", system-ui, sans-serif;
   --font-body: "Nunito", system-ui, sans-serif;
   --footer-bg: #06372a;
-  --cta-bg: #0b7a55;
-  --link: #0b7a55;
-  --focus: #0b7a55;
+  --cta-bg: var(--brand);
+  --link: var(--brand);
+  --focus: var(--brand);
   --font-brand: "Nunito", system-ui, sans-serif;
 }
 
@@ -974,101 +974,73 @@ h3 {
 /* ------------------------------------------------------------ hero (split) */
 
 .hero-split {
-  background: var(--hero-bg, var(--soft));
-  overflow: hidden;
+  background: var(--soft);
 }
 
 .hero-split__inner {
   display: grid;
-  gap: 40px;
+  gap: clamp(24px, 4.5vw, 60px);
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  padding-block: 48px 64px;
+  padding-block: clamp(36px, 5vw, 64px);
 }
 
-.hero-split__copy .hero__lead {
+.hero-split .hero__lead {
+  max-width: 38ch;
   color: var(--muted);
 }
 
 .hero-split h1 {
-  color: var(--heading, var(--ink));
+  font-size: clamp(2.375rem, 4.5vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: wrap;
 }
 
-.hero-split__media {
-  position: relative;
+.hero-split h1 em {
+  display: block;
+  color: var(--brand);
+  font-style: normal;
 }
 
-.hero-split__media > img {
+.hero-split__photo {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: var(--radius-xl, 28px);
-  box-shadow: var(--shadow);
-}
-
-.float-card {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
   border-radius: var(--radius-lg);
+  box-shadow: 0 26px 44px -32px rgba(18, 67, 52, 0.7);
+}
+
+.hero-split__details {
+  border-block: 1px solid var(--line);
   background: #fff;
-  box-shadow: var(--shadow);
-  font-size: 0.88rem;
-  line-height: 1.35;
 }
 
-.float-card strong {
-  display: block;
-  font-size: 0.98rem;
-  color: var(--heading, var(--ink));
+.hero-split .hero__facts {
+  justify-content: space-between;
+  margin-block: 0;
+  padding-block: 18px;
+  color: var(--ink);
 }
 
-.float-card__icon {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: var(--soft);
+.hero-split .hero__facts .ico {
   color: var(--brand);
 }
 
-.float-card--a {
-  left: -8px;
-  bottom: 22px;
-}
-
-.float-card--b {
-  right: -8px;
-  top: 22px;
-}
-
 @media (max-width: 599px) {
-  .float-card--b {
-    display: none;
+  .hero-split__inner {
+    padding-block: 28px 32px;
   }
 
-  .float-card--a {
-    left: 12px;
-    bottom: -18px;
+  .hero-split__photo {
+    aspect-ratio: 3 / 2;
+    object-position: center 34%;
   }
 }
 
 @media (min-width: 960px) {
   .hero-split__inner {
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
-    gap: 56px;
-    padding-block: 72px 88px;
-  }
-
-  .float-card--a {
-    left: -28px;
-  }
-
-  .float-card--b {
-    right: -20px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   }
 }
 
@@ -3025,37 +2997,8 @@ figure {
 }
 
 /* ---------- próprio desta demonstração ---------- */
-.hero-split {
-  background:
-    radial-gradient(circle at 92% 8%, rgba(255, 207, 74, 0.28), transparent 32%),
-    radial-gradient(circle at 0% 100%, rgba(11, 122, 85, 0.1), transparent 40%),
-    var(--soft);
-}
-.hero-split__media {
-  justify-self: center;
-  width: min(100%, 470px);
-}
-.hero-split__media > img {
-  aspect-ratio: 4 / 5;
-  border-radius: 30px 30px 30px 120px;
-}
-.hero-split__media > img {
-  max-height: 640px;
-}
-@media (max-width: 599px) {
-  .hero-split__media > img { aspect-ratio: 1; border-radius: 26px 26px 26px 80px; }
-}
-.hero-split h1 {
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
-}
-.hero-split .open-status {
-  margin-bottom: 18px;
-}
-.hero-split .hero__facts {
-  color: var(--ink);
-}
-.hero-split .hero__facts .ico {
-  color: var(--brand);
+#servicos .card__media img {
+  aspect-ratio: 4 / 3;
 }
 .more {
   display: grid;
@@ -3096,7 +3039,12 @@ figure {
   font-weight: 800;
 }
 .split__media img {
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 4 / 3;
+}
+.split__caption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
 }
 .pharmacist {
   margin-top: 28px;

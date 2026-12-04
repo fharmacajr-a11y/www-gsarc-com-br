@@ -16,25 +16,21 @@
     <script src="/assets/js/demo-bar.js"></script>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <div class="topbar">
-      <div class="container topbar__inner">
-        <a class="topbar__item" href="tel:08000000000"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-1.5 2.5-4 2.5h-2"/></svg>SAC 0800 000 0000 · seg a sáb, 8h às 20h</a>
-        <div class="topbar__links"><a class="topbar__item topbar__hide-sm" href="lojas.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6zM3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M10 20v-5h4v5"/></svg>18 lojas</a><a class="topbar__item topbar__hide-sm" href="trabalhe-conosco.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg>Trabalhe conosco</a><a class="topbar__item" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site%20das%20Drogarias%20Horizonte."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-2z"/></svg>WhatsApp central</a></div>
-      </div>
-    </div>
     <header class="header" data-header>
       <div class="container header__inner">
-        <a class="brand" href="index.html" aria-label="Drogarias Horizonte, página inicial"><img src="assets/img/logo-horizonte.svg" alt="" width="44" height="44" /><span class="brand__name">Horizonte<small>Drogarias</small></span></a>
+        <a class="brand" href="index.html" aria-label="Drogarias Horizonte, página inicial">
+          <img src="assets/img/logo-horizonte.svg" alt="" width="44" height="44" />
+          <span class="brand__name">Horizonte<small>Drogarias</small></span>
+        </a>
         <nav class="nav" aria-label="Menu principal">
-            <a href="a-rede.html" aria-current="page">A rede</a>
-            <a href="lojas.html">Lojas</a>
-            <a href="index.html#servicos">Serviços</a>
-            <a href="trabalhe-conosco.html">Trabalhe conosco</a>
-            <a href="contato.html">Contato</a>
+          <a href="a-rede.html" aria-current="page">A rede</a>
+          <a href="lojas.html">Lojas</a>
+          <a href="index.html#servicos">Serviços</a>
+          <a href="trabalhe-conosco.html">Trabalhe conosco</a>
+          <a href="contato.html">Contato</a>
         </nav>
         <div class="header__actions">
-          <a class="btn btn--primary header__cta" href="lojas.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Encontrar loja</a>
-          
+          <a class="btn btn--primary header__cta" href="lojas.html">Encontrar loja</a>
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movel" data-menu-btn>
             <span class="menu-btn__bars" aria-hidden="true"></span><span class="menu-btn__label">Menu</span>
           </button>
@@ -47,18 +43,21 @@
           <a href="index.html#servicos">Serviços</a>
           <a href="trabalhe-conosco.html">Trabalhe conosco</a>
           <a href="contato.html">Contato</a>
-          <a class="btn btn--primary btn--block" href="lojas.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Encontrar loja</a>
+          <a class="btn btn--primary btn--block" href="lojas.html">Encontrar loja</a>
         </nav>
       </div>
     </header>
     <main id="conteudo">
-      
-      <section class="page-hero" aria-labelledby="titulo">
-        <div class="hero__media"><img src="assets/img/fotos/f-hero-desfoque-1600x900.webp" srcset="assets/img/fotos/f-hero-desfoque-960x540.webp 960w, assets/img/fotos/f-hero-desfoque-1600x900.webp 1600w, assets/img/fotos/f-hero-desfoque-2400x1350.webp 2400w" sizes="100vw" alt="Corredor de uma drogaria com prateleiras iluminadas, fora de foco" width="1600" height="900" fetchpriority="high" decoding="async" /></div>
-        <div class="container page-hero__inner">
-          <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><span>A rede</span></nav>
-          <h1 id="titulo">Uma rede que cresceu sem perder o jeito de bairro.</h1>
-          <p>De uma loja na esquina do Centro de Pouso Alegre a 18 lojas em seis cidades, sempre com farmacêutico no balcão.</p>
+
+      <section class="horizon-banner" aria-labelledby="titulo">
+        <div class="container horizon-banner__inner">
+          <div>
+            <nav class="crumbs" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><span aria-current="page">A rede</span></nav>
+            <h1 id="titulo">De Pouso Alegre para seis cidades do Sul de Minas.</h1>
+            <p class="lead">A primeira Horizonte abriu em 1994. O atendimento de bairro acompanhou o crescimento da rede, loja por loja.</p>
+            <div class="horizon-actions"><a class="btn btn--primary" href="lojas.html">Conhecer nossas lojas</a></div>
+          </div>
+          <img src="assets/img/fotos/horizonte-historia-720.webp" srcset="assets/img/fotos/horizonte-historia-720.webp 720w, assets/img/fotos/horizonte-historia-1440.webp 1440w" sizes="(min-width: 1200px) 570px, (min-width: 960px) 48vw, 92vw" alt="Dois funcionários conversando em frente a uma loja Horizonte em Pouso Alegre" width="720" height="480" fetchpriority="high" decoding="async" />
         </div>
       </section>
 
@@ -66,8 +65,8 @@
         <div class="container intro">
           <div>
             <p class="eyebrow">Quem somos</p>
-            <h2 id="intro-titulo">32 anos cuidando das famílias do Sul de Minas.</h2>
-            <p class="lead">A Horizonte nasceu em 1994, quando os farmacêuticos Antônio e Lúcia Prado abriram a primeira loja na Rua Comendador José Garcia, em Pouso Alegre.</p>
+            <h2 id="intro-titulo">A história começou atrás de um balcão.</h2>
+            <p class="lead">Os farmacêuticos Antônio e Lúcia Prado abriram a primeira Horizonte no Centro de Pouso Alegre. Os dois atendiam no balcão e conheciam pelo nome muitas das famílias do bairro.</p>
             <p>A ideia era simples: atender bem, com tempo para explicar cada receita. Essa ideia levou a rede a seis cidades, sem mudar o que faz a diferença no balcão.</p>
           </div>
           <dl class="num-card">
@@ -91,7 +90,7 @@
             <li><strong>2001</strong><h3>Chegada a Varginha</h3><p>A primeira loja fora de Pouso Alegre, já com atendimento 24 horas.</p></li>
             <li><strong>2008</strong><h3>Centro de distribuição</h3><p>Armazém próprio em Pouso Alegre para repor as lojas todos os dias.</p></li>
             <li><strong>2014</strong><h3>Dez lojas e o Clube Horizonte</h3><p>Lançamento do programa de fidelidade, que hoje tem 160 mil clientes.</p></li>
-            <li><strong>2020</strong><h3>WhatsApp em todas as lojas</h3><p>Cada unidade passou a receber pedidos e receitas pelo WhatsApp, com entrega.</p></li>
+            <li><strong>2020</strong><h3>WhatsApp em todas as lojas</h3><p>As lojas passaram a atender pelo WhatsApp, com consulta de produtos e opções de entrega.</p></li>
             <li><strong>2026</strong><h3>18 lojas em 6 cidades</h3><p>Inauguração da loja do Jardim Paraíso, em Três Corações.</p></li>
           </ol>
         </div>
@@ -122,28 +121,6 @@
         </div>
       </section>
 
-      <section class="section" aria-labelledby="marca-titulo">
-        <div class="container">
-          <div class="brandbox">
-            <div class="brandbox__logo"><img src="assets/img/logo-horizonte.svg" alt="" width="88" height="88" /><div><strong>Horizonte</strong><span>Drogarias</span></div></div>
-            <div>
-              <p class="eyebrow">A marca</p>
-              <h2 id="marca-titulo" style="font-size:clamp(1.5rem,3vw,2rem)">Uma marca só, das fachadas às redes sociais.</h2>
-              <p style="margin-top:12px;color:var(--muted)">O sol nascendo no horizonte representa o cuidado de todo dia. As mesmas cores e o mesmo tom de voz estão nas lojas, nos uniformes, no site e nas redes.</p>
-              <ul class="swatches" aria-label="Cores da marca">
-                <li><i style="background:#0d4fb3"></i>Azul Horizonte</li>
-                <li><i style="background:#d62f37"></i>Vermelho Sol</li>
-                <li><i style="background:#ffffff"></i>Branco</li>
-              </ul>
-              <div class="social">
-                <a class="btn btn--ghost btn--sm" href="#"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></svg>@drogariashorizonte</a>
-                <a class="btn btn--ghost btn--sm" href="#"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-7h3l.5-3.5H14V8.5c0-1 .4-1.7 1.8-1.7H18V3.6A20 20 0 0 0 15.3 3.4C12.7 3.4 11 5 11 7.9v2.6H8V14h3v7"/></svg>Drogarias Horizonte</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      
       <section class="cta-band" aria-labelledby="cta-titulo">
         <div class="container cta-band__inner">
           <div>
@@ -152,7 +129,7 @@
           </div>
           <div class="cta-band__actions">
             <a class="btn btn--white btn--lg" href="lojas.html"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Encontrar uma loja</a>
-            <a class="btn btn--light btn--lg" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site%20das%20Drogarias%20Horizonte."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-2z"/></svg>WhatsApp central</a>
+            <a class="btn btn--light btn--lg" href="https://wa.me/5519996275900?text=%5BTESTE%5D%20Mensagem%20enviada%20de%20uma%20demonstra%C3%A7%C3%A3o%20da%20GSA%20%28gsarc.com.br%29.%20N%C3%A3o%20%C3%A9%20um%20pedido%20real.%0A%0AOl%C3%A1%21%20Vim%20pelo%20site%20das%20Drogarias%20Horizonte."><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-2z"/></svg>WhatsApp central</a>
           </div>
         </div>
       </section>
@@ -160,18 +137,39 @@
     <footer class="footer">
       <div class="container footer__grid">
         <div>
-          <a class="brand" href="index.html" aria-label="Drogarias Horizonte, página inicial"><img src="assets/img/logo-horizonte.svg" alt="" width="44" height="44" /><span class="brand__name">Horizonte<small>Drogarias</small></span></a>
-          <p class="footer__about">Rede de drogarias do Sul de Minas desde 1994. São 18 lojas em 6 cidades, com farmacêutico em todas.</p>
+          <a class="brand" href="index.html" aria-label="Drogarias Horizonte, página inicial">
+          <img src="assets/img/logo-horizonte.svg" alt="" width="44" height="44" />
+          <span class="brand__name">Horizonte<small>Drogarias</small></span>
+        </a>
+          <p class="footer__about">Drogarias do Sul de Minas com atendimento em seis cidades.</p>
         </div>
-        <div><h2>A rede</h2><ul><li><a href="index.html">Início</a></li><li><a href="a-rede.html">Nossa história</a></li><li><a href="lojas.html">Lojas</a></li><li><a href="index.html#servicos">Serviços</a></li></ul></div><div><h2>Atendimento</h2><ul class="footer__contact"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-1.5 2.5-4 2.5h-2"/></svg><a href="tel:08000000000">SAC 0800 000 0000</a></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-2z"/></svg><a href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site%20das%20Drogarias%20Horizonte.">(00) 90000-0000</a></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><a href="mailto:sac@redehorizonte.com.br">sac@redehorizonte.com.br</a></li></ul></div><div><h2>Institucional</h2><ul><li><a href="trabalhe-conosco.html">Trabalhe conosco</a></li><li><a href="contato.html#fornecedores">Fornecedores</a></li><li><a href="contato.html#imprensa">Imprensa</a></li><li><a href="contato.html#privacidade">Política de privacidade</a></li></ul></div>
+        <div>
+          <h2>A rede</h2>
+          <ul>
+            <li><a href="a-rede.html">Nossa história</a></li>
+            <li><a href="lojas.html">Lojas</a></li>
+            <li><a href="index.html#servicos">Serviços</a></li>
+            <li><a href="trabalhe-conosco.html">Trabalhe conosco</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Atendimento</h2>
+          <ul>
+            <li><a href="contato.html">Canais de contato</a></li>
+            <li><a href="contato.html#fornecedores">Fornecedores</a></li>
+            <li><a href="contato.html#imprensa">Imprensa</a></li>
+            <li><a href="contato.html#privacidade">Dados na demonstração</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="container footer__legal"><div class="legal"><p><strong>Drogarias Horizonte S.A.</strong> · CNPJ 00.000.000/0001-00 · Escritório central: Avenida Doutor Lisboa, 1.900, Centro, Pouso Alegre – MG</p><p>Cada loja tem farmacêutico responsável e licença sanitária próprios, informados na loja. Em caso de dúvida, procure o farmacêutico. Imagens meramente ilustrativas.</p></div></div>
-      <div class="container"><div class="footer__bottom">
-        <span>© <span data-year>2026</span> Drogarias Horizonte. Todos os direitos reservados.</span>
-        <span>Empresa fictícia: demonstração do modelo Rede Institucional da GSA. <a href="/modelos/farmacias/drogaria-rede/01-institucional-rede/">Voltar para a GSA</a></span>
-      </div></div>
+      <div class="container">
+        <div class="footer__bottom">
+          <span>© <span data-year>2026</span> · CNPJ 00.000.000/0001-00</span>
+          <span>Rede fictícia criada para demonstração. <a href="../">Voltar para a GSA</a></span>
+        </div>
+      </div>
     </footer>
-    <a class="wa-float" href="https://wa.me/5500000000000?text=Ol%C3%A1%21%20Vim%20pelo%20site%20das%20Drogarias%20Horizonte." aria-label="Falar pelo WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-2z"/></svg><span>WhatsApp</span></a>
+    <a class="wa-float" href="https://wa.me/5519996275900?text=%5BTESTE%5D%20Mensagem%20enviada%20de%20uma%20demonstra%C3%A7%C3%A3o%20da%20GSA%20%28gsarc.com.br%29.%20N%C3%A3o%20%C3%A9%20um%20pedido%20real.%0A%0AOl%C3%A1%21%20Quero%20testar%20o%20atendimento%20das%20Drogarias%20Horizonte." aria-label="Testar o atendimento pelo WhatsApp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-2z"/></svg><span>WhatsApp</span></a>
     <script src="assets/js/demo.js" defer></script>
   </body>
 </html>

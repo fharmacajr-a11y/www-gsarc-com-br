@@ -279,7 +279,7 @@ textarea {
 }
 
 .btn--whats {
-  background: #128c4a;
+  background: #0e7e43;
   color: #fff;
 }
 
@@ -733,7 +733,7 @@ a.topbar__item:hover {
 /* ------------------------------------------------------------ sections */
 
 .section {
-  padding-block: clamp(60px, 8vw, 104px);
+  padding-block: clamp(42px, 6vw, 78px);
 }
 
 .section--tight {
@@ -756,7 +756,7 @@ a.topbar__item:hover {
 
 .section-head {
   max-width: 720px;
-  margin-bottom: clamp(32px, 5vw, 52px);
+  margin-bottom: clamp(24px, 3.6vw, 42px);
 }
 
 .section-head--center {
@@ -2862,7 +2862,7 @@ legend {
   display: grid;
   gap: 32px;
   grid-template-columns: minmax(0, 1fr);
-  padding-block: 56px 36px;
+  padding-block: 40px 28px;
 }
 
 .footer .brand {
@@ -2944,7 +2944,7 @@ legend {
 
 @media (min-width: 1000px) {
   .footer__grid {
-    grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
   }
 
   .footer__bottom {
@@ -2965,7 +2965,7 @@ legend {
   min-height: 56px;
   padding: 0 18px;
   border-radius: 999px;
-  background: #128c4a;
+  background: #0e7e43;
   color: #fff;
   font-weight: 700;
   text-decoration: none;
@@ -3079,62 +3079,231 @@ figure {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* ---------- próprio desta demonstração ---------- */
-.hero h1 {
-  font-size: clamp(2.2rem, 5vw, 3.7rem);
+/* ---------- Drogarias Horizonte ---------- */
+
+.horizon-hero {
+  padding-block: clamp(34px, 5.5vw, 76px);
+  background: #eef4fc;
 }
-.hero__copy {
-  max-width: 660px;
-}
-.hero-tag .ico {
-  color: #ff9da2;
-}
-.info-strip .info-item strong {
-  font-size: 1.12rem;
-}
-.city-grid {
+
+.horizon-hero__inner,
+.horizon-banner__inner {
   display: grid;
-  gap: 14px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(22px, 4.5vw, 60px);
+  align-items: center;
 }
-@media (min-width: 900px) {
-  .city-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.horizon-hero .eyebrow {
+  margin-bottom: 16px;
+  color: var(--brand);
 }
-.city-card {
-  display: grid;
-  gap: 4px;
-  padding: 22px 22px 20px;
-  border-radius: var(--radius-lg);
-  background: #fff;
-  border: 1px solid var(--line);
-  color: var(--ink);
-  text-decoration: none;
-  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+
+.horizon-hero .eyebrow::before {
+  flex: 0 0 22px;
 }
-.city-card:hover {
-  border-color: var(--brand);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-soft);
+
+.horizon-hero h1 {
+  max-width: 14ch;
+  color: var(--brand-deep);
+  font-size: clamp(2.35rem, 4.4vw, 4rem);
+  line-height: 1.06;
 }
-.city-card strong {
-  font-family: var(--font-head);
-  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
-  color: var(--heading);
+
+.horizon-hero .lead,
+.horizon-banner .lead {
+  max-width: 45ch;
 }
-.city-card span {
-  font-size: 0.92rem;
+
+.horizon-hero__inner > img,
+.horizon-banner__inner > img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-xl);
+  object-fit: cover;
+}
+
+.horizon-hero__inner > img {
+  background: var(--soft-2);
+  box-shadow: var(--shadow);
+}
+
+.horizon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.horizon-actions .btn {
+  padding-inline: 14px;
+}
+
+.horizon-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  margin-top: 16px;
+  color: var(--brand-deep);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.horizon-banner {
+  padding-block: clamp(30px, 5vw, 56px);
+  background: #eef4fc;
+}
+
+.horizon-banner--stores {
+  padding-block: clamp(28px, 4.25vw, 46px);
+}
+
+.horizon-banner .crumbs {
+  margin-bottom: 14px;
   color: var(--muted);
 }
-.city-card .link-arrow {
-  margin-top: 10px;
-  font-size: 0.9rem;
+
+.horizon-banner .crumbs a {
+  color: var(--brand);
 }
-.city-card .pill {
-  justify-self: start;
-  margin-top: 6px;
-  color: var(--accent-ink);
-  font-size: 0.78rem;
+
+.horizon-banner h1 {
+  max-width: 19ch;
+  color: var(--brand-deep);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
 }
+
+.horizon-reach {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: #fff;
+}
+
+.horizon-reach img {
+  width: 100%;
+}
+
+.horizon-reach figcaption {
+  padding: 8px 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.horizon-featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.horizon-branch {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.horizon-branch:hover {
+  border-color: var(--brand);
+  box-shadow: var(--shadow-soft);
+}
+
+.horizon-branch a {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.horizon-branch img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  object-fit: cover;
+}
+
+.horizon-branch a > div {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px 18px;
+}
+
+.horizon-branch p {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.horizon-link {
+  color: var(--brand);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.horizon-other-cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.horizon-other-cities a {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.horizon-other-cities a:hover {
+  background: var(--soft);
+}
+
+.horizon-story .horizon-link {
+  display: inline-block;
+  margin-top: 14px;
+}
+
+.horizon-stores-head .horizon-link {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.unit:target {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 2px var(--brand);
+}
+
+.unit__actions .btn {
+  max-width: 100%;
+}
+
+@media (min-width: 760px) {
+  .horizon-featured {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .horizon-hero__inner {
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  }
+
+  .horizon-banner__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .horizon-reach {
+    max-width: 420px;
+    justify-self: end;
+  }
+}
+
 .channels-grid {
   display: grid;
   gap: 16px;
@@ -3268,71 +3437,6 @@ figure {
   .timeline-wrap { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: start; }
   .timeline-wrap > div:first-child { position: sticky; top: 120px; }
 }
-.brandbox {
-  display: grid;
-  gap: 28px;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  padding: clamp(24px, 4vw, 44px);
-  border-radius: var(--radius-xl);
-  background: #fff;
-  border: 1px solid var(--line);
-}
-@media (min-width: 900px) {
-  .brandbox { grid-template-columns: auto minmax(0, 1fr); gap: 48px; }
-}
-.brandbox__logo {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.brandbox__logo img {
-  width: 88px;
-  height: 88px;
-}
-.brandbox__logo strong {
-  display: block;
-  font-family: var(--font-head);
-  font-weight: 800;
-  font-size: 1.6rem;
-  line-height: 1.05;
-  color: var(--heading);
-}
-.brandbox__logo span {
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--brand);
-}
-.swatches {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
-}
-.swatches li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px 6px 6px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  font-size: 0.85rem;
-  font-weight: 600;
-}
-.swatches i {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-.social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 18px;
-}
 .jobs {
   display: grid;
   gap: 14px;
@@ -3443,27 +3547,4 @@ figure {
 .privacy p {
   margin-top: 10px;
   color: var(--muted);
-}
-.note-band {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 28px;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 36px;
-  padding: 24px 28px;
-  border-radius: var(--radius-lg);
-  background: var(--soft);
-}
-.note-band p {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  max-width: 720px;
-}
-.note-band .ico {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  color: var(--accent);
 }
