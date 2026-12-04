@@ -3265,6 +3265,87 @@ h2 {
   margin-top: 8px;
   color: var(--muted);
 }
-.hero-tag {
-  border: 1px solid rgba(226, 200, 143, 0.5);
+.brand__name {
+  font-size: clamp(1.23rem, 2vw, 1.5rem);
+}
+
+.brand__name small {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: none;
+}
+
+.cedro-intro {
+  background: #f8f3ee;
+  border-bottom: 1px solid var(--line);
+}
+
+.cedro-intro .hero-split__inner {
+  gap: clamp(24px, 4vw, 56px);
+  padding-block: clamp(30px, 5vw, 72px);
+}
+
+.cedro-intro h1 {
+  max-width: 14ch;
+  font-size: clamp(2.25rem, 4.6vw, 4.15rem);
+  line-height: 1.03;
+}
+
+.cedro-intro .eyebrow {
+  margin-bottom: 14px;
+  font-size: 0.875rem;
+  letter-spacing: 0.045em;
+  text-transform: none;
+}
+
+.cedro-intro .hero__lead {
+  max-width: 42ch;
+  margin-top: 16px;
+}
+
+.cedro-intro .hero-split__media > img {
+  display: block;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  border: 1px solid rgba(43, 20, 22, 0.13);
+  border-radius: 14px;
+  box-shadow: var(--shadow-soft);
+}
+
+.cedro-intro--contact h1 {
+  max-width: none;
+}
+
+.service-note .split__copy {
+  max-width: 64ch;
+}
+
+.visit__photo {
+  aspect-ratio: 3 / 2;
+  min-height: 0;
+  align-self: start;
+}
+
+@media (min-width: 780px) {
+  .cedro-intro .hero-split__inner {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+
+  .cedro-intro--contact .hero-split__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cedro-intro--home .hero-split__media > img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .cedro-intro .hero__actions {
+    margin-top: 22px;
+  }
+
+  .cedro-intro .hero__actions .btn {
+    flex: 1 1 100%;
+  }
 }
