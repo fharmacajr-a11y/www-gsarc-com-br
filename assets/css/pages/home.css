@@ -1011,13 +1011,21 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  --azul: rgba(0, 120, 255, 0.16);
+  --ponto: rgba(0, 120, 255, 0.35);
   background:
-    radial-gradient(36rem 20rem at 85% 0%, var(--t-glow, rgba(63, 176, 255, 0.12)), transparent 70%),
-    linear-gradient(to right, var(--t-grid, rgba(10, 114, 224, 0.07)) 1px, transparent 1px) 0 0 / 48px 48px,
-    linear-gradient(to bottom, var(--t-grid, rgba(10, 114, 224, 0.07)) 1px, transparent 1px) 0 0 / 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 80% 0%, #000 0%, transparent 75%);
-  mask-image: radial-gradient(ellipse 90% 80% at 80% 0%, #000 0%, transparent 75%);
+    /* pontos nos cruzamentos da grade */
+    radial-gradient(circle, var(--ponto) 1.5px, transparent 2px) -24px -24px / 48px 48px,
+    /* brilho azul */
+    radial-gradient(38rem 22rem at 85% 0%, rgba(0, 140, 255, 0.22), transparent 70%),
+    radial-gradient(26rem 18rem at 0% 100%, rgba(0, 120, 255, 0.10), transparent 70%),
+    /* grade */
+    linear-gradient(to right, var(--azul) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, var(--azul) 1px, transparent 1px) 0 0 / 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 95% 90% at 75% 10%, #000 0%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 95% 90% at 75% 10%, #000 0%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
 }
+html[data-theme="dark"] .quadro::before { --azul: rgba(63, 176, 255, 0.16); --ponto: rgba(63, 176, 255, 0.45); }
 /* quadradinhos nos quatro cantos, como alças de seleção */
 .quadro::after {
   content: "";
@@ -1030,7 +1038,12 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
     linear-gradient(var(--c), var(--c)) 0 0 / var(--q) var(--q) no-repeat,
     linear-gradient(var(--c), var(--c)) 100% 0 / var(--q) var(--q) no-repeat,
     linear-gradient(var(--c), var(--c)) 0 100% / var(--q) var(--q) no-repeat,
-    linear-gradient(var(--c), var(--c)) 100% 100% / var(--q) var(--q) no-repeat;
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--q) var(--q) no-repeat,
+    /* barras curtas, como linhas de código */
+    linear-gradient(270deg, var(--c), transparent) right 44px bottom 16px / 140px 2px no-repeat,
+    linear-gradient(270deg, var(--c), transparent) right 44px bottom 10px / 80px 2px no-repeat,
+    linear-gradient(90deg, var(--c), transparent) left 44px top 12px / 120px 2px no-repeat,
+    linear-gradient(90deg, var(--c), transparent) left 44px top 18px / 64px 2px no-repeat;
 }
 .quadro > .grupo__grid { padding-top: 6px; } /* folga para a moldura subir no hover */
 @media (min-width: 600px) {
@@ -1043,8 +1056,8 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
   .quadro::before { animation: quadro-grade 24s linear infinite; }
 }
 @keyframes quadro-grade {
-  from { background-position: 0 0, 0 0, 0 0; }
-  to { background-position: 0 0, 48px 48px, 48px 48px; }
+  from { background-position: -24px -24px, 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 24px 24px, 0 0, 0 0, 48px 48px, 48px 48px; }
 }
 
 /* ==========================================================================
