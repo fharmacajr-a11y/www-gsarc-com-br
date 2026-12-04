@@ -226,17 +226,16 @@
   min-height: 38px;
   padding: 0 26px 0 28px;
   border-color: transparent;
-  background: color-mix(in srgb, var(--t-accent) 9%, transparent);
+  background: var(--t-fill);
   -webkit-clip-path: var(--hex);
   clip-path: var(--hex);
 }
-.formato-menu__toggle:hover { border-color: transparent; background: color-mix(in srgb, var(--t-accent) 16%, transparent); }
-.formato-menu[open] .formato-menu__toggle,
+.formato-menu__toggle:hover { border-color: transparent; background: var(--t-fill-hover); }
 .formato-menu.is-filtrado .formato-menu__toggle {
   border-color: transparent;
-  background: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  background: var(--t-fill-hover);
 }
-.formato-menu__toggle:focus-visible { outline: none; background: color-mix(in srgb, var(--t-accent) 24%, transparent); }
+.formato-menu__toggle:focus-visible { outline: none; background: var(--t-fill-hover); }
 
 /* painel com a lista */
 .formato-menu__painel {
@@ -254,9 +253,8 @@
   --pt-y: 30px;
   -webkit-clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt-y), 100% calc(100% - var(--pt-y)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt-y)), 0 var(--pt-y));
   clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt-y), 100% calc(100% - var(--pt-y)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt-y)), 0 var(--pt-y));
-  background: linear-gradient(color-mix(in srgb, var(--t-accent) 11%, transparent), color-mix(in srgb, var(--t-accent) 11%, transparent)), var(--t-bg);
+  background: linear-gradient(var(--t-fill), var(--t-fill)), var(--t-bg);
 }
-html[data-theme="dark"] .formato-menu__painel { background: linear-gradient(color-mix(in srgb, var(--t-accent) 22%, transparent), color-mix(in srgb, var(--t-accent) 22%, transparent)), var(--t-panel); }
 @media (max-width: 599px) {
   .formato-menu__painel { right: auto; left: 0; }
 }
@@ -282,7 +280,7 @@ html[data-theme="dark"] .formato-menu__painel { background: linear-gradient(colo
   cursor: pointer;
 }
 .formato-menu__item[hidden] { display: none; }
-.formato-menu__item:hover { background: var(--ice); }
+.formato-menu__item:hover { background: var(--t-fill); }
 .formato-menu__item[aria-pressed="true"] { color: var(--t-accent); font-weight: 600; }
 .formato-menu__item::after {
   content: "";

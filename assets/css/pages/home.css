@@ -59,8 +59,10 @@
   --t-frame: 0 0 0 1px rgba(10, 40, 80, 0.1), 0 30px 60px -32px rgba(10, 40, 80, 0.45);
   --t-frame-hover: 0 0 0 1px rgba(0, 151, 255, 0.55), 0 0 36px -10px rgba(0, 151, 255, 0.4), 0 28px 48px -26px rgba(10, 40, 80, 0.4);
   --t-grad: linear-gradient(90deg, #0097ff 0%, #0669b2 55%, #003e6c 100%);
-  --t-btn-bg: #0a72e0;
+  --t-btn-bg: var(--t-accent);      /* um azul só: o mesmo dos sinais e links */
   --t-btn-bg-hover: #0059b8;
+  --t-fill: color-mix(in srgb, var(--t-accent) 12%, transparent);       /* botão claro, painel dos menus */
+  --t-fill-hover: color-mix(in srgb, var(--t-accent) 20%, transparent);
   --t-btn-fg: #ffffff;
   --t-btn-ring: rgba(0, 151, 255, 0.35);
   --t-chev-opacity: 0.5;
@@ -71,10 +73,10 @@
   --ink-muted: #56667f;
   --blue: var(--t-btn-bg);
   --blue-hover: var(--t-btn-bg-hover);
-  --link: #0a6ad6;                  /* 5.3:1 no branco */
-  --sky: #4fbcff;
-  --ice: #eaf4ff;
-  --ice-2: #d9ecff;
+  --link: var(--t-accent);          /* 4.8:1 no branco */
+  --sky: var(--gsa-cyan);
+  --ice: color-mix(in srgb, var(--t-accent) 12%, #ffffff);
+  --ice-2: color-mix(in srgb, var(--t-accent) 20%, #ffffff);
   --ice-line: #cfe4ff;
   --paper: var(--t-bg);
   --paper-alt: var(--t-bg-2);
@@ -127,8 +129,10 @@ html[data-theme="dark"] .theme-gsa .page-hero,
   --t-frame: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 50px -30px #000;
   --t-frame-hover: 0 0 0 1px rgba(63, 176, 255, 0.6), 0 0 40px -8px rgba(0, 151, 255, 0.45), 0 28px 48px -26px #000;
   --t-grad: linear-gradient(90deg, #0097ff 0%, #6cc1ff 55%, #ffffff 100%);
-  --t-btn-bg: #2bb0ff;
-  --t-btn-bg-hover: #6cc1ff;
+  --t-btn-bg: var(--t-accent);
+  --t-btn-bg-hover: var(--gsa-ice);
+  --t-fill: color-mix(in srgb, var(--t-accent) 22%, transparent);
+  --t-fill-hover: color-mix(in srgb, var(--t-accent) 32%, transparent);
   --t-btn-fg: #021120;
   --t-btn-ring: rgba(108, 193, 255, 0.4);
   --t-chev-opacity: 1;
@@ -139,10 +143,10 @@ html[data-theme="dark"] .theme-gsa .page-hero,
   --ink-muted: #8492a7;             /* 6.4:1 no preto */
   --blue: var(--t-btn-bg);
   --blue-hover: var(--t-btn-bg-hover);
-  --link: #4fbcff;                  /* 9:1 no preto */
-  --ice: rgba(0, 151, 255, 0.12);
-  --ice-2: rgba(0, 151, 255, 0.2);
-  --ice-line: rgba(79, 188, 255, 0.3);
+  --link: var(--t-accent);          /* 8.6:1 no preto */
+  --ice: var(--t-fill);
+  --ice-2: var(--t-fill-hover);
+  --ice-line: rgba(63, 176, 255, 0.3);
   --paper: var(--t-bg);
   --paper-alt: var(--t-bg-2);
   --hairline: rgba(255, 255, 255, 0.09);
@@ -279,12 +283,12 @@ html[data-theme="dark"] .theme-gsa .section--dark { background-color: #080c13; }
    ficava serrilhado em algumas telas) */
 .theme-gsa .btn--secondary {
   border-color: transparent;
-  background: color-mix(in srgb, var(--t-accent) 11%, transparent);
+  background: var(--t-fill);
   color: var(--btn2-fg);
 }
 .theme-gsa .btn--secondary:hover {
   border-color: transparent;
-  background: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  background: var(--t-fill-hover);
 }
 .theme-gsa .btn:focus-visible { outline-offset: 4px; }
 .theme-gsa .btn--primary {
@@ -649,7 +653,7 @@ html[data-theme="dark"] .theme-gsa .fact .icon { filter: drop-shadow(0 0 6px rgb
   height: 44px;
   padding: 0;
   border: 0;
-  background: color-mix(in srgb, var(--t-accent) 12%, transparent);
+  background: var(--t-fill);
   color: var(--t-accent);
   cursor: pointer;
   -webkit-clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
@@ -674,13 +678,6 @@ html[data-theme="dark"] .theme-gsa .fact .icon { filter: drop-shadow(0 0 6px rgb
 }
 .theme-gsa .destaques__label { color: var(--c-muted); }
 .destaques__topo .carrossel-nav { grid-column: auto; grid-row: auto; margin: 0; }
-/* no escuro o azul claro some: preenchimento mais forte */
-html[data-theme="dark"] .theme-gsa .btn--secondary,
-.theme-gsa .section--dark .btn--secondary,
-.theme-gsa .cta-band .btn--secondary { background: color-mix(in srgb, var(--t-accent) 22%, transparent); }
-html[data-theme="dark"] .theme-gsa .btn--secondary:hover,
-.theme-gsa .section--dark .btn--secondary:hover,
-.theme-gsa .cta-band .btn--secondary:hover { background: color-mix(in srgb, var(--t-accent) 32%, transparent); }
 
 /* home: "Por tipo de empresa" (lista que abre) ao lado de "Ver os 16 modelos" */
 .destaques-acoes {
@@ -710,9 +707,8 @@ html[data-theme="dark"] .theme-gsa .btn--secondary:hover,
   --pt-y: 30px;
   -webkit-clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt-y), 100% calc(100% - var(--pt-y)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt-y)), 0 var(--pt-y));
   clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt-y), 100% calc(100% - var(--pt-y)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt-y)), 0 var(--pt-y));
-  background: linear-gradient(color-mix(in srgb, var(--t-accent) 11%, transparent), color-mix(in srgb, var(--t-accent) 11%, transparent)), var(--t-bg);
+  background: linear-gradient(var(--t-fill), var(--t-fill)), var(--t-bg);
 }
-html[data-theme="dark"] .theme-gsa .tipo-menu__painel { background: linear-gradient(color-mix(in srgb, var(--t-accent) 22%, transparent), color-mix(in srgb, var(--t-accent) 22%, transparent)), var(--t-panel); }
 .tipo-menu__item {
   display: flex;
   align-items: center;
@@ -724,8 +720,7 @@ html[data-theme="dark"] .theme-gsa .tipo-menu__painel { background: linear-gradi
   font-size: 0.9375rem;
   text-decoration: none;
 }
-.tipo-menu__item:hover { background: var(--ice); color: var(--t-accent); }
-html[data-theme="dark"] .theme-gsa .tipo-menu__item:hover { background: color-mix(in srgb, var(--t-accent) 14%, transparent); }
+.tipo-menu__item:hover { background: var(--t-fill); color: var(--t-accent); }
 .tipo-menu__count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--t-accent); }
 @media (max-width: 599px) {
   .destaques-acoes { width: 100%; }
