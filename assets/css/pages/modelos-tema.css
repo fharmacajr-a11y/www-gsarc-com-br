@@ -115,11 +115,10 @@
 }
 .formato-menu__item[aria-pressed="true"] .formato-menu__count { color: inherit; }
 @media (max-width: 599px) {
-  .theme-gsa .filtro__linha { gap: 8px; }
-  .theme-gsa .filtro__formatos { flex: 1 1 0; min-width: 0; }
-  .theme-gsa .filtro__formatos .formato-menu__toggle { --pt: 14px; width: 100%; gap: 6px; justify-content: space-between; padding: 0 16px 0 19px; }
-  .theme-gsa .filtro__formatos .formato-menu__rotulo { font-size: 0.625rem; letter-spacing: 0.1em; }
-  .theme-gsa .filtro__formatos:not(.filtro__tipos) .formato-menu__painel { left: auto; right: 0; }
+  /* no celular um embaixo do outro, cada lista com a largura do seu botão */
+  .theme-gsa .filtro__linha { flex-direction: column; align-items: stretch; gap: 8px; }
+  .theme-gsa .filtro__formatos { flex: none; min-width: 0; }
+  .theme-gsa .filtro__formatos .formato-menu__toggle { width: 100%; gap: 6px; justify-content: space-between; }
   .formato-menu__atual { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 }
 
@@ -217,8 +216,7 @@
 .formato-menu__atual { font-weight: 600; }
 .formato-menu__seta { width: 16px; height: 16px; color: var(--c-muted); transition: transform 0.2s var(--ease); }
 .formato-menu[open] .formato-menu__seta { transform: rotate(180deg); }
-.formato-menu[open] .formato-menu__toggle,
-.formato-menu.is-filtrado .formato-menu__toggle { border-color: var(--t-accent); }
+.formato-menu__toggle, .formato-menu[open] .formato-menu__toggle { border-color: transparent; }
 .formato-menu.is-filtrado .formato-menu__atual { color: var(--t-accent); }
 .formato-menu__toggle {
   --pt: 17px;
@@ -242,21 +240,18 @@
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
+  right: 0;
   z-index: 45;
-  width: max-content;
-  min-width: 220px;
-  padding: 18px 14px;
+  min-width: 0;
+  padding: 32px 14px;
   border: 0;
   border-radius: 0;
   /* laterais retas com as pontas em seta, como o botão */
-  --pt: 22px;
-  --pt-y: 30px;
+  --pt: 17px;                       /* o mesmo do botão: as pontas ficam alinhadas */
+  --pt-y: min(72px, 30%);
   -webkit-clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt-y), 100% calc(100% - var(--pt-y)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt-y)), 0 var(--pt-y));
   clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt-y), 100% calc(100% - var(--pt-y)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt-y)), 0 var(--pt-y));
   background: linear-gradient(var(--t-fill), var(--t-fill)), var(--t-bg);
-}
-@media (max-width: 599px) {
-  .formato-menu__painel { right: auto; left: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .formato-menu[open] .formato-menu__painel { animation: menu-in 0.18s var(--ease); }
