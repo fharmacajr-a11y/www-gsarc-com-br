@@ -991,3 +991,179 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
 .theme-gsa .model-hero__eyebrow::before { margin-top: 0; }
 .theme-gsa .model-hero__kicker { display: inline; overflow: visible; }
 .theme-gsa .model-hero__kind::before { position: static; margin: 0 0.5em 0 0.2em; }
+
+/* ==========================================================================
+   Cartões em caixa (.quadro em volta da trilha): quadro reto no traço das
+   divisórias, com a grade azul do herói ao fundo e quadradinhos nos cantos.
+   A trilha corta o próximo cartão na borda dela, então nenhuma divisória
+   aparece encostada no quadro.
+   ========================================================================== */
+.quadro {
+  position: relative;
+  isolation: isolate;
+  padding: 18px 14px;
+  border: 1px solid var(--t-line-accent, rgba(0, 151, 255, 0.45));
+  background: var(--t-bg, #fff);
+}
+.quadro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  --azul: rgba(0, 120, 255, 0.16);
+  --ponto: rgba(0, 120, 255, 0.35);
+  background:
+    /* pontos nos cruzamentos da grade */
+    radial-gradient(circle, var(--ponto) 1.5px, transparent 2px) -24px -24px / 48px 48px,
+    /* brilho azul */
+    radial-gradient(38rem 22rem at 85% 0%, rgba(0, 140, 255, 0.22), transparent 70%),
+    radial-gradient(26rem 18rem at 0% 100%, rgba(0, 120, 255, 0.10), transparent 70%),
+    /* grade */
+    linear-gradient(to right, var(--azul) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(to bottom, var(--azul) 1px, transparent 1px) 0 0 / 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 95% 90% at 75% 10%, #000 0%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 95% 90% at 75% 10%, #000 0%, rgba(0, 0, 0, 0.35) 70%, transparent 100%);
+}
+html[data-theme="dark"] .quadro::before { --azul: rgba(63, 176, 255, 0.16); --ponto: rgba(63, 176, 255, 0.45); }
+/* quadradinhos nos quatro cantos, como alças de seleção */
+.quadro::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  --q: 7px;
+  --c: var(--t-accent, #0a72e0);
+  background:
+    linear-gradient(var(--c), var(--c)) 0 0 / var(--q) var(--q) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 0 / var(--q) var(--q) no-repeat,
+    linear-gradient(var(--c), var(--c)) 0 100% / var(--q) var(--q) no-repeat,
+    linear-gradient(var(--c), var(--c)) 100% 100% / var(--q) var(--q) no-repeat,
+    /* barras curtas, como linhas de código */
+    linear-gradient(270deg, var(--c), transparent) right 44px bottom 16px / 140px 2px no-repeat,
+    linear-gradient(270deg, var(--c), transparent) right 44px bottom 10px / 80px 2px no-repeat,
+    linear-gradient(90deg, var(--c), transparent) left 44px top 12px / 120px 2px no-repeat,
+    linear-gradient(90deg, var(--c), transparent) left 44px top 18px / 64px 2px no-repeat;
+}
+.quadro > .grupo__grid { padding-top: 6px; } /* folga para a moldura subir no hover */
+@media (min-width: 600px) {
+  .quadro { padding: var(--s-6) var(--s-4); }
+}
+@media (min-width: 1100px) {
+  .quadro { padding: var(--s-6); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quadro::before { animation: quadro-grade 24s linear infinite; }
+}
+@keyframes quadro-grade {
+  from { background-position: -24px -24px, 0 0, 0 0, 0 0, 0 0; }
+  to { background-position: 24px 24px, 0 0, 0 0, 48px 48px, 48px 48px; }
+}
+
+/* ==========================================================================
+   Opções de layout dentro do cartão (variantes.js): setas em losango, nome
+   da opção em monoespaçada e losangos pequenos, no padrão do carrossel
+   ========================================================================== */
+.variantes__nome {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--t-accent, var(--c-link));
+}
+.variantes {
+  position: relative;
+  z-index: 2; /* acima do link que cobre o cartão */
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--s-3);
+}
+.variantes .carrossel-nav__btn { width: 32px; height: 32px; flex: none; }
+.variantes .carrossel-nav__btn .icon { width: 15px; height: 15px; }
+.variantes__rotulo { display: none; }
+.variantes__bolinhas { display: inline-flex; }
+.variantes__bolinha {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.variantes__bolinha::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  box-shadow: inset 0 0 0 1.5px var(--t-accent, var(--c-link));
+  transform: rotate(45deg);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.variantes__bolinha[aria-pressed="true"]::before {
+  background: var(--t-accent, var(--c-link));
+  transform: rotate(45deg) scale(1.3);
+}
+.variantes__bolinha:focus-visible { outline: 2px solid var(--focus, #0a72e0); outline-offset: -6px; }
+
+@media (min-width: 600px) {
+  .variantes__nome { display: none; }
+  .variantes { margin-top: auto; padding-top: var(--s-4); }
+  .tem-variantes .model-item__actions { margin-top: 0; }
+  .variantes__rotulo {
+    display: block;
+    min-width: 9ch;
+    padding: 0 4px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--t-accent, var(--c-link));
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .variantes__bolinha::before { transition: none; }
+}
+
+/* ==========================================================================
+   "Ver demonstração | Detalhes": os dois em azul, lado a lado, separados por
+   um traço vertical (a partir de 600; no celular, Detalhes fica embaixo)
+   ========================================================================== */
+.theme-gsa .model-item__actions .model-item__details {
+  color: var(--t-accent, var(--c-link));
+  font-weight: 600;
+}
+@media (min-width: 600px) {
+  .theme-gsa .model-item__actions {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0;
+  }
+  .theme-gsa .model-item__actions .model-item__demo { white-space: nowrap; }
+  .theme-gsa .model-item__actions .model-item__details {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-left: clamp(8px, 1.1vw, var(--s-4));
+    padding-left: clamp(8px, 1.1vw, var(--s-4));
+    white-space: nowrap;
+    font-size: var(--fs-small);
+    text-decoration-line: none;
+  }
+  .theme-gsa .model-item__actions .model-item__details::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 20px;
+    margin-top: -10px;
+    border-left: 1px solid var(--t-line-accent, rgba(0, 151, 255, 0.45));
+  }
+  .theme-gsa .model-item__actions .model-item__details:hover { text-decoration-line: underline; }
+}

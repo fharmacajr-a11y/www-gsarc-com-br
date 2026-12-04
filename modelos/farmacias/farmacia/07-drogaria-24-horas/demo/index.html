@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drogaria Plantão do Bairro | Drogaria 24 horas</title>
+    <meta name="description" content="Demonstração fictícia de site de drogaria 24 horas: horário em destaque, serviços do plantão, equipe, localização e dúvidas frequentes." />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#0b1424" />
+    <link rel="icon" type="image/svg+xml" href="assets/img/logo-plantao.svg" />
+    <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="assets/img/fotos/plantao-capa-movel-750x1000.webp" media="(max-width: 699px)" />
+    <link rel="stylesheet" href="assets/css/demo.css?v=plantao-20261204" />
+    <link rel="stylesheet" href="assets/css/plantao.css?v=plantao-20261204" />
+  </head>
+  <body data-hours='{"0": "24h", "1": "24h", "2": "24h", "3": "24h", "4": "24h", "5": "24h", "6": "24h"}'>
+    <script src="/assets/js/demo-bar.js"></script>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <p class="topbar__item topbar__hide-md"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span>Aberta 24 horas, todos os dias</span></p>
+        <div class="topbar__links"><a class="topbar__item topbar__hide-sm" href="#localizacao" data-acao="rota"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Av. Central, 2400 · Vila Aurora</a><a class="topbar__item" href="#localizacao" data-acao="ligar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></svg>(00) 3000-2424</a></div>
+      </div>
+    </div>
+    <header class="header" data-header>
+      <div class="container header__inner">
+        <a class="brand" href="./" aria-label="Drogaria Plantão do Bairro, página inicial"><img src="assets/img/logo-plantao.svg" alt="" width="44" height="44" /><span class="brand__name">Plantão do Bairro<small>Drogaria 24 horas</small></span></a>
+        <nav class="nav" aria-label="Menu principal">
+          <a href="#servicos">Serviços</a>
+          <a href="#equipe">Equipe</a>
+          <a href="#horarios">Horários</a>
+          <a href="#localizacao">Localização</a>
+          <a href="#duvidas">Dúvidas</a>
+        </nav>
+        <div class="header__actions">
+          <a class="btn btn--primary header__cta" href="#localizacao" data-acao="ligar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></svg>Ligar agora</a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movel" data-menu-btn>
+            <span class="menu-btn__bars" aria-hidden="true"></span><span class="menu-btn__label">Menu</span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu" id="menu-movel" data-menu hidden>
+        <nav class="container mobile-menu__inner" aria-label="Menu móvel">
+          <a href="#servicos">Serviços</a>
+          <a href="#equipe">Equipe</a>
+          <a href="#horarios">Horários</a>
+          <a href="#localizacao">Localização</a>
+          <a href="#duvidas">Dúvidas</a>
+          <a class="btn btn--primary btn--block" href="#localizacao" data-acao="ligar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></svg>Ligar agora</a>
+        </nav>
+      </div>
+    </header>
+    <main id="conteudo">
+      <section class="capa" id="inicio" aria-labelledby="inicio-titulo">
+        <picture class="capa__foto">
+          <source media="(max-width: 699px)" srcset="assets/img/fotos/plantao-capa-movel-750x1000.webp" width="750" height="1000" />
+          <img src="assets/img/fotos/plantao-capa-1920x800.webp" srcset="assets/img/fotos/plantao-capa-1280x533.webp 1280w, assets/img/fotos/plantao-capa-1920x800.webp 1920w" sizes="100vw" alt="Fachada da drogaria à noite, com a cruz verde iluminada" width="1920" height="800" fetchpriority="high" decoding="async" />
+        </picture>
+        <div class="container capa__conteudo">
+          <p class="capa__marca">Drogaria Plantão do Bairro</p>
+          <h1 id="inicio-titulo">Drogaria 24 horas</h1>
+          <p class="capa__status"><span class="capa__ponto" aria-hidden="true"></span><span><strong>Aberta agora</strong> · 24 horas, todos os dias</span></p>
+          <p class="capa__lead">Remédio, curativo e orientação do farmacêutico a qualquer hora, inclusive em domingos e feriados.</p>
+          <div class="capa__acoes">
+            <a class="btn btn--accent btn--lg" href="#localizacao" data-acao="ligar" aria-label="Ligar para a drogaria: (00) 3000-2424"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></svg>Ligar</a>
+            <a class="btn btn--light btn--lg" href="#localizacao" data-acao="rota"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Como chegar</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="servicos" aria-labelledby="servicos-titulo">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Serviços do plantão</p>
+            <h2 id="servicos-titulo">O que você encontra a qualquer hora</h2>
+            <p class="lead">De dia ou de madrugada, o atendimento é o mesmo: farmacêutico na loja e estoque para as urgências.</p>
+          </div>
+          <ul class="plantao-servicos"><li class="plantao-servico"><svg class="ico plantao-servico__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><h3>Farmacêutico a noite toda</h3><p>Sempre tem um farmacêutico na loja para orientar sobre o remédio, a dose e as interações.</p></li><li class="plantao-servico"><svg class="ico plantao-servico__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20V4h5a4 4 0 0 1 0 8H6"/><path d="M10 12l8 8M18 12l-8 8"/></svg><h3>Receita de urgência</h3><p>Saiu do pronto-socorro de madrugada? Trazemos o remédio da receita na hora, inclusive antibióticos.</p></li><li class="plantao-servico"><svg class="ico plantao-servico__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M10.5 10.5h.01M13.5 13.5h.01M10.5 13.5h.01M13.5 10.5h.01"/></svg><h3>Curativos e primeiros socorros</h3><p>Gaze, soro, antisséptico e curativos para pequenos cortes e queimaduras, com orientação.</p></li><li class="plantao-servico"><svg class="ico plantao-servico__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/><path d="M7.5 12h2.5l1.2-2 1.6 4 1.2-2h2.5"/></svg><h3>Pressão e glicemia</h3><p>Aferição de pressão e teste de glicemia a qualquer hora, sem agendamento.</p></li><li class="plantao-servico"><svg class="ico plantao-servico__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M10.2 8.5h.01M13.8 8.5h.01M10.5 11a2.2 2.2 0 0 0 3 0"/><path d="M7 20c.8-2.4 2.7-3.6 5-3.6s4.2 1.2 5 3.6"/></svg><h3>Bebê e higiene</h3><p>Fraldas, leite, termômetro e antitérmico infantil para a emergência da madrugada.</p></li><li class="plantao-servico"><svg class="ico plantao-servico__ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18M8 16h3"/><path d="M15 8h2"/></svg><h3>Janela de plantão</h3><p>Das 23h às 6h, o atendimento é pela janela iluminada na lateral da loja, com mais segurança.</p></li></ul>
+        </div>
+      </section>
+
+      <section class="section section--soft" id="equipe" aria-labelledby="equipe-titulo">
+        <div class="container split">
+          <figure class="split__media equipe__foto">
+            <img src="assets/img/fotos/plantao-equipe-960x1200.webp" srcset="assets/img/fotos/plantao-equipe-560x700.webp 560w, assets/img/fotos/plantao-equipe-960x1200.webp 960w" sizes="(min-width: 960px) 460px, 92vw" alt="Farmacêutica de jaleco branco no corredor da drogaria" width="960" height="1200" loading="lazy" decoding="async" />
+          </figure>
+          <div class="split__copy">
+            <p class="eyebrow">Equipe</p>
+            <h2 id="equipe-titulo">Três turnos, sempre com farmacêutico</h2>
+            <p>A equipe se reveza para que a loja nunca fique sem um farmacêutico. Quem chega de madrugada é atendido com a mesma calma de quem passa à tarde.</p>
+            <ul class="turnos" aria-label="Turnos da equipe"><li><span class="turno__quando"><strong>Manhã</strong><span>7h às 15h</span></span><span class="turno__quem"><strong>Dra. Helena Duarte</strong><span>Farmacêutica responsável · CRF 00000</span></span></li><li><span class="turno__quando"><strong>Tarde e noite</strong><span>15h às 23h</span></span><span class="turno__quem"><strong>Dr. Rafael Moreira</strong><span>Farmacêutico · CRF 00000</span></span></li><li><span class="turno__quando"><strong>Madrugada</strong><span>23h às 7h</span></span><span class="turno__quem"><strong>Dra. Camila Nunes</strong><span>Farmacêutica · CRF 00000</span></span></li></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section horarios" id="horarios" aria-labelledby="horarios-titulo">
+        <div class="container horarios__grid">
+          <div class="horarios__destaque">
+            <p class="eyebrow">Horários</p>
+            <h2 id="horarios-titulo"><span class="horarios__24">24h</span> <span>todos os dias do ano</span></h2>
+            <p class="lead">Não fechamos nos domingos, feriados nem nas festas de fim de ano.</p>
+          </div>
+          <div class="horarios__tabela">
+            <dl class="hours"><div data-day="1,2,3,4,5"><dt>Segunda a sexta</dt><dd>24 horas</dd></div><div data-day="6"><dt>Sábado</dt><dd>24 horas</dd></div><div data-day="0"><dt>Domingo e feriados</dt><dd>24 horas</dd></div></dl>
+            <ul class="horarios__notas">
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18M8 16h3"/><path d="M15 8h2"/></svg><span><strong>Janela de plantão</strong> das 23h às 6h, na lateral da loja</span></li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1"/><circle cx="16.5" cy="16" r="1"/></svg><span><strong>Entrega no bairro</strong> das 7h às 23h</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--soft" id="localizacao" aria-labelledby="localizacao-titulo">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Localização</p>
+            <h2 id="localizacao-titulo">Na avenida principal, fácil de achar à noite</h2>
+            <p class="lead">Em frente à Praça da Matriz, com a cruz verde acesa a noite toda.</p>
+          </div>
+          <div class="local">
+            <div class="local__mapa mapa">
+              <svg class="mapa__svg" viewBox="0 0 640 400" role="img" aria-label="Mapa ilustrativo: a drogaria fica na Av. Central, esquina com a Rua das Flores">
+            <rect width="640" height="400" fill="#e9eef5"/>
+            <path d="M0 270h640M0 120h640" stroke="#fff" stroke-width="26"/>
+            <path d="M170 0v400M430 0v400" stroke="#fff" stroke-width="20"/>
+            <path d="M0 270h640" stroke="#d3dcea" stroke-width="2" stroke-dasharray="14 12"/>
+            <rect x="200" y="150" width="200" height="90" rx="8" fill="#dce7d9"/>
+            <rect x="465" y="150" width="140" height="90" rx="8" fill="#d9e1ec"/>
+            <rect x="20" y="150" width="120" height="90" rx="8" fill="#d9e1ec"/>
+            <rect x="465" y="300" width="140" height="80" rx="8" fill="#d9e1ec"/>
+            <rect x="20" y="20" width="120" height="74" rx="8" fill="#d9e1ec"/>
+            <text x="300" y="200" text-anchor="middle" font-family="Barlow, sans-serif" font-size="15" fill="#5d7a5a">Praça da Matriz</text>
+            <text x="560" y="262" text-anchor="end" font-family="Barlow, sans-serif" font-size="14" font-weight="600" fill="#6b7a90">Av. Central</text>
+            <text x="440" y="60" font-family="Barlow, sans-serif" font-size="14" font-weight="600" fill="#6b7a90" transform="rotate(90 440 60)">Rua das Flores</text>
+            <path class="mapa__rota" d="M40 120H170V270H430" fill="none" stroke="#0f7a3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 12"/>
+            <circle cx="40" cy="120" r="9" fill="#fff" stroke="#0b1424" stroke-width="4"/>
+            <g transform="translate(430 270)"><circle r="26" fill="#3ee07f" opacity=".28"/><path d="M0 4s-16-14-16-26a16 16 0 0 1 32 0C16-10 0 4 0 4z" fill="#0b1424" transform="translate(0 -6)"/><circle cy="-28" r="6" fill="#3ee07f"/></g>
+          </svg>
+              <p class="mapa__nota">Mapa ilustrativo</p>
+            </div>
+            <div class="visit__card local__card">
+              <ul class="address">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><strong>Av. Central, 2400</strong><span>Vila Aurora · Cidade Exemplo</span></span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></svg><span><strong>(00) 3000-2424</strong><span>Telefone 24 horas</span></span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-2z"/></svg><span><strong>(00) 90000-2424</strong><span>WhatsApp para dúvidas e entregas</span></span></li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="16" r="1"/><circle cx="16.5" cy="16" r="1"/></svg><span><strong>Estacionamento iluminado</strong><span>Vagas na frente da loja</span></span></li>
+              </ul>
+              <div class="visit__actions local__acoes">
+                <a class="btn btn--primary btn--lg" href="#localizacao" data-acao="ligar" aria-label="Ligar para a drogaria: (00) 3000-2424"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></svg>Ligar</a>
+                <a class="btn btn--ghost btn--lg" href="#localizacao" data-acao="rota"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Como chegar</a>
+              </div>
+              <p class="local__aviso">Endereço e telefones ilustrativos.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="duvidas" aria-labelledby="duvidas-titulo">
+        <div class="container faq-wrap">
+          <div>
+            <p class="eyebrow">Dúvidas</p>
+            <h2 id="duvidas-titulo">Perguntas frequentes</h2>
+            <p class="lead">Não achou a sua resposta? Ligue: atendemos a qualquer hora.</p>
+          </div>
+          <div class="faq"><details><summary>Vocês abrem mesmo em domingos e feriados?</summary><p>Sim. A loja funciona 24 horas por dia, todos os dias do ano, incluindo Natal, Ano-Novo e Carnaval.</p></details><details><summary>Por que de madrugada o atendimento é pela janela?</summary><p>Das 23h às 6h, a porta fica fechada e o atendimento é pela janela de plantão, na lateral da loja. É mais seguro para você e para a equipe, e o farmacêutico continua atendendo normalmente.</p></details><details><summary>Consigo comprar antibiótico de madrugada?</summary><p>Sim, com a receita. Antibióticos e medicamentos controlados exigem a receita original, que fica retida conforme as regras da Anvisa.</p></details><details><summary>Vocês entregam à noite?</summary><p>Entregamos no bairro das 7h às 23h. De madrugada, a retirada é na janela de plantão.</p></details><details><summary>Tem estacionamento?</summary><p>Tem vagas na frente da loja, com iluminação a noite toda e câmeras.</p></details></div>
+        </div>
+      </section>
+
+      <section class="cta-band" id="contato" aria-labelledby="contato-titulo">
+        <div class="container cta-band__inner">
+          <div>
+            <h2 id="contato-titulo">Precisa de alguma coisa agora?</h2>
+            <p>Estamos abertos. Ligue antes para confirmar se temos o remédio.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn--accent btn--lg" href="#localizacao" data-acao="ligar" aria-label="Ligar para a drogaria: (00) 3000-2424"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></svg>Ligar</a>
+            <a class="btn btn--light btn--lg" href="#localizacao" data-acao="rota"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Como chegar</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container footer__grid">
+        <div>
+          <a class="brand" href="./" aria-label="Drogaria Plantão do Bairro, página inicial"><img src="assets/img/logo-plantao.svg" alt="" width="44" height="44" /><span class="brand__name">Plantão do Bairro<small>Drogaria 24 horas</small></span></a>
+          <p class="footer__about">Drogaria aberta 24 horas, com farmacêutico em todos os turnos e atendimento pela janela de plantão na madrugada.</p>
+        </div>
+        <div><h2>Navegação</h2><ul><li><a href="#servicos">Serviços</a></li><li><a href="#equipe">Equipe</a></li><li><a href="#horarios">Horários</a></li><li><a href="#localizacao">Localização</a></li><li><a href="#duvidas">Dúvidas</a></li></ul></div>
+        <div><h2>Contato</h2><ul class="footer__contact"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></svg><span>(00) 3000-2424</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-2z"/></svg><span>(00) 90000-2424</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Av. Central, 2400, Vila Aurora</span></li></ul></div>
+        <div><h2>Horário</h2><ul><li>Todos os dias: 24 horas</li><li>Janela de plantão: 23h às 6h</li><li>Entrega: 7h às 23h</li></ul></div>
+      </div>
+      <div class="container footer__legal"><div class="legal"><p><strong>Farmacêutica responsável:</strong> Dra. Helena Duarte · CRF 00000</p><p>Drogaria Plantão do Bairro Ltda. · CNPJ 00.000.000/0001-00 · Licença sanitária nº 000000/2026</p><p>Em caso de dúvida, procure o farmacêutico. Imagens meramente ilustrativas.</p></div></div>
+      <div class="container"><div class="footer__bottom">
+        <span>© <span data-year>2026</span> Drogaria Plantão do Bairro. Todos os direitos reservados.</span>
+        <span>Empresa fictícia, com telefone e endereço ilustrativos: demonstração do modelo Drogaria 24 horas da GSA. <a href="/modelos/farmacias/farmacia/07-drogaria-24-horas/">Voltar para a GSA</a></span>
+      </div></div>
+    </footer>
+
+    <dialog class="acao" id="acao" aria-labelledby="acao-titulo">
+      <div class="acao__topo">
+        <p class="acao__selo">Demonstração</p>
+        <button class="acao__fechar" type="button" data-acao-fechar aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="acao__corpo" data-acao-painel="ligar" hidden>
+        <div class="chamada" aria-hidden="true">
+          <span class="chamada__anel"></span>
+          <span class="chamada__icone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A17 17 0 0 1 4.5 5a2 2 0 0 1 2-2z"/></svg></span>
+        </div>
+        <h2 class="acao__titulo" id="acao-titulo-ligar">Ligando para a Plantão do Bairro</h2>
+        <p class="acao__numero">(00) 3000-2424</p>
+        <p class="acao__texto">No site de verdade, este botão abre o discador do celular com o número da drogaria já digitado. No computador, mostra o número para ligar.</p>
+      </div>
+      <div class="acao__corpo" data-acao-painel="rota" hidden>
+        <div class="rota-mini"><svg class="mapa__svg rota-mini__svg" viewBox="0 0 640 400" aria-hidden="true">
+            <rect width="640" height="400" fill="#e9eef5"/>
+            <path d="M0 270h640M0 120h640" stroke="#fff" stroke-width="26"/>
+            <path d="M170 0v400M430 0v400" stroke="#fff" stroke-width="20"/>
+            <path d="M0 270h640" stroke="#d3dcea" stroke-width="2" stroke-dasharray="14 12"/>
+            <rect x="200" y="150" width="200" height="90" rx="8" fill="#dce7d9"/>
+            <rect x="465" y="150" width="140" height="90" rx="8" fill="#d9e1ec"/>
+            <rect x="20" y="150" width="120" height="90" rx="8" fill="#d9e1ec"/>
+            <rect x="465" y="300" width="140" height="80" rx="8" fill="#d9e1ec"/>
+            <rect x="20" y="20" width="120" height="74" rx="8" fill="#d9e1ec"/>
+            <text x="300" y="200" text-anchor="middle" font-family="Barlow, sans-serif" font-size="15" fill="#5d7a5a">Praça da Matriz</text>
+            <text x="560" y="262" text-anchor="end" font-family="Barlow, sans-serif" font-size="14" font-weight="600" fill="#6b7a90">Av. Central</text>
+            <text x="440" y="60" font-family="Barlow, sans-serif" font-size="14" font-weight="600" fill="#6b7a90" transform="rotate(90 440 60)">Rua das Flores</text>
+            <path class="mapa__rota" d="M40 120H170V270H430" fill="none" stroke="#0f7a3d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 12"/>
+            <circle cx="40" cy="120" r="9" fill="#fff" stroke="#0b1424" stroke-width="4"/>
+            <g transform="translate(430 270)"><circle r="26" fill="#3ee07f" opacity=".28"/><path d="M0 4s-16-14-16-26a16 16 0 0 1 32 0C16-10 0 4 0 4z" fill="#0b1424" transform="translate(0 -6)"/><circle cy="-28" r="6" fill="#3ee07f"/></g>
+          </svg></div>
+        <h2 class="acao__titulo" id="acao-titulo-rota">Rota até a drogaria</h2>
+        <ol class="rota-passos">
+          <li><span><strong>6 min</strong> de carro · 2,1 km</span></li>
+          <li><span>Siga pela Rua das Flores até a Av. Central</span></li>
+          <li><span>Vire à esquerda: a drogaria fica em frente à praça</span></li>
+        </ol>
+        <p class="acao__texto">No site de verdade, este botão abre o Google Maps ou o Waze com a rota a partir de onde o cliente está.</p>
+      </div>
+      <button class="btn btn--primary btn--block acao__ok" type="button" data-acao-fechar>Entendi</button>
+    </dialog>
+    <script src="assets/js/demo.js?v=plantao-20261204" defer></script>
+  </body>
+</html>
