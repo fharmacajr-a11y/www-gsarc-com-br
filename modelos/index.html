@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=JetBrains+Mono:wght@500;600&display=swap">
     <link rel="stylesheet" href="/assets/css/pages/home.css?v=20261204">
     <link rel="stylesheet" href="/assets/css/pages/modelos.css?v=20261204">
-    <link rel="stylesheet" href="/assets/css/pages/modelos-tema.css?v=20261204">
+    <link rel="stylesheet" href="/assets/css/pages/modelos-tema.css?v=20261204b">
     <script>
       /* tema do site (home e modelos): claro por padrão; a escolha do botão fica guardada (antes de desenhar, sem piscar) */
       (function () {
@@ -259,7 +259,7 @@
           <p class="filter-label label-caps filtro__label" id="filtro-titulo">Tipo de empresa</p>
         </div>
         <div class="filter-bar filtro__barra" data-filtro-barra>
-          <div class="container">
+          <div class="container filtro__linha">
             <div class="chips filtro__chips" role="group" aria-labelledby="filtro-titulo" data-filtro-chips>
               <button class="chip" type="button" aria-pressed="true" data-filter="todos" data-result="16 modelos">Todos <span class="chip__count">16<span class="visually-hidden"> modelos</span></span></button>
               <button class="chip" type="button" aria-pressed="false" data-filter="farmacias" data-result="6 modelos para farmácias e drogarias">Farmácias <span class="chip__count">6<span class="visually-hidden"> modelos</span></span></button>
@@ -269,18 +269,22 @@
               <button class="chip" type="button" aria-pressed="false" data-filter="outras-empresas" data-result="1 modelo para outras empresas">Outras empresas <span class="chip__count">1<span class="visually-hidden"> modelo</span></span></button>
             </div>
             <div class="filtro__formatos">
-              <p class="filtro__formato-label" id="formatos-titulo">Formato do site</p>
-              <div class="chips filtro__chips filtro__chips--formatos" role="group" aria-labelledby="formatos-titulo" data-filtro-formatos>
-                <button class="chip" type="button" aria-pressed="true" data-formato-filtro="todos">Todos os formatos</button>
-                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="one-page">One Page</button>
-                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="institucional">Institucional</button>
-                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="ofertas">Ofertas</button>
-                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="loja-virtual">Loja virtual</button>
-                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="catalogo-b2b">Catálogo B2B</button>
-                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="delivery">Delivery</button>
-                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="unidades">Busca de lojas</button>
-                <button class="chip" type="button" aria-pressed="false" data-formato-filtro="manipulacao">Manipulação</button>
-              </div>
+              <details class="formato-menu" data-formato-menu>
+                <summary class="formato-menu__toggle"><span class="formato-menu__rotulo" id="formatos-titulo">Formato</span> <span class="formato-menu__atual" data-formato-atual>Todos</span><svg class="icon formato-menu__seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></summary>
+                <div class="formato-menu__painel">
+                  <div class="formato-menu__lista" role="group" aria-labelledby="formatos-titulo" data-filtro-formatos>
+                    <button class="formato-menu__item" type="button" aria-pressed="true" data-formato-filtro="todos">Todos os formatos</button>
+                    <button class="formato-menu__item" type="button" aria-pressed="false" data-formato-filtro="one-page">One Page</button>
+                    <button class="formato-menu__item" type="button" aria-pressed="false" data-formato-filtro="institucional">Institucional</button>
+                    <button class="formato-menu__item" type="button" aria-pressed="false" data-formato-filtro="ofertas">Ofertas</button>
+                    <button class="formato-menu__item" type="button" aria-pressed="false" data-formato-filtro="loja-virtual">Loja virtual</button>
+                    <button class="formato-menu__item" type="button" aria-pressed="false" data-formato-filtro="catalogo-b2b">Catálogo B2B</button>
+                    <button class="formato-menu__item" type="button" aria-pressed="false" data-formato-filtro="delivery">Delivery</button>
+                    <button class="formato-menu__item" type="button" aria-pressed="false" data-formato-filtro="unidades">Busca de lojas</button>
+                    <button class="formato-menu__item" type="button" aria-pressed="false" data-formato-filtro="manipulacao">Manipulação</button>
+                  </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>
@@ -321,8 +325,8 @@
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                       <picture>
-                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/farmacia/02-institucional/preview-mobile.webp" width="585" height="1170">
-                        <img src="/modelos/farmacias/farmacia/02-institucional/preview.webp" alt="Tela da demonstração do modelo Farmácia Institucional" width="1280" height="800" loading="eager" fetchpriority="high" decoding="async">
+                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/farmacia/02-institucional/preview-mobile.webp?v=20261204" width="585" height="1170">
+                        <img src="/modelos/farmacias/farmacia/02-institucional/preview.webp?v=20261204" alt="Tela da demonstração do modelo Farmácia Institucional" width="1280" height="800" loading="eager" fetchpriority="high" decoding="async">
                       </picture>
                     </div>
                   </div>
@@ -341,8 +345,8 @@
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                       <picture>
-                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/farmacia/03-ofertas/preview-mobile.webp" width="585" height="1170">
-                        <img src="/modelos/farmacias/farmacia/03-ofertas/preview.webp" alt="Tela da demonstração do modelo Farmácia com Ofertas" width="1280" height="800" loading="eager" fetchpriority="high" decoding="async">
+                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/farmacia/03-ofertas/preview-mobile.webp?v=20261204" width="585" height="1170">
+                        <img src="/modelos/farmacias/farmacia/03-ofertas/preview.webp?v=20261204" alt="Tela da demonstração do modelo Farmácia com Ofertas" width="1280" height="800" loading="eager" fetchpriority="high" decoding="async">
                       </picture>
                     </div>
                   </div>
@@ -361,8 +365,8 @@
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                       <picture>
-                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/farmacia/04-catalogo/preview-mobile.webp" width="585" height="1170">
-                        <img src="/modelos/farmacias/farmacia/04-catalogo/preview.webp" alt="Tela da demonstração do modelo Farmácia com Catálogo" width="1280" height="800" loading="lazy" decoding="async">
+                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/farmacia/04-catalogo/preview-mobile.webp?v=20261204" width="585" height="1170">
+                        <img src="/modelos/farmacias/farmacia/04-catalogo/preview.webp?v=20261204" alt="Tela da demonstração do modelo Farmácia com Catálogo" width="1280" height="800" loading="lazy" decoding="async">
                       </picture>
                     </div>
                   </div>
@@ -381,8 +385,8 @@
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                       <picture>
-                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/farmacia/05-delivery-assistido/preview-mobile.webp" width="585" height="1170">
-                        <img src="/modelos/farmacias/farmacia/05-delivery-assistido/preview.webp" alt="Tela da demonstração do modelo Delivery Assistido" width="1280" height="800" loading="lazy" decoding="async">
+                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/farmacia/05-delivery-assistido/preview-mobile.webp?v=20261204" width="585" height="1170">
+                        <img src="/modelos/farmacias/farmacia/05-delivery-assistido/preview.webp?v=20261204" alt="Tela da demonstração do modelo Delivery Assistido" width="1280" height="800" loading="lazy" decoding="async">
                       </picture>
                     </div>
                   </div>
@@ -401,8 +405,8 @@
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                       <picture>
-                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/farmacia/06-manipulacao/preview-mobile.webp" width="585" height="1170">
-                        <img src="/modelos/farmacias/farmacia/06-manipulacao/preview.webp" alt="Tela da demonstração do modelo Farmácia de Manipulação" width="1280" height="800" loading="lazy" decoding="async">
+                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/farmacia/06-manipulacao/preview-mobile.webp?v=20261204" width="585" height="1170">
+                        <img src="/modelos/farmacias/farmacia/06-manipulacao/preview.webp?v=20261204" alt="Tela da demonstração do modelo Farmácia de Manipulação" width="1280" height="800" loading="lazy" decoding="async">
                       </picture>
                     </div>
                   </div>
@@ -432,8 +436,8 @@
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                       <picture>
-                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/drogaria-rede/01-institucional-rede/preview-mobile.webp" width="585" height="1170">
-                        <img src="/modelos/farmacias/drogaria-rede/01-institucional-rede/preview.webp" alt="Tela da demonstração do modelo Rede Institucional" width="1280" height="800" loading="lazy" decoding="async">
+                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/drogaria-rede/01-institucional-rede/preview-mobile.webp?v=20261204" width="585" height="1170">
+                        <img src="/modelos/farmacias/drogaria-rede/01-institucional-rede/preview.webp?v=20261204" alt="Tela da demonstração do modelo Rede Institucional" width="1280" height="800" loading="lazy" decoding="async">
                       </picture>
                     </div>
                   </div>
@@ -452,8 +456,8 @@
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                       <picture>
-                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/drogaria-rede/02-rede-com-unidades/preview-mobile.webp" width="585" height="1170">
-                        <img src="/modelos/farmacias/drogaria-rede/02-rede-com-unidades/preview.webp" alt="Tela da demonstração do modelo Rede com Unidades" width="1280" height="800" loading="lazy" decoding="async">
+                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/drogaria-rede/02-rede-com-unidades/preview-mobile.webp?v=20261204" width="585" height="1170">
+                        <img src="/modelos/farmacias/drogaria-rede/02-rede-com-unidades/preview.webp?v=20261204" alt="Tela da demonstração do modelo Rede com Unidades" width="1280" height="800" loading="lazy" decoding="async">
                       </picture>
                     </div>
                   </div>
@@ -472,8 +476,8 @@
                     <div class="browser">
                       <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                       <picture>
-                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/drogaria-rede/03-rede-com-ofertas/preview-mobile.webp" width="585" height="1170">
-                        <img src="/modelos/farmacias/drogaria-rede/03-rede-com-ofertas/preview.webp" alt="Tela da demonstração do modelo Rede com Ofertas" width="1280" height="800" loading="lazy" decoding="async">
+                        <source media="(max-width: 599px)" srcset="/modelos/farmacias/drogaria-rede/03-rede-com-ofertas/preview-mobile.webp?v=20261204" width="585" height="1170">
+                        <img src="/modelos/farmacias/drogaria-rede/03-rede-com-ofertas/preview.webp?v=20261204" alt="Tela da demonstração do modelo Rede com Ofertas" width="1280" height="800" loading="lazy" decoding="async">
                       </picture>
                     </div>
                   </div>
@@ -504,8 +508,8 @@
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                         <picture>
-                          <source media="(max-width: 599px)" srcset="/modelos/farmacias/distribuidora/01-institucional-b2b/preview-mobile.webp" width="585" height="1170">
-                          <img src="/modelos/farmacias/distribuidora/01-institucional-b2b/preview.webp" alt="Tela da demonstração do modelo Distribuidora B2B Institucional" width="1280" height="800" loading="lazy" decoding="async">
+                          <source media="(max-width: 599px)" srcset="/modelos/farmacias/distribuidora/01-institucional-b2b/preview-mobile.webp?v=20261204" width="585" height="1170">
+                          <img src="/modelos/farmacias/distribuidora/01-institucional-b2b/preview.webp?v=20261204" alt="Tela da demonstração do modelo Distribuidora B2B Institucional" width="1280" height="800" loading="lazy" decoding="async">
                         </picture>
                       </div>
                     </div>
@@ -524,8 +528,8 @@
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                         <picture>
-                          <source media="(max-width: 599px)" srcset="/modelos/farmacias/distribuidora/02-catalogo-b2b-sem-precos/preview-mobile.webp" width="585" height="1170">
-                          <img src="/modelos/farmacias/distribuidora/02-catalogo-b2b-sem-precos/preview.webp" alt="Tela da demonstração do modelo Catálogo B2B sem Preços" width="1280" height="800" loading="lazy" decoding="async">
+                          <source media="(max-width: 599px)" srcset="/modelos/farmacias/distribuidora/02-catalogo-b2b-sem-precos/preview-mobile.webp?v=20261204" width="585" height="1170">
+                          <img src="/modelos/farmacias/distribuidora/02-catalogo-b2b-sem-precos/preview.webp?v=20261204" alt="Tela da demonstração do modelo Catálogo B2B sem Preços" width="1280" height="800" loading="lazy" decoding="async">
                         </picture>
                       </div>
                     </div>
@@ -544,8 +548,8 @@
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                         <picture>
-                          <source media="(max-width: 599px)" srcset="/modelos/distribuidoras/01-onepage/preview-mobile.webp" width="585" height="1170">
-                          <img src="/modelos/distribuidoras/01-onepage/preview.webp" alt="Tela da demonstração do modelo Distribuidora OnePage" width="1280" height="800" loading="lazy" decoding="async">
+                          <source media="(max-width: 599px)" srcset="/modelos/distribuidoras/01-onepage/preview-mobile.webp?v=20261204" width="585" height="1170">
+                          <img src="/modelos/distribuidoras/01-onepage/preview.webp?v=20261204" alt="Tela da demonstração do modelo Distribuidora OnePage" width="1280" height="800" loading="lazy" decoding="async">
                         </picture>
                       </div>
                     </div>
@@ -564,8 +568,8 @@
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                         <picture>
-                          <source media="(max-width: 599px)" srcset="/modelos/distribuidoras/02-catalogo-b2b/preview-mobile.webp" width="585" height="1170">
-                          <img src="/modelos/distribuidoras/02-catalogo-b2b/preview.webp" alt="Tela da demonstração do modelo Catálogo B2B" width="1280" height="800" loading="lazy" decoding="async">
+                          <source media="(max-width: 599px)" srcset="/modelos/distribuidoras/02-catalogo-b2b/preview-mobile.webp?v=20261204" width="585" height="1170">
+                          <img src="/modelos/distribuidoras/02-catalogo-b2b/preview.webp?v=20261204" alt="Tela da demonstração do modelo Catálogo B2B" width="1280" height="800" loading="lazy" decoding="async">
                         </picture>
                       </div>
                     </div>
@@ -595,8 +599,8 @@
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                         <picture>
-                          <source media="(max-width: 599px)" srcset="/modelos/transportadoras/01-onepage/preview-mobile.webp" width="585" height="1170">
-                          <img src="/modelos/transportadoras/01-onepage/preview.webp" alt="Tela da demonstração do modelo Transportadora OnePage" width="1280" height="800" loading="lazy" decoding="async">
+                          <source media="(max-width: 599px)" srcset="/modelos/transportadoras/01-onepage/preview-mobile.webp?v=20261204" width="585" height="1170">
+                          <img src="/modelos/transportadoras/01-onepage/preview.webp?v=20261204" alt="Tela da demonstração do modelo Transportadora OnePage" width="1280" height="800" loading="lazy" decoding="async">
                         </picture>
                       </div>
                     </div>
@@ -615,8 +619,8 @@
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                         <picture>
-                          <source media="(max-width: 599px)" srcset="/modelos/transportadoras/02-institucional/preview-mobile.webp" width="585" height="1170">
-                          <img src="/modelos/transportadoras/02-institucional/preview.webp" alt="Tela da demonstração do modelo Transportadora Institucional" width="1280" height="800" loading="lazy" decoding="async">
+                          <source media="(max-width: 599px)" srcset="/modelos/transportadoras/02-institucional/preview-mobile.webp?v=20261204" width="585" height="1170">
+                          <img src="/modelos/transportadoras/02-institucional/preview.webp?v=20261204" alt="Tela da demonstração do modelo Transportadora Institucional" width="1280" height="800" loading="lazy" decoding="async">
                         </picture>
                       </div>
                     </div>
@@ -648,8 +652,8 @@
                       <div class="browser">
                         <div class="browser__bar" aria-hidden="true"><span class="browser__dots"><i></i><i></i><i></i></span><span class="browser__url">suaempresa.com.br</span></div>
                         <picture>
-                          <source media="(max-width: 599px)" srcset="/modelos/outras-empresas/01-onepage/preview-mobile.webp" width="585" height="1170">
-                          <img src="/modelos/outras-empresas/01-onepage/preview.webp" alt="Tela da demonstração do modelo Serviços OnePage" width="1280" height="800" loading="lazy" decoding="async">
+                          <source media="(max-width: 599px)" srcset="/modelos/outras-empresas/01-onepage/preview-mobile.webp?v=20261204" width="585" height="1170">
+                          <img src="/modelos/outras-empresas/01-onepage/preview.webp?v=20261204" alt="Tela da demonstração do modelo Serviços OnePage" width="1280" height="800" loading="lazy" decoding="async">
                         </picture>
                       </div>
                     </div>
@@ -775,6 +779,37 @@
     <!-- /gsa:footer -->
     <script src="/assets/js/main.js?v=20261128"></script>
     <script src="/assets/js/modelos.js?v=20261204"></script>
+    <script>
+      /* lista "Formato" do filtro: mostra a escolha atual e fecha ao escolher, ao clicar fora ou com Esc
+         (quem filtra é o modelos.js, pelos botões [data-formato-filtro]) */
+      (function () {
+        var menu = document.querySelector("[data-formato-menu]");
+        if (!menu) return;
+        var toggle = menu.querySelector("summary");
+        var current = menu.querySelector("[data-formato-atual]");
+        var items = Array.prototype.slice.call(menu.querySelectorAll("[data-formato-filtro]"));
+        function sync() {
+          var on = items.filter(function (b) { return b.getAttribute("aria-pressed") === "true"; })[0];
+          var all = !on || on.getAttribute("data-formato-filtro") === "todos";
+          current.textContent = all ? "Todos" : on.textContent;
+          menu.classList.toggle("is-filtrado", !all);
+        }
+        function close(focus) {
+          if (!menu.open) return;
+          menu.open = false;
+          if (focus) toggle.focus();
+        }
+        items.forEach(function (b) {
+          b.addEventListener("click", function () { window.setTimeout(function () { close(true); }, 0); });
+        });
+        document.addEventListener("click", function (e) { if (!menu.contains(e.target)) close(false); });
+        menu.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); close(true); } });
+        if (window.MutationObserver) {
+          new MutationObserver(sync).observe(menu, { subtree: true, attributes: true, attributeFilter: ["aria-pressed"] });
+        }
+        sync();
+      })();
+    </script>
     <script>
       /* botão de tema (claro/escuro), igual ao da home */
       (function () {
