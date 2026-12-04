@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="Sobre a GSA | Divisão de tecnologia da Regularize Consultoria">
     <meta name="twitter:description" content="A GSA é a divisão de tecnologia da Regularize Consultoria. Começou com um sistema para a rotina da Regularize e hoje faz sites, sistemas e aplicativos.">
     <meta name="twitter:image" content="https://gsarc.com.br/assets/img/brand/gsa-og-image.png">
-    <meta name="theme-color" content="#0a1f44">
+    <meta name="theme-color" content="#ffffff" data-theme-color>
     <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
     <!-- gsa:head -->
@@ -31,6 +31,18 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="/assets/css/site.css?v=20261128">
     <link rel="stylesheet" href="/assets/css/pages/sobre.css?v=20261128">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+    <link rel="stylesheet" href="/assets/css/pages/home.css?v=20261204c">
+    <link rel="stylesheet" href="/assets/css/pages/sobre-tema.css?v=20261204">
+    <script>
+      /* tema do site (home e modelos): claro por padrão; a escolha do botão fica guardada (antes de desenhar, sem piscar) */
+      (function () {
+        var t = "light";
+        try { t = localStorage.getItem("gsa-tema") === "dark" ? "dark" : "light"; } catch (e) {}
+        document.documentElement.setAttribute("data-theme", t);
+        if (t === "dark") { var m = document.querySelector("meta[data-theme-color]"); if (m) m.content = "#04060a"; }
+      })();
+    </script>
     <!-- /gsa:head -->
     <script type="application/ld+json">
       {
@@ -59,14 +71,15 @@
       }
     </script>
   </head>
-  <body>
+  <body class="theme-gsa">
     <!-- gsa:shell-top -->
     <div id="topo"></div>
     <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-header" data-header>
       <div class="container site-header__inner">
         <a class="brand" href="/">
-          <img class="brand__logo" src="/assets/img/brand/gsa-logo-vertical.svg" alt="GSA Sites &amp; Apps" width="221" height="68">
+          <img class="brand__logo brand__logo--light" src="/assets/img/brand/gsa-logo-vertical.svg" alt="GSA Sites &amp; Apps" width="221" height="68">
+          <img class="brand__logo brand__logo--dark" src="/assets/img/brand/gsa-logo-vertical-escuro.svg" alt="GSA Sites &amp; Apps" width="221" height="68">
         </a>
         <nav class="site-nav" aria-label="Principal">
           <ul class="site-nav__list">
@@ -78,6 +91,10 @@
           </ul>
         </nav>
         <div class="site-header__actions">
+          <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Tema escuro" title="Trocar para o tema escuro" data-theme-toggle>
+            <svg class="icon theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+            <svg class="icon theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+          </button>
           <a class="btn btn--primary btn--sm site-header__cta" href="/monte-seu-site/" data-nav-link>Pedir orçamento</a>
           <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
             <span class="menu-toggle__label" data-menu-label>Menu</span>
@@ -104,13 +121,21 @@
 
     <main id="conteudo">
       <section class="page-hero page-hero--split page-hero--sobre" aria-labelledby="pagina-titulo">
+        <svg class="page-hero__chevron" viewBox="0 0 120 240" aria-hidden="true" focusable="false"><defs><linearGradient id="sobre-chev-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb0ff" stop-opacity="0"/><stop offset="0.5" stop-color="#3fb0ff" stop-opacity="0.6"/><stop offset="1" stop-color="#3fb0ff" stop-opacity="0"/></linearGradient></defs><path d="M10 4 L114 120 L10 236"/><path d="M2 28 L92 120 L2 212"/></svg>
         <div class="container">
           <div class="page-hero__grid page-hero__grid--aside">
             <div>
               <p class="eyebrow">Sobre a&nbsp;GSA</p>
               <h1 class="h1 page-hero__title" id="pagina-titulo">Tecnologia que começou resolvendo a&nbsp;nossa própria rotina</h1>
             </div>
-            <p class="lead page-hero__intro">A&nbsp;GSA é&nbsp;a&nbsp;divisão de tecnologia da Regularize&nbsp;Consultoria. Criamos um sistema para o&nbsp;dia&nbsp;a&nbsp;dia da Regularize e, depois, abrimos o&nbsp;trabalho para outras empresas.</p>
+            <div>
+              <p class="lead page-hero__intro">A&nbsp;GSA é&nbsp;a&nbsp;divisão de tecnologia da Regularize&nbsp;Consultoria. Criamos um sistema para o&nbsp;dia&nbsp;a&nbsp;dia da Regularize e, depois, abrimos o&nbsp;trabalho para outras empresas.</p>
+              <div class="hero-term" aria-hidden="true">
+                <div class="hero-term__bar"><span></span><span></span><span></span><em>gsa ~ sobre</em></div>
+                <p><b>$</b> gsa --origem</p>
+                <p class="hero-term__ok">&gt; regularize consultoria → gsa sites &amp; apps <i>✓</i> <span class="hero-term__cursor"></span></p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -185,7 +210,7 @@
       <section class="section missao" id="missao" aria-labelledby="missao-titulo">
         <div class="container">
           <h2 class="eyebrow" id="missao-titulo">Nossa missão</h2>
-          <p class="missao__text">Transformar o&nbsp;que a&nbsp;sua empresa precisa em&nbsp;tecnologia clara, útil e&nbsp;pronta para crescer.</p>
+          <p class="missao__text">Transformar o&nbsp;que a&nbsp;sua empresa precisa em&nbsp;tecnologia clara, útil e&nbsp;<em>pronta para crescer.</em></p>
         </div>
       </section>
     </main>
@@ -248,5 +273,29 @@
     </footer>
     <!-- /gsa:footer -->
     <script src="/assets/js/main.js?v=20261128"></script>
+    <script>
+      /* botão de tema (claro/escuro), igual ao da home */
+      (function () {
+        var root = document.documentElement;
+        var btn = document.querySelector("[data-theme-toggle]");
+        var meta = document.querySelector("meta[data-theme-color]");
+        if (!btn) return;
+        function sync() {
+          var dark = root.getAttribute("data-theme") === "dark";
+          btn.setAttribute("aria-pressed", dark ? "true" : "false");
+          btn.title = dark ? "Trocar para o tema claro" : "Trocar para o tema escuro";
+          if (meta) meta.content = dark ? "#04060a" : "#ffffff";
+        }
+        btn.addEventListener("click", function () {
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.classList.add("theme-anim");
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("gsa-tema", next); } catch (e) {}
+          sync();
+          window.setTimeout(function () { root.classList.remove("theme-anim"); }, 400);
+        });
+        sync();
+      })();
+    </script>
   </body>
 </html>

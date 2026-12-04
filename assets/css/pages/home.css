@@ -256,7 +256,42 @@ html[data-theme="dark"] .theme-gsa .section--dark { background-color: #080c13; }
 /* ==========================================================================
    3. Botões e links
    ========================================================================== */
-.theme-gsa .btn { border-radius: 6px; }
+/* Forma de seta dos dois lados, como os < > da logo. --hex recorta o botão;
+   --hex-moldura desenha só o contorno (fica num ::before). */
+.theme-gsa {
+  --pt: 20px;
+  --hex: polygon(0 50%, var(--pt) 0, calc(100% - var(--pt)) 0, 100% 50%, calc(100% - var(--pt)) 100%, var(--pt) 100%);
+  --hex-moldura: polygon(evenodd,
+    0 50%, var(--pt) 0, calc(100% - var(--pt)) 0, 100% 50%, calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 50%,
+    1.5px 50%, calc(var(--pt) + 0.6px) calc(100% - 1px), calc(100% - var(--pt) - 0.6px) calc(100% - 1px), calc(100% - 1.5px) 50%, calc(100% - var(--pt) - 0.6px) 1px, calc(var(--pt) + 0.6px) 1px, 1.5px 50%);
+}
+.theme-gsa .btn {
+  position: relative;
+  border-radius: 0;
+  -webkit-clip-path: var(--hex);
+  clip-path: var(--hex);
+  min-height: 44px;
+  padding-inline: 34px;
+  font-size: 0.9375rem;
+}
+.theme-gsa .btn--sm { --pt: 17px; min-height: 36px; padding-inline: 28px; font-size: 0.8125rem; }
+.theme-gsa .btn--lg { --pt: 23px; min-height: 48px; padding-inline: 40px; font-size: 1rem; }
+@media (max-width: 899px) {
+  .theme-gsa .btn--sm { min-height: 40px; }
+}
+.theme-gsa .btn--secondary { border-color: transparent; }
+.theme-gsa .btn--secondary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--btn2-line);
+  -webkit-clip-path: var(--hex-moldura);
+  clip-path: var(--hex-moldura);
+  pointer-events: none;
+  transition: background-color 0.15s ease;
+}
+.theme-gsa .btn--secondary:hover::before { background: var(--btn2-line-hover); }
+.theme-gsa .btn:focus-visible { outline-offset: 4px; }
 .theme-gsa .btn--primary {
   background: var(--t-btn-bg);
   color: var(--t-btn-fg);
