@@ -59,8 +59,10 @@
   --t-frame: 0 0 0 1px rgba(10, 40, 80, 0.1), 0 30px 60px -32px rgba(10, 40, 80, 0.45);
   --t-frame-hover: 0 0 0 1px rgba(0, 151, 255, 0.55), 0 0 36px -10px rgba(0, 151, 255, 0.4), 0 28px 48px -26px rgba(10, 40, 80, 0.4);
   --t-grad: linear-gradient(90deg, #0097ff 0%, #0669b2 55%, #003e6c 100%);
-  --t-btn-bg: #0a72e0;
+  --t-btn-bg: var(--t-accent);      /* um azul só: o mesmo dos sinais e links */
   --t-btn-bg-hover: #0059b8;
+  --t-fill: color-mix(in srgb, var(--t-accent) 12%, transparent);       /* botão claro, painel dos menus */
+  --t-fill-hover: color-mix(in srgb, var(--t-accent) 20%, transparent);
   --t-btn-fg: #ffffff;
   --t-btn-ring: rgba(0, 151, 255, 0.35);
   --t-chev-opacity: 0.5;
@@ -71,10 +73,10 @@
   --ink-muted: #56667f;
   --blue: var(--t-btn-bg);
   --blue-hover: var(--t-btn-bg-hover);
-  --link: #0a6ad6;                  /* 5.3:1 no branco */
-  --sky: #4fbcff;
-  --ice: #eaf4ff;
-  --ice-2: #d9ecff;
+  --link: var(--t-accent);          /* 4.8:1 no branco */
+  --sky: var(--gsa-cyan);
+  --ice: color-mix(in srgb, var(--t-accent) 12%, #ffffff);
+  --ice-2: color-mix(in srgb, var(--t-accent) 20%, #ffffff);
   --ice-line: #cfe4ff;
   --paper: var(--t-bg);
   --paper-alt: var(--t-bg-2);
@@ -127,8 +129,10 @@ html[data-theme="dark"] .theme-gsa .page-hero,
   --t-frame: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 50px -30px #000;
   --t-frame-hover: 0 0 0 1px rgba(63, 176, 255, 0.6), 0 0 40px -8px rgba(0, 151, 255, 0.45), 0 28px 48px -26px #000;
   --t-grad: linear-gradient(90deg, #0097ff 0%, #6cc1ff 55%, #ffffff 100%);
-  --t-btn-bg: #2bb0ff;
-  --t-btn-bg-hover: #6cc1ff;
+  --t-btn-bg: var(--t-accent);
+  --t-btn-bg-hover: var(--gsa-ice);
+  --t-fill: color-mix(in srgb, var(--t-accent) 22%, transparent);
+  --t-fill-hover: color-mix(in srgb, var(--t-accent) 32%, transparent);
   --t-btn-fg: #021120;
   --t-btn-ring: rgba(108, 193, 255, 0.4);
   --t-chev-opacity: 1;
@@ -139,10 +143,10 @@ html[data-theme="dark"] .theme-gsa .page-hero,
   --ink-muted: #8492a7;             /* 6.4:1 no preto */
   --blue: var(--t-btn-bg);
   --blue-hover: var(--t-btn-bg-hover);
-  --link: #4fbcff;                  /* 9:1 no preto */
-  --ice: rgba(0, 151, 255, 0.12);
-  --ice-2: rgba(0, 151, 255, 0.2);
-  --ice-line: rgba(79, 188, 255, 0.3);
+  --link: var(--t-accent);          /* 8.6:1 no preto */
+  --ice: var(--t-fill);
+  --ice-2: var(--t-fill-hover);
+  --ice-line: rgba(63, 176, 255, 0.3);
   --paper: var(--t-bg);
   --paper-alt: var(--t-bg-2);
   --hairline: rgba(255, 255, 255, 0.09);
@@ -279,12 +283,12 @@ html[data-theme="dark"] .theme-gsa .section--dark { background-color: #080c13; }
    ficava serrilhado em algumas telas) */
 .theme-gsa .btn--secondary {
   border-color: transparent;
-  background: color-mix(in srgb, var(--t-accent) 11%, transparent);
+  background: var(--t-fill);
   color: var(--btn2-fg);
 }
 .theme-gsa .btn--secondary:hover {
   border-color: transparent;
-  background: color-mix(in srgb, var(--t-accent) 20%, transparent);
+  background: var(--t-fill-hover);
 }
 .theme-gsa .btn:focus-visible { outline-offset: 4px; }
 .theme-gsa .btn--primary {
@@ -640,26 +644,28 @@ html[data-theme="dark"] .theme-gsa .fact .icon { filter: drop-shadow(0 0 6px rgb
   text-align: center;
   color: var(--c-muted);
 }
+/* setas em losango (< e > dentro de um losango, como os sinais da logo) */
 .carrossel-nav__btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 0;
-  background: var(--t-bg);
-  color: var(--ink);
+  border: 0;
+  background: var(--t-fill);
+  color: var(--t-accent);
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  -webkit-clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
-.carrossel-nav__btn .icon { width: 18px; height: 18px; }
-.carrossel-nav__btn:hover:not(:disabled) { border-color: var(--t-accent); color: var(--t-accent); }
-.carrossel-nav__btn:disabled { color: var(--c-muted); opacity: 0.4; cursor: default; }
-.carrossel-nav__btn:focus-visible { outline: 2px solid var(--focus, var(--t-accent)); outline-offset: 2px; }
+.carrossel-nav__btn .icon { width: 18px; height: 18px; stroke-width: 2.2; }
+.carrossel-nav__btn:hover:not(:disabled) { background: var(--t-btn-bg); color: var(--t-btn-fg); }
+.carrossel-nav__btn:disabled { color: var(--c-muted); background: color-mix(in srgb, var(--c-muted) 10%, transparent); opacity: 0.5; cursor: default; }
+.carrossel-nav__btn:focus-visible { outline: none; background: var(--t-btn-bg); color: var(--t-btn-fg); }
 @media (max-width: 599px) {
-  .carrossel-nav__btn { width: 38px; height: 38px; }
+  .carrossel-nav__btn { width: 44px; height: 44px; }
   .carrossel-nav__pos { display: none; }
 }
 /* home: rótulo "Em destaque" e setas na mesma linha, acima da fileira */
@@ -672,10 +678,121 @@ html[data-theme="dark"] .theme-gsa .fact .icon { filter: drop-shadow(0 0 6px rgb
 }
 .theme-gsa .destaques__label { color: var(--c-muted); }
 .destaques__topo .carrossel-nav { grid-column: auto; grid-row: auto; margin: 0; }
-/* no escuro o azul claro some: preenchimento mais forte */
-html[data-theme="dark"] .theme-gsa .btn--secondary,
-.theme-gsa .section--dark .btn--secondary,
-.theme-gsa .cta-band .btn--secondary { background: color-mix(in srgb, var(--t-accent) 22%, transparent); }
-html[data-theme="dark"] .theme-gsa .btn--secondary:hover,
-.theme-gsa .section--dark .btn--secondary:hover,
-.theme-gsa .cta-band .btn--secondary:hover { background: color-mix(in srgb, var(--t-accent) 32%, transparent); }
+
+/* home: "Por tipo de empresa" (lista que abre) ao lado de "Ver os 16 modelos" */
+.destaques-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.tipo-menu { position: relative; }
+.tipo-menu__toggle { list-style: none; cursor: pointer; }
+.tipo-menu__toggle::-webkit-details-marker { display: none; }
+.tipo-menu__toggle::marker { content: ""; }
+.tipo-menu__seta { width: 16px; height: 16px; margin-left: 2px; transition: transform 0.2s var(--ease); }
+.tipo-menu[open] .tipo-menu__seta { transform: rotate(180deg); }
+.tipo-menu__painel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  min-width: 0;
+  margin: 0;
+  padding: 32px 14px;
+  list-style: none;
+  border: 0;
+  /* laterais retas com as pontas em seta, como o botão */
+  --pt: 20px;                       /* o mesmo do botão: as pontas ficam alinhadas */
+  --pt-y: min(72px, 30%);
+  -webkit-clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt-y), 100% calc(100% - var(--pt-y)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt-y)), 0 var(--pt-y));
+  clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt-y), 100% calc(100% - var(--pt-y)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt-y)), 0 var(--pt-y));
+  background: linear-gradient(var(--t-fill), var(--t-fill)), var(--t-bg);
+}
+.tipo-menu__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 42px;
+  padding: 0 12px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.tipo-menu__item:hover { background: var(--t-fill); color: var(--t-accent); }
+.tipo-menu__count { font-family: var(--font-mono); font-size: 0.75rem; color: var(--t-accent); }
+@media (max-width: 599px) {
+  .destaques-acoes { width: 100%; }
+  .destaques-acoes > * { flex: 1 1 100%; }
+  .destaques-acoes .btn { width: 100%; }
+  .tipo-menu__painel { left: 0; right: 0; min-width: 0; }
+}
+
+/* ==========================================================================
+   Espaços entre seções mais compactos (pedido do Jr: menos branco entre
+   uma categoria e outra). site.css usa 64 -> 112px; aqui 48 -> 76px.
+   ========================================================================== */
+.theme-gsa {
+  --section-y: clamp(3rem, 2.25rem + 2.4vw, 4.75rem);
+  --head-gap: clamp(1.75rem, 1.25rem + 1.6vw, 2.5rem);
+}
+.theme-gsa .cta-band { padding-block: var(--section-y); }
+/* sem a faixa de destaques no topo: o herói fecha com o mesmo respiro do começo */
+.theme-gsa .hero__grid { padding-bottom: clamp(40px, 2rem + 3vw, 80px); }
+
+/* herói: janelinha de terminal sobre o palco (detalhe de desenvolvimento) */
+.stage__term {
+  position: absolute;
+  left: -3%;
+  bottom: -4%;
+  z-index: 2;
+  display: grid;
+  gap: 3px;
+  width: max-content;
+  max-width: 72%;
+  padding: 0 12px 11px;
+  background: #04060a;
+  color: #aeb9ca;
+  font-family: var(--font-mono);
+  font-size: clamp(0.5625rem, 0.4rem + 0.3vw, 0.6875rem);
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(63, 176, 255, 0.35), 0 0 34px -10px var(--t-glow), 0 22px 40px -22px rgba(0, 0, 0, 0.7);
+}
+.stage__term-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 -12px 6px;
+  padding: 7px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #8492a7;
+}
+.stage__term-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+.stage__term-bar i:first-child { background: var(--gsa-cyan); }
+.stage__term-bar span { margin-left: 6px; }
+.stage__term-l { display: block; overflow: hidden; }
+.stage__term-l--ok { color: var(--gsa-cyan); }
+.stage__term-cur { display: inline-block; width: 0.55em; height: 1.05em; margin-left: 4px; vertical-align: -0.18em; background: var(--gsa-cyan); }
+@media (prefers-reduced-motion: no-preference) {
+  /* as linhas aparecem uma depois da outra, como se o comando rodasse */
+  .stage__term-l { animation: term-linha 0.5s steps(1, end) both; }
+  .stage__term-l:nth-of-type(1) { animation-name: term-digita; animation-duration: 1.1s; animation-timing-function: steps(30, end); animation-delay: 0.4s; }
+  .stage__term-l:nth-of-type(2) { animation-delay: 1.8s; }
+  .stage__term-l:nth-of-type(3) { animation-delay: 2.5s; }
+  .stage__term-cur { animation: term-cursor 1s steps(1, end) infinite; }
+}
+@keyframes term-digita { from { max-width: 0; } to { max-width: 100%; } }
+@keyframes term-linha { from { opacity: 0; } to { opacity: 1; } }
+@keyframes term-cursor { 50% { opacity: 0; } }
+@media (max-width: 599px) {
+  .stage__term { left: 0; bottom: -6%; }
+}
+
+/* botões do herói: quando quebram em duas linhas (tablet e meia tela),
+   os dois ocupam a largura toda, sem um ficar menor que o outro */
+@media (min-width: 600px) and (max-width: 1199px) {
+  .theme-gsa .hero__actions .btn { flex: 1 1 auto; }
+}
