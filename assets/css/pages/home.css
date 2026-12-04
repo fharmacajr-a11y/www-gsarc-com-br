@@ -979,3 +979,8 @@ html[data-theme="dark"] .theme-gsa .textarea { background-color: var(--t-panel);
   }
   .theme-gsa .split:has(> .accordion) .accordion__item:nth-child(-n + 2) { border-top: 1px solid var(--c-rule); }
 }
+
+/* páginas de cada modelo: o "< tipo · Modelo com demonstração >" numa linha só */
+.theme-gsa .model-hero__eyebrow::before { margin-top: 0; }
+.theme-gsa .model-hero__kicker { display: inline; overflow: visible; }
+.theme-gsa .model-hero__kind::before { position: static; margin: 0 0.5em 0 0.2em; }
