@@ -246,13 +246,14 @@
   z-index: 45;
   width: max-content;
   min-width: 220px;
-  padding: 10px 8px;
+  padding: 18px 14px;
   border: 0;
   border-radius: 0;
   /* laterais retas com as pontas em seta, como o botão */
-  --pt: 14px;
-  -webkit-clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt), 100% calc(100% - var(--pt)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt)), 0 var(--pt));
-  clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt), 100% calc(100% - var(--pt)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt)), 0 var(--pt));
+  --pt: 22px;
+  --pt-y: 30px;
+  -webkit-clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt-y), 100% calc(100% - var(--pt-y)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt-y)), 0 var(--pt-y));
+  clip-path: polygon(var(--pt) 0, calc(100% - var(--pt)) 0, 100% var(--pt-y), 100% calc(100% - var(--pt-y)), calc(100% - var(--pt)) 100%, var(--pt) 100%, 0 calc(100% - var(--pt-y)), 0 var(--pt-y));
   background: linear-gradient(color-mix(in srgb, var(--t-accent) 11%, transparent), color-mix(in srgb, var(--t-accent) 11%, transparent)), var(--t-bg);
 }
 html[data-theme="dark"] .formato-menu__painel { background: linear-gradient(color-mix(in srgb, var(--t-accent) 22%, transparent), color-mix(in srgb, var(--t-accent) 22%, transparent)), var(--t-panel); }
