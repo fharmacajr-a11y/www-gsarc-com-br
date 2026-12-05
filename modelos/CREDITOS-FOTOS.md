@@ -137,7 +137,7 @@ As fotos deste acervo foram obtidas sob licenças gratuitas para uso comercial. 
 
 ## Fotos trocadas em dezembro de 2026
 
-Geradas por IA para a GSA, a partir dos prompts em `PROMPTS-IMAGENS.md` e `PROMPTS-IMAGENS-2.md`. As empresas e as marcas são fictícias. Os arquivos mantêm os nomes antigos e ganharam `?v=fotos-20261204` ou `?v=marca-20261204` para atualizar o cache.
+Geradas por IA para a GSA, a partir dos prompts em `PROMPTS-IMAGENS.md` e `PROMPTS-IMAGENS-2.md`. As empresas e as marcas são fictícias. Os arquivos mantêm os nomes antigos e ganharam `?v=fotos-20261204`, `?v=marca-20261204` ou `?v=exemplo-20261205` para atualizar o cache.
 
 | Demonstração | Prefixo dos arquivos | Cena |
 |---|---|---|
@@ -149,3 +149,5 @@ Geradas por IA para a GSA, a partir dos prompts em `PROMPTS-IMAGENS.md` e `PROMP
 | Prisma Distribuidora | `d-separacao`, `d-comercial`, `d-hero-b` | Separação com caixa da Prisma, atendimento comercial e entrada do centro de distribuição. |
 | Expresso Modelo Transportes | `t2-empresa`, `t2-equipe`, `t2-van`, `t2-frota`, `t2-carreta`, `t2-entrega` | Fachada, equipe, van, caminhão 3/4, carreta e entrega, todos com a marca da Expresso Modelo. |
 | Alecrim, Prisma, Farol, Vértice e Ipê | 24 produtos em `assets/img/produtos/` | Embalagens das marcas fictícias Aurevie, Capilé, Dentiva, Fresca, Lumi, Medix, Petiz, Solmare e Verdelis, em fundo branco. A base líquida é da Lumi (`prisma-base-lumi`). |
+| Ipê Farma Distribuidora | `ipe-seja-cliente` (novo) | Consultora da Ipê Farma orienta a proprietária de uma drogaria no cadastro, na abertura da página Seja cliente. Substitui `f-balcao` nessa página. |
+| Expresso, Prisma e Ipê | `compartilhar.jpg` | Artes de 1200 × 630 com logo e título, usadas na prévia de links do WhatsApp e das redes. |

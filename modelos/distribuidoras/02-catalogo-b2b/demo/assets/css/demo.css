@@ -3718,3 +3718,27 @@ figure {
 h1, h2, h3, .term strong, .cat-tile strong {
   font-variant-numeric: lining-nums;
 }
+
+/* ------------------------------------------------------------ exemplo de pedido (WhatsApp) */
+.wa-sample { width: 100%; max-width: 440px; overflow: hidden; border: 1px solid var(--line-strong); border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow-soft); }
+.wa-sample__head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--brand); color: #fff; }
+.wa-sample__head img { flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.wa-sample__head strong { display: block; font-family: var(--font-head); font-size: 1.02rem; line-height: 1.2; }
+.wa-sample__head small { display: block; font-size: 0.8rem; color: rgba(255, 255, 255, 0.82); }
+.wa-sample__body { padding: 16px 18px 18px; }
+.wa-sample__tag { margin: 0 0 6px; color: #a63909; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.wa-sample h3 { margin: 0 0 12px; color: var(--heading); font-family: var(--font-head); font-size: 1.3rem; line-height: 1.15; }
+.wa-sample__msg { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--soft); font-size: 0.95rem; line-height: 1.4; }
+.wa-sample__msg p { margin: 0 0 8px; color: var(--ink, #15262d); }
+.wa-sample__msg ul { margin: 0; padding: 0; list-style: none; }
+.wa-sample__msg li { display: grid; gap: 1px; padding: 8px 0 0; border-top: 1px solid var(--line-strong); }
+.wa-sample__msg li + li { margin-top: 8px; }
+.wa-sample__msg li strong { color: var(--brand); }
+.wa-sample__msg li small { color: var(--muted); font-size: 0.8rem; }
+.wa-sample__note { margin: 10px 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.35; }
+.split--como .wa-sample { margin-top: 26px; }
+@media (min-width: 960px) {
+  .split--como { align-items: stretch; }
+  .split--como .split__media { display: flex; }
+  .split--como .split__media img { height: 100%; min-height: 420px; object-position: 55% 50%; }
+}
