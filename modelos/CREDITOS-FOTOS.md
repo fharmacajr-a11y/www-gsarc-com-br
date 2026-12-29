@@ -59,19 +59,9 @@ As cenas foram criadas do zero no ImageGen para a demonstração da farmácia de
 | Vértice Distribuidora | `vertice-{comercial,conferencia,entrega,fachada,frota,separacao}` | Escritório, conferência e separação de pedidos, entrega, frota e fachada da Vértice em Maringá. |
 | TransModelo Logística | `transmodelo-{armazenagem,entregas,equipe,fachada,fracionada,lotacao}` | Galpão, equipe, van, carreta, fachada e operação de carga da TransModelo. |
 
-## Imagens provisórias (Bem Estar, opção 2, e Drogaria Plantão do Bairro)
-
-Estas imagens ficam até a chegada das fotos finais.
-
-| Arquivos | Origem |
-|---|---|
-| `bem-estar-faixa-*` (Bem Estar, opção 2) | Recorte panorâmico de `bem-estar-drogaria-fachada`, gerada no ImageGen. |
-| `plantao-capa-*` (Drogaria Plantão do Bairro) | Recorte de `g-noite`, do acervo abaixo (Unsplash). |
-| `plantao-equipe-*` (Drogaria Plantão do Bairro) | Recorte de `g-farmaceutica`, do acervo abaixo (Pexels). |
-
 ## Acervo anterior de Pexels e Unsplash
 
-As fotos deste acervo foram obtidas sob licenças gratuitas para uso comercial. Placas, logotipos e nomes legíveis foram borrados.
+As fotos deste acervo foram obtidas sob licenças gratuitas para uso comercial. Placas, logotipos e nomes legíveis foram borrados. Alguns prefixos se repetem em "Fotos trocadas em dezembro de 2026": nas demonstrações listadas lá, a imagem em uso é a gerada por IA, e o crédito abaixo vale só para as outras demonstrações.
 
 | Foto | Fotógrafo | Banco | Licença | Página original |
 |---|---|---|---|---|
@@ -127,17 +117,14 @@ As fotos deste acervo foram obtidas sob licenças gratuitas para uso comercial. 
 | t2-cotacao | Ron Lach (perfil @ron-lach) | Pexels | Licença Pexels | https://www.pexels.com/photo/8681899/ |
 | t2-empresa | Marcin Jozwiak (perfil @marcin-jozwiak-199600) | Pexels | Licença Pexels | https://www.pexels.com/photo/2804929/ |
 | t2-entrega | Rdne (perfil @rdne) | Pexels | Licença Pexels | https://www.pexels.com/photo/7362960/ |
-| t2-equipe | Tiger Lily (perfil @tiger-lily) | Pexels | Licença Pexels | https://www.pexels.com/photo/4483556/ |
-| t2-frota | Maxim Tolchinskiy | Unsplash | Licença Unsplash (gratuita) | https://unsplash.com/photos/white-truck-parked-near-white-building-crHhZlES310 |
 | t2-hero | Borishamer (perfil @borishamer) | Pexels | Licença Pexels | https://www.pexels.com/photo/15595843/ |
 | t2-hero-b | R9media (perfil @r9media) | Pexels | Licença Pexels | https://www.pexels.com/photo/40728484/ |
 | t2-servicos | Willians Huerta (perfil @willians-huerta-2157111846) | Pexels | Licença Pexels | https://www.pexels.com/photo/36398150/ |
 | t2-truck | Eirik Skarstein | Unsplash | Licença Unsplash (gratuita) | https://unsplash.com/photos/red-truck-parked-next-to-a-white-building-yFXmbinYr0Y |
-| t2-van | Pavel Danilyuk (perfil @pavel-danilyuk) | Pexels | Licença Pexels | https://www.pexels.com/photo/6407433/ |
 
 ## Fotos trocadas em dezembro de 2026
 
-Geradas por IA para a GSA, a partir dos prompts em `PROMPTS-IMAGENS.md` e `PROMPTS-IMAGENS-2.md`. As empresas e as marcas são fictícias. Os arquivos mantêm os nomes antigos e ganharam `?v=fotos-20261204`, `?v=marca-20261204` ou `?v=exemplo-20261205` para atualizar o cache.
+Geradas por IA (ChatGPT) a pedido da GSA. As empresas e as marcas são fictícias. Os arquivos mantêm os nomes antigos e ganharam `?v=fotos-20261204`, `?v=marca-20261204` ou `?v=exemplo-20261205` para atualizar o cache.
 
 | Demonstração | Prefixo dos arquivos | Cena |
 |---|---|---|
@@ -148,6 +135,6 @@ Geradas por IA para a GSA, a partir dos prompts em `PROMPTS-IMAGENS.md` e `PROMP
 | Ipê Farma Distribuidora | `d-separacao`, `t1-armazenagem`, `d-comercial`, `t2-van` | Separação de medicamentos, armazém climatizado com câmara fria, vendedora com farmacêutica e van com o adesivo da Ipê Farma. |
 | Prisma Distribuidora | `d-separacao`, `d-comercial`, `d-hero-b` | Separação com caixa da Prisma, atendimento comercial e entrada do centro de distribuição. |
 | Expresso Modelo Transportes | `t2-empresa`, `t2-equipe`, `t2-van`, `t2-frota`, `t2-carreta`, `t2-entrega` | Fachada, equipe, van, caminhão 3/4, carreta e entrega, todos com a marca da Expresso Modelo. |
-| Alecrim, Prisma, Farol, Vértice e Ipê | 24 produtos em `assets/img/produtos/` | Embalagens das marcas fictícias Aurevie, Capilé, Dentiva, Fresca, Lumi, Medix, Petiz, Solmare e Verdelis, em fundo branco. A base líquida é da Lumi (`prisma-base-lumi`). |
+| Alecrim, Prisma, Farol, Vértice e Ipê | 24 produtos em `assets/img/produtos/` | Embalagens das marcas fictícias Aurévie, Capilé, Dentiva, Fresca, Lumi, Medix, Petiz, Solmare e Verdelis, em fundo branco. A base líquida é da Lumi (`prisma-base-lumi`). |
 | Ipê Farma Distribuidora | `ipe-seja-cliente` (novo) | Consultora da Ipê Farma orienta a proprietária de uma drogaria no cadastro, na abertura da página Seja cliente. Substitui `f-balcao` nessa página. |
 | Expresso, Prisma e Ipê | `compartilhar.jpg` | Artes de 1200 × 630 com logo e título, usadas na prévia de links do WhatsApp e das redes. |

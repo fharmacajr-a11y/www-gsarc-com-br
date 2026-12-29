@@ -604,6 +604,13 @@ a.topbar__item:hover {
   font-size: clamp(2.2rem, 5.2vw, 3.9rem);
 }
 
+/* título menor a partir de 768px: não encosta no letreiro do caminhão da capa */
+@media (min-width: 768px) {
+  .hero h1 {
+    font-size: clamp(2.2rem, 4.1vw, 3.2rem);
+  }
+}
+
 .hero__lead {
   margin-top: 20px;
   max-width: 36rem;
