@@ -1,0 +1,13 @@
+# ATENÇÃO: todo arquivo interno novo na raiz precisa de uma linha aqui.
+# O Cloudflare Pages publica a raiz inteira do repositório. Estes endereços são desviados
+# para /nao-encontrado, que não existe de propósito e cai na página 404.html.
+# Não crie página nem pasta com o nome nao-encontrado.
+/AGENTS.md /nao-encontrado 302
+/VISAO-GERAL.md /nao-encontrado 302
+/ROADMAP.md /nao-encontrado 302
+/package.json /nao-encontrado 302
+/package-lock.json /nao-encontrado 302
+/tailwind.config.js /nao-encontrado 302
+/.gitignore /nao-encontrado 302
+/.gitattributes /nao-encontrado 302
+/.nojekyll /nao-encontrado 302
