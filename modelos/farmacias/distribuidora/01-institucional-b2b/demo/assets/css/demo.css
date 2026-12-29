@@ -3549,3 +3549,21 @@ figure {
 h1, h2, h3, .op__body strong, .stats dd {
   font-variant-numeric: lining-nums;
 }
+
+/* ---------- foto de cadastro (Seja cliente) */
+@media (max-width: 1199px) {
+  .page-hero--cadastro { --page-hero-overlay: none; }
+  .page-hero--cadastro .hero__media,
+  .page-hero--cadastro .hero__media img { position: relative; inset: auto; z-index: 0; height: auto; }
+  .page-hero--cadastro .hero__media img { aspect-ratio: 3 / 2; max-height: 460px; width: 100%; object-fit: cover; object-position: 82% 40%; }
+  .page-hero--cadastro .page-hero__inner { padding-block: 28px 44px; }
+}
+@media (min-width: 1200px) {
+  .page-hero--cadastro .hero__media { left: max(0px, calc(50% - 720px)); right: 0; width: auto; }
+  .page-hero--cadastro .hero__media img { position: absolute; inset: 0; }
+  .page-hero--cadastro .hero__media img { object-position: 50% 30%; }
+  .page-hero--cadastro { --page-hero-overlay: linear-gradient(90deg, rgba(8, 36, 25, 0.9) 0%, rgba(8, 36, 25, 0.76) 30%, rgba(8, 36, 25, 0.12) 56%, rgba(8, 36, 25, 0) 78%); }
+  .page-hero--cadastro .page-hero__inner { padding-block: clamp(80px, 10vw, 140px); }
+  .page-hero--cadastro h1 { max-width: 480px; }
+  .page-hero--cadastro p { max-width: 420px; }
+}

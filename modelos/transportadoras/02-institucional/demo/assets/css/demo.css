@@ -604,6 +604,13 @@ a.topbar__item:hover {
   font-size: clamp(2.2rem, 5.2vw, 3.9rem);
 }
 
+/* título menor a partir de 768px: não encosta no letreiro do caminhão da capa */
+@media (min-width: 768px) {
+  .hero h1 {
+    font-size: clamp(2.2rem, 4.1vw, 3.2rem);
+  }
+}
+
 .hero__lead {
   margin-top: 20px;
   max-width: 36rem;
@@ -643,6 +650,32 @@ a.topbar__item:hover {
   }
   .page-hero::before {
     background: linear-gradient(180deg, rgba(5, 31, 49, 0.78) 0%, rgba(5, 31, 49, 0.88) 100%);
+  }
+}
+
+/* tablet em pé: foto em cima e texto embaixo, para não cobrir o letreiro do caminhão */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .hero picture {
+    position: relative;
+    display: block;
+    height: 46vw;
+  }
+  .hero__photo {
+    object-position: center;
+    z-index: auto;
+  }
+  .hero::before {
+    content: none;
+  }
+  .hero picture::after {
+    content: "";
+    position: absolute;
+    inset: 72% 0 0;
+    background: linear-gradient(transparent, var(--petrol-dark));
+  }
+  .hero__inner {
+    min-height: auto;
+    padding-top: 24px;
   }
 }
 
@@ -2063,6 +2096,9 @@ textarea::placeholder {
     grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
     gap: 48px;
   }
+}
+
+@media (min-width: 960px) and (min-height: 900px) {
   .quote-aside {
     position: sticky;
     top: calc(var(--header-h) + 24px);
@@ -2314,3 +2350,20 @@ h1, h2, h3 {
 p {
   text-wrap: pretty;
 }
+
+/* ------------------------------------------------------------ exemplo de cotação (WhatsApp) */
+.wa-sample { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--white); box-shadow: var(--shadow-sm); }
+.wa-sample__head { display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--petrol-dark); color: var(--white); }
+.wa-sample__head img { flex: 0 0 auto; width: 40px; height: 40px; border-radius: var(--radius-lg); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3); }
+.wa-sample__head strong { display: block; font-family: var(--head); font-size: 1rem; line-height: 1.2; }
+.wa-sample__head small { display: block; font-size: 0.8rem; color: rgba(255, 255, 255, 0.78); }
+.wa-sample__body { padding: 18px 20px 20px; }
+.wa-sample__tag { margin: 0 0 6px; color: #765208; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.wa-sample h2 { margin: 0 0 12px; color: var(--petrol); font-size: 1.35rem; line-height: 1.15; }
+.wa-sample__msg { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--soft); font-size: 0.95rem; line-height: 1.4; }
+.wa-sample__msg p { margin: 0 0 8px; }
+.wa-sample__msg dl { margin: 0; }
+.wa-sample__msg dl > div { display: grid; grid-template-columns: 64px 1fr; gap: 8px; padding: 6px 0; border-top: 1px solid #d3dde6; }
+.wa-sample__msg dt { color: var(--petrol); font-weight: 700; }
+.wa-sample__msg dd { margin: 0; }
+.wa-sample__note { margin: 10px 0 0; color: var(--muted); font-size: 0.88rem; line-height: 1.35; }

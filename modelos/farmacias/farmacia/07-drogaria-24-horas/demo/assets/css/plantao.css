@@ -174,7 +174,7 @@ h2 {
   }
 
   .capa__foto img {
-    object-position: 50% 50%;
+    object-position: 100% 50%;
   }
 
   .capa::after {

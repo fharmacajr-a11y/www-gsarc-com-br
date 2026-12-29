@@ -17,12 +17,12 @@ As 16 imagens de abertura foram geradas para a GSA com o ImageGen. Algumas cenas
 | Drogarias Horizonte | `horizonte-capa` | Farmacêutica atende um cliente no balcão de uma drogaria do Sul de Minas, com a placa azul, vermelha e branca da rede. |
 | Drogarias Aurora | `aurora-capa` | Fachada da rede em Fortaleza ao anoitecer, com letreiro em verde-petróleo, laranja e branco. |
 | Drogarias Viva Mais | `viva-mais-corrida-original` | Corredor segurando uma garrafa de água em um parque arborizado, sob luz natural quente. |
-| Ipê Farma Distribuidora | `ipe-centro-original` | Corredor de um centro de distribuição farmacêutica em Minas Gerais, com racks de aço e caixas organizadas. |
+| Ipê Farma Distribuidora | `ipe-centro-original` | Fachada do centro de distribuição da Ipê Farma ao entardecer, com o letreiro verde e amarelo da distribuidora (trocada em dezembro de 2026). |
 | Farol Distribuidora | `farol-conferencia-original` | Conferente usando um leitor portátil para registrar uma caixa ao lado de um tablet. |
 | Vértice Distribuidora | `vertice-capa` | Funcionário movimenta caixas com uma paleteira diante do centro de distribuição da Vértice, em Maringá. |
-| Prisma Distribuidora | `prisma-higiene-infantil` | Embalagens sem marca de higiene e cuidados infantis em uma caixa de papelão e sobre um pedestal lavanda, em estúdio roxo. |
+| Prisma Distribuidora | `prisma-higiene-infantil` | Caixa da Prisma Distribuidora com fraldas Petiz, sabonete Verdelis e protetor Solmare sobre fundo verde-petróleo (trocada em dezembro de 2026). |
 | TransModelo Logística | `transmodelo-capa` | Caminhão branco com baú azul-marinho e letreiro TransModelo saindo de um galpão em Campinas. |
-| Expresso Modelo Transportes | `expresso-frota` | Frota estacionada em um centro de distribuição ao anoitecer, com docas iluminadas em âmbar. |
+| Expresso Modelo Transportes | `expresso-frota` | Caminhão baú da Expresso Modelo diante do centro de distribuição ao entardecer, com o letreiro da empresa (trocada em dezembro de 2026). |
 | Glacial Climatização | `glacial-climatizacao` | Técnico inspecionando um aparelho de ar-condicionado split instalado na parede de uma casa em Goiânia. |
 
 ## Produtos individuais da Drogaria Preço Bom
@@ -59,19 +59,9 @@ As cenas foram criadas do zero no ImageGen para a demonstração da farmácia de
 | Vértice Distribuidora | `vertice-{comercial,conferencia,entrega,fachada,frota,separacao}` | Escritório, conferência e separação de pedidos, entrega, frota e fachada da Vértice em Maringá. |
 | TransModelo Logística | `transmodelo-{armazenagem,entregas,equipe,fachada,fracionada,lotacao}` | Galpão, equipe, van, carreta, fachada e operação de carga da TransModelo. |
 
-## Imagens provisórias (Bem Estar, opção 2, e Drogaria Plantão do Bairro)
-
-Estas imagens ficam até a chegada das fotos finais.
-
-| Arquivos | Origem |
-|---|---|
-| `bem-estar-faixa-*` (Bem Estar, opção 2) | Recorte panorâmico de `bem-estar-drogaria-fachada`, gerada no ImageGen. |
-| `plantao-capa-*` (Drogaria Plantão do Bairro) | Recorte de `g-noite`, do acervo abaixo (Unsplash). |
-| `plantao-equipe-*` (Drogaria Plantão do Bairro) | Recorte de `g-farmaceutica`, do acervo abaixo (Pexels). |
-
 ## Acervo anterior de Pexels e Unsplash
 
-As fotos deste acervo foram obtidas sob licenças gratuitas para uso comercial. Placas, logotipos e nomes legíveis foram borrados.
+As fotos deste acervo foram obtidas sob licenças gratuitas para uso comercial. Placas, logotipos e nomes legíveis foram borrados. Alguns prefixos se repetem em "Fotos trocadas em dezembro de 2026": nas demonstrações listadas lá, a imagem em uso é a gerada por IA, e o crédito abaixo vale só para as outras demonstrações.
 
 | Foto | Fotógrafo | Banco | Licença | Página original |
 |---|---|---|---|---|
@@ -127,10 +117,24 @@ As fotos deste acervo foram obtidas sob licenças gratuitas para uso comercial. 
 | t2-cotacao | Ron Lach (perfil @ron-lach) | Pexels | Licença Pexels | https://www.pexels.com/photo/8681899/ |
 | t2-empresa | Marcin Jozwiak (perfil @marcin-jozwiak-199600) | Pexels | Licença Pexels | https://www.pexels.com/photo/2804929/ |
 | t2-entrega | Rdne (perfil @rdne) | Pexels | Licença Pexels | https://www.pexels.com/photo/7362960/ |
-| t2-equipe | Tiger Lily (perfil @tiger-lily) | Pexels | Licença Pexels | https://www.pexels.com/photo/4483556/ |
-| t2-frota | Maxim Tolchinskiy | Unsplash | Licença Unsplash (gratuita) | https://unsplash.com/photos/white-truck-parked-near-white-building-crHhZlES310 |
 | t2-hero | Borishamer (perfil @borishamer) | Pexels | Licença Pexels | https://www.pexels.com/photo/15595843/ |
 | t2-hero-b | R9media (perfil @r9media) | Pexels | Licença Pexels | https://www.pexels.com/photo/40728484/ |
 | t2-servicos | Willians Huerta (perfil @willians-huerta-2157111846) | Pexels | Licença Pexels | https://www.pexels.com/photo/36398150/ |
 | t2-truck | Eirik Skarstein | Unsplash | Licença Unsplash (gratuita) | https://unsplash.com/photos/red-truck-parked-next-to-a-white-building-yFXmbinYr0Y |
-| t2-van | Pavel Danilyuk (perfil @pavel-danilyuk) | Pexels | Licença Pexels | https://www.pexels.com/photo/6407433/ |
+
+## Fotos trocadas em dezembro de 2026
+
+Geradas por IA (ChatGPT) a pedido da GSA. As empresas e as marcas são fictícias. Os arquivos mantêm os nomes antigos e ganharam `?v=fotos-20261204`, `?v=marca-20261204` ou `?v=exemplo-20261205` para atualizar o cache.
+
+| Demonstração | Prefixo dos arquivos | Cena |
+|---|---|---|
+| Farmácia Bem Estar (opção 2) | `bem-estar-faixa` | Fachada da Bem Estar de dia, com o letreiro branco e verde. |
+| Drogaria Plantão do Bairro | `plantao-capa` | Fachada da drogaria à noite, com a cruz verde e o letreiro "Plantão do Bairro 24 horas". |
+| Drogaria Plantão do Bairro | `plantao-equipe` | Três farmacêuticos de jaleco atrás do balcão, à noite. |
+| Drogarias Viva Mais | `g-banner-sol`, `g-banner-bebe` | Pai passando protetor solar na filha na praia; bebê sorrindo numa manta clara. |
+| Ipê Farma Distribuidora | `d-separacao`, `t1-armazenagem`, `d-comercial`, `t2-van` | Separação de medicamentos, armazém climatizado com câmara fria, vendedora com farmacêutica e van com o adesivo da Ipê Farma. |
+| Prisma Distribuidora | `d-separacao`, `d-comercial`, `d-hero-b` | Separação com caixa da Prisma, atendimento comercial e entrada do centro de distribuição. |
+| Expresso Modelo Transportes | `t2-empresa`, `t2-equipe`, `t2-van`, `t2-frota`, `t2-carreta`, `t2-entrega` | Fachada, equipe, van, caminhão 3/4, carreta e entrega, todos com a marca da Expresso Modelo. |
+| Alecrim, Prisma, Farol, Vértice e Ipê | 24 produtos em `assets/img/produtos/` | Embalagens das marcas fictícias Aurévie, Capilé, Dentiva, Fresca, Lumi, Medix, Petiz, Solmare e Verdelis, em fundo branco. A base líquida é da Lumi (`prisma-base-lumi`). |
+| Ipê Farma Distribuidora | `ipe-seja-cliente` (novo) | Consultora da Ipê Farma orienta a proprietária de uma drogaria no cadastro, na abertura da página Seja cliente. Substitui `f-balcao` nessa página. |
+| Expresso, Prisma e Ipê | `compartilhar.jpg` | Artes de 1200 × 630 com logo e título, usadas na prévia de links do WhatsApp e das redes. |
