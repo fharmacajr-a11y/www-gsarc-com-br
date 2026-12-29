@@ -653,6 +653,32 @@ a.topbar__item:hover {
   }
 }
 
+/* tablet em pé: foto em cima e texto embaixo, para não cobrir o letreiro do caminhão */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .hero picture {
+    position: relative;
+    display: block;
+    height: 46vw;
+  }
+  .hero__photo {
+    object-position: center;
+    z-index: auto;
+  }
+  .hero::before {
+    content: none;
+  }
+  .hero picture::after {
+    content: "";
+    position: absolute;
+    inset: 72% 0 0;
+    background: linear-gradient(transparent, var(--petrol-dark));
+  }
+  .hero__inner {
+    min-height: auto;
+    padding-top: 24px;
+  }
+}
+
 .page-hero__inner {
   display: flex;
   flex-direction: column;
