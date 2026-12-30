@@ -28,8 +28,8 @@ Comando negado pela política de permissão: não tente outra forma de fazer a m
 
 ## 4. Regras de Git
 
-- Trabalhar sempre em branch de trabalho; nunca em `main`/`master`. Cada rodada usa uma branch local própria, criada a partir da `main` (ex.: `orq/<tema>`).
-- Commits locais: só com ok do dono, pequenos, com mensagem em português dizendo o que mudou; `git add` arquivo por arquivo, nunca `git add .` ou `-A`.
+- Trabalhar sempre em branch de trabalho; nunca em `main`/`master`. Cada corrida automática usa uma branch local própria, criada a partir da `main` (ex.: `orq/teste-automatico`), e as rodadas seguem nela em sequência.
+- Commits locais: permitidos em branch `orq/*`, um item por commit; em qualquer outra branch, só com ok do dono. Sempre pequenos, com mensagem em português dizendo o que mudou; `git add` arquivo por arquivo, nunca `git add .` ou `-A`.
 - `handoff.md` e `handoff-historico.md` ficam fora do Git: nunca `git add` neles.
 - Nunca alterar configuração do git, remotes ou hooks.
 - O repositório é público: nada de informação interna, dado pessoal ou segredo em arquivo versionado.
